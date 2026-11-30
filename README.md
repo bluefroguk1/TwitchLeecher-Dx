@@ -92,7 +92,7 @@ tl download 123456789 --quality 1080p60 --from 1:00:00 --to 1:30:00
 
 Downloads show their progress, and Ctrl+C cancels. `tl --help` shows all of this.
 
-**Exit codes** (for scripts): `0` done, `1` failed, `2` wrong usage, `3` not signed in.
+**Exit codes** (for scripts): `0` done, `1` failed (also when `--chat` was asked for but could not be saved; the video is still kept), `2` wrong usage, `3` not signed in.
 
 ## Support & Issues
 

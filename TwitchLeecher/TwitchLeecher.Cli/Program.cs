@@ -41,7 +41,7 @@ public static class Program
         info prints the video's details, qualities and game chapters as JSON.
 
         Uses the app's settings and Twitch sign-in: sign in once in Twitch Leecher first.
-        Exit codes: 0 done, 1 failed, 2 wrong usage, 3 not signed in.
+        Exit codes: 0 done, 1 failed (also when --chat was asked for but could not be saved), 2 wrong usage, 3 not signed in.
         """;
 
     public static int Main(string[] args)
@@ -319,12 +319,24 @@ public static class Program
 
                 bool ok = state is DownloadState.Done or DownloadState.CompletedWithWarning;
 
-                if (!ok)
+                // The video is saved when only the chat failed (the service reports that as a warning), but a
+                // caller who asked for the chat must be able to tell: say why and exit with 1.
+                bool chatLost = state == DownloadState.CompletedWithWarning && download.DownloadParams.DownloadChat &&
+                                download.Log.Contains("Chat could not be saved");
+
+                if (!ok || chatLost)
                 {
                     Console.Error.WriteLine(download.Log);
                 }
 
                 Console.WriteLine(state.GetDescription());
+
+                if (chatLost)
+                {
+                    Console.Error.WriteLine("The video was saved, but its chat could not be saved (see the log above).");
+                    return FAILED;
+                }
+
                 return ok ? OK : FAILED;
             }
 
