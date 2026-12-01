@@ -1,10 +1,13 @@
 <p align="center">
-  <img src="https://github.com/schneidermanuel/TwitchLeecher-Dx/assets/57318033/35f55b28-9970-4c95-89fb-01fac4ad5711" />
+  <img src="https://github.com/schneidermanuel/TwitchLeecher-Dx/assets/57318033/35f55b28-9970-4c95-89fb-01fac4ad5711" alt="Twitch Leecher DX" />
 </p>
 
 <p align="center">
-The is a new maintained fork of [Twitch Leecher](https://github.com/Franiac/TwitchLeecher)
-Don't forget to leve a star if you like it!
+  Twitch Leecher DX is an actively maintained fork of <a href="https://github.com/Franiac/TwitchLeecher">Twitch Leecher</a>.
+</p>
+
+<p align="center">
+  If you like it, give the repository a star!
 </p>
 
 # Twitch Leecher-DX
