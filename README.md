@@ -103,7 +103,9 @@ If you have any problem or wish a feature for Twitch Leecher-DX, feel free to op
 - Try to describe the problem as detailed as possible, I cannot read your mind ;)
 - Is there any additional information about the issue that might be interesting for me? Write it down!
 - When you have a problem with a download, provide the download log created by Twitch Leecher (see screenshot below)
-![2023-09-17 10 19 42](https://github.com/schneidermanuel/TwitchLeecher-Dx/assets/57318033/1472d989-4df9-44c6-9ccb-4519345d2234)
+![A failed download on the Downloads page, with its View log button](docs/download-log-button.png)
+
+![The download log](docs/download-log-window.png)
 
 # Donate
 
