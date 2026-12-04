@@ -204,7 +204,7 @@ namespace TwitchLeecher.Services.Services
                         TwitchVideoQuality quality = downloadParams.SelectedQuality;
 
                         Action<DownloadState> setDownloadState = download.SetDownloadState;
-                        Action<string> log = download.AppendLog;
+                        Action<string> log = text => download.AppendLog(HideUserFolder(text));
                         Action<string> setStatus = download.SetStatus;
                         Action<double> setProgress = download.SetProgress;
                         Action<bool> setIsIndeterminate = download.SetIsIndeterminate;
@@ -524,8 +524,9 @@ namespace TwitchLeecher.Services.Services
             log(Environment.NewLine + Environment.NewLine + "ACCESS INFO");
             log(Environment.NewLine +
                 "--------------------------------------------------------------------------------------------");
-            log(Environment.NewLine + "Token: " + vodAuthInfo.Token);
-            log(Environment.NewLine + "Signature: " + vodAuthInfo.Signature);
+            // the token holds the signed-in user's Twitch id, and people post this log in bug reports
+            log(Environment.NewLine + "Token: " + (string.IsNullOrEmpty(vodAuthInfo.Token) ? "missing" : "received (hidden)"));
+            log(Environment.NewLine + "Signature: " + (string.IsNullOrEmpty(vodAuthInfo.Signature) ? "missing" : "received (hidden)"));
             log(Environment.NewLine + "Sub-Only: " + (vodAuthInfo.SubOnly ? "Yes" : "No"));
             log(Environment.NewLine + "Privileged: " + (vodAuthInfo.Privileged ? "Yes" : "No"));
         }
@@ -545,6 +546,22 @@ namespace TwitchLeecher.Services.Services
         private string GetTempDir(string downloadId)
         {
             return Path.Combine(_preferencesService.CurrentPreferences.DownloadTempFolder, downloadId);
+        }
+
+        // Keeps the user name out of logs that users paste into bug reports.
+        private static string HideUserFolder(string text)
+        {
+            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+            if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(home))
+            {
+                return text;
+            }
+
+            bool windows = OperatingSystem.IsWindows();
+
+            return text.Replace(home, windows ? "%USERPROFILE%" : "~",
+                windows ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
         }
 
         private static string GetFailureReason(string stage, AggregateException exception)
