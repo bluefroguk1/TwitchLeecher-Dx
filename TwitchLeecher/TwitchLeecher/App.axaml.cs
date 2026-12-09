@@ -125,7 +125,7 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    // The tray icon's tooltip says what is going on: % left on current downloads, else how many are paused,
+    // The tray icon's tooltip says what is going on: % done on current downloads, else how many are paused,
     // else how many watched searches there are.
     private void StartTrayTooltip()
     {
@@ -156,8 +156,8 @@ public partial class App : Application
 
             if (active.Count > 0)
             {
-                double left = active.Average(d => 100 - d.Progress);
-                detail = (active.Count == 1 ? "Downloading" : active.Count + " downloading") + " · " + left.ToString("0") + "% left";
+                double done = active.Average(d => d.Progress);
+                detail = (active.Count == 1 ? "Downloading" : active.Count + " downloading") + " · " + done.ToString("0") + "% done";
             }
             else if (paused > 0)
             {
