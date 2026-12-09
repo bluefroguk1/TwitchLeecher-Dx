@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows.Input;
 using TwitchLeecher.Core.Constants;
 using TwitchLeecher.Core.Events;
@@ -55,7 +56,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (result == null)
                 {
-                    ConnectInBrowser();
+                    await ConnectInBrowser();
                     return;
                 }
 
@@ -90,14 +91,25 @@ namespace TwitchLeecher.Gui.ViewModels
 
         // Fallback for systems without a web view: the user's browser redirects to the localhost listener.
         // Sub-only then stays a separate step on the sub-only screen.
-        private void ConnectInBrowser()
+        private async Task ConnectInBrowser()
         {
             string state = _authListener.StartListenForToken();
-            Process.Start(new ProcessStartInfo(Constants.AuthorizeUrl(state))
+
+            try
             {
-                UseShellExecute = true,
-                Verb = "open"
-            });
+                Process.Start(new ProcessStartInfo(Constants.AuthorizeUrl(state))
+                {
+                    UseShellExecute = true,
+                    Verb = "open"
+                });
+            }
+            catch (Win32Exception) when (!OperatingSystem.IsWindows())
+            {
+                // .NET opens links with xdg-open; when it's missing it tries to run the link itself
+                await _dialogService.ShowMessageBox("Twitch Leecher couldn't open a web browser to sign in." + Environment.NewLine +
+                    "Install libwebkit2gtk-4.1 to sign in inside the app, or xdg-utils to sign in with your browser.",
+                    "Sign in", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         #endregion Methods
