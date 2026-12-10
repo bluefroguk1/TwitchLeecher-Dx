@@ -230,7 +230,9 @@ namespace TwitchLeecher.Services.Services
 
                             if (downloadParams.Video.IsClip)
                             {
-                                DownloadClip(log, setStatus, setIsIndeterminate, downloadParams, outputFile);
+                                DownloadClip(log, setStatus, setIsIndeterminate, downloadParams, outputFile, cancellationToken);
+
+                                cancellationToken.ThrowIfCancellationRequested();
 
                                 List<string> clipWarnings = new List<string>();
 
@@ -309,7 +311,7 @@ namespace TwitchLeecher.Services.Services
                                 try
                                 {
                                     processingWarnings = _processingService.ConvertParts(log, setStatus, setProgress,
-                                        setIsIndeterminate, vodPlaylist, outputFile, cropInfo, cancellationToken, metadataFile);
+                                        setIsIndeterminate, vodPlaylist, outputFile, cropInfo, cancellationToken, metadataFile, keepTsOnFailure);
                                 }
                                 catch (Exception ex) when (ex is not OperationCanceledException && keepTsOnFailure)
                                 {
@@ -827,7 +829,8 @@ namespace TwitchLeecher.Services.Services
                         catch (Exception ex) when (!cancellationToken.IsCancellationRequested &&
                                                    ex is HttpRequestException or TaskCanceledException or IOException)
                         {
-                            if (ex is HttpRequestException { StatusCode: not null })
+                            // 403/404/410: Twitch answers so for chunks it no longer has; other statuses (429, 5xx) are worth a retry
+                            if (ex is HttpRequestException { StatusCode: HttpStatusCode.Forbidden or HttpStatusCode.NotFound or HttpStatusCode.Gone })
                             {
                                 warnings.Add("Video contains missing frames");
                                 log($"{Environment.NewLine}File '{part.RemoteFile}' is not available, skipping");
@@ -906,7 +909,7 @@ namespace TwitchLeecher.Services.Services
 
         // Clips are one small mp4: no playlist, chunks or ffmpeg step (#37)
         private void DownloadClip(Action<string> log, Action<string> setStatus, Action<bool> setIsIndeterminate,
-            DownloadParameters downloadParams, string outputFile)
+            DownloadParameters downloadParams, string outputFile, CancellationToken cancellationToken)
         {
             setStatus("Downloading");
             setIsIndeterminate(true);
@@ -932,7 +935,7 @@ namespace TwitchLeecher.Services.Services
             {
                 using (HttpRequestClient webClient = new HttpRequestClient())
                 {
-                    webClient.DownloadFile(clipUrl, partFile);
+                    webClient.DownloadFile(clipUrl, partFile, cancellationToken);
                 }
 
                 File.Move(partFile, outputFile, true);
@@ -1116,12 +1119,12 @@ namespace TwitchLeecher.Services.Services
 
                     try
                     {
-                        string base64 = Convert.ToBase64String(webClient.DownloadData(ChatHtmlWriter.EmoteUrl(id, highRes)));
+                        string base64 = Convert.ToBase64String(webClient.DownloadData(ChatHtmlWriter.EmoteUrl(id, highRes), cancellationToken));
                         // animated emotes come back as GIF, so keep the server's type
                         string type = webClient.GetResponseHeader("Content-Type") ?? "image/png";
                         sources[id] = "data:" + type + ";base64," + base64;
                     }
-                    catch (HttpRequestException ex)
+                    catch (Exception ex) when (ex is HttpRequestException or IOException)
                     {
                         log(Environment.NewLine + "Emote " + id + " could not be downloaded: " + ex.Message);
                     }
@@ -1272,7 +1275,11 @@ namespace TwitchLeecher.Services.Services
             }
 
             var needed = new Dictionary<string, (DriveInfo Drive, long Bytes)>();
-            needed[tempDrive.Name] = (tempDrive, size);
+            // chunks kept from before a pause are already on the drive
+            long kept = Directory.Exists(tempDir)
+                ? new DirectoryInfo(tempDir).EnumerateFiles().Sum(f => f.Length)
+                : 0;
+            needed[tempDrive.Name] = (tempDrive, Math.Max(0, size - kept));
             needed[outputDrive.Name] = (outputDrive, (needed.TryGetValue(outputDrive.Name, out var already) ? already.Bytes : 0) + size);
 
             foreach ((DriveInfo drive, long bytes) in needed.Values)

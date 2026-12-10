@@ -17,6 +17,6 @@ namespace TwitchLeecher.Services.Interfaces
         // returns a warning to show, or null.
         string CompressVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, string file, TimeSpan length, Core.Enums.CompressionLevel level, Core.Enums.CompressionEncoder encoder, CancellationToken cancellationToken);
 
-        IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, TwitchPlaylist vodPlaylist, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null);
+        IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, TwitchPlaylist vodPlaylist, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, bool keepParts = false);
     }
 }

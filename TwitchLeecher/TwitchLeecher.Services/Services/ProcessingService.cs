@@ -42,7 +42,7 @@ namespace TwitchLeecher.Services.Services
 
             log(Environment.NewLine + Environment.NewLine + "Merging all VOD parts into '" + concatFile + "'...");
 
-            using (FileStream outputStream = new FileStream(concatFile, FileMode.OpenOrCreate, FileAccess.Write))
+            using (FileStream outputStream = new FileStream(concatFile, FileMode.Create, FileAccess.Write))
             {
                 TwitchPlaylistPart initSegment = vodPlaylist.InitSegment;
 
@@ -98,7 +98,7 @@ namespace TwitchLeecher.Services.Services
 
         public IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus,
             Action<double> setProgress, Action<bool> setIsIndeterminate, TwitchPlaylist vodPlaylist,
-            string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null)
+            string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, bool keepParts = false)
         {
             // Streams init segment + chunks (the exact bytes ConcatParts would write) into ffmpeg's stdin, so no
             // merged intermediate file is needed. stdin is not seekable, so the input-side -ss used for CropStart
@@ -118,7 +118,7 @@ namespace TwitchLeecher.Services.Services
                 {
                     if (File.Exists(initSegment.LocalFile))
                     {
-                        if (!PipeFile(initSegment.LocalFile, stdin))
+                        if (!PipeFile(initSegment.LocalFile, stdin, !keepParts))
                         {
                             return;
                         }
@@ -143,7 +143,7 @@ namespace TwitchLeecher.Services.Services
                         continue;
                     }
 
-                    if (!PipeFile(part.LocalFile, stdin))
+                    if (!PipeFile(part.LocalFile, stdin, !keepParts))
                     {
                         // ffmpeg stopped reading (e.g. reached the -t limit); remaining chunks are not needed
                         return;
@@ -154,8 +154,8 @@ namespace TwitchLeecher.Services.Services
             return warnings;
         }
 
-        // Copies a chunk into ffmpeg's stdin and deletes it. Returns false if ffmpeg closed its input early.
-        private static bool PipeFile(string file, Stream stdin)
+        // Copies a chunk into ffmpeg's stdin and deletes it (unless the caller needs it for a fallback). Returns false if ffmpeg closed its input early.
+        private static bool PipeFile(string file, Stream stdin, bool delete)
         {
             using (FileStream fs = new FileStream(file, FileMode.Open, FileAccess.Read))
             {
@@ -175,7 +175,11 @@ namespace TwitchLeecher.Services.Services
                 }
             }
 
-            FileSystem.DeleteFile(file);
+            if (delete)
+            {
+                FileSystem.DeleteFile(file);
+            }
+
             return true;
         }
 
@@ -371,8 +375,9 @@ namespace TwitchLeecher.Services.Services
 
                 using (Process p = Process.Start(psi))
                 {
-                    p.StandardError.ReadToEnd();
-                    p.StandardOutput.ReadToEnd();
+                    // drain both pipes in the background so a hung encoder can still be timed out
+                    p.StandardError.ReadToEndAsync();
+                    p.StandardOutput.ReadToEndAsync();
 
                     if (!p.WaitForExit(15000))
                     {
