@@ -70,6 +70,9 @@ namespace TwitchLeecher.Services.Services
 
         private volatile bool _paused;
 
+        // one video is joined, converted and compressed at a time, while the next one may already download
+        private readonly SemaphoreSlim _processingGate = new SemaphoreSlim(1);
+
         #endregion Fields
 
         #region Constructors
@@ -171,7 +174,9 @@ namespace TwitchLeecher.Services.Services
             {
                 try
                 {
-                    if (!_downloads.Where(d => d.DownloadState == DownloadState.Downloading).Any())
+                    // One download at a time, but it needn't wait for the one before to be converted. At most two at once,
+                    // so fetched chunks don't pile up on the drive behind a slow compression.
+                    if (!_downloads.Any(d => d.CanPause) && _downloads.Count(d => d.IsDownloading) < 2)
                     {
                         TwitchVideoDownload download = _downloads.Where(d => d.DownloadState == DownloadState.Queued)
                             .FirstOrDefault();
@@ -209,6 +214,9 @@ namespace TwitchLeecher.Services.Services
                         Action<string> setStatus = download.SetStatus;
                         Action<double> setProgress = download.SetProgress;
                         Action<bool> setIsIndeterminate = download.SetIsIndeterminate;
+
+                        // set while this download holds _processingGate
+                        bool processing = false;
 
                         // Names the step that is running, so a failure can say what went wrong.
                         string stage = "Couldn't start the download";
@@ -284,7 +292,7 @@ namespace TwitchLeecher.Services.Services
                             cancellationToken.ThrowIfCancellationRequested();
 
                             stage = "Not enough disk space";
-                            CheckFreeSpace(log, downloadParams, tempDir, outputFile);
+                            CheckFreeSpace(log, setStatus, downloadId, downloadParams, tempDir, outputFile, cancellationToken);
 
                             stage = "Network error";
                             var downloadWarnings = DownloadParts(log, setStatus, setProgress, download, vodPlaylist,
@@ -294,6 +302,16 @@ namespace TwitchLeecher.Services.Services
 
                             // joining uses up the chunks, so from here on it is finish or cancel
                             download.SetChunksDone();
+
+                            if (!_processingGate.Wait(0))
+                            {
+                                setStatus("Waiting for the video before it");
+                                setIsIndeterminate(true);
+                                _processingGate.Wait(cancellationToken);
+                            }
+
+                            processing = true;
+                            setIsIndeterminate(false);
 
                             stage = "Couldn't create the output folder";
                             CheckOutputDirectory(log, Path.GetDirectoryName(outputFile));
@@ -393,6 +411,11 @@ namespace TwitchLeecher.Services.Services
 
                         Task continueTask = downloadVideoTask.ContinueWith((Task<IEnumerable<string>> task) =>
                         {
+                            if (processing)
+                            {
+                                _processingGate.Release();
+                            }
+
                             download.SetTransferring(false);
                             setIsIndeterminate(false);
 
@@ -1271,7 +1294,42 @@ namespace TwitchLeecher.Services.Services
         // Fails early, before any chunk is downloaded, when a drive can't hold the download: the chunks on the temp
         // drive and the finished file on the output drive (twice on one drive when they share it). An unknown size passes;
         // the estimate uses the peak bitrate, so it errs on the large side.
-        private static void CheckFreeSpace(Action<string> log, DownloadParameters downloadParams, string tempDir, string outputFile)
+        private void CheckFreeSpace(Action<string> log, Action<string> setStatus, string downloadId,
+            DownloadParameters downloadParams, string tempDir, string outputFile, CancellationToken cancellationToken)
+        {
+            // a video still being converted needs room for its finished file too, and for the compressed copy
+            List<TwitchVideoDownload> converting;
+
+            lock (_changeDownloadLockObject)
+            {
+                converting = _downloads.Where(d => d.IsDownloading && d.Id != downloadId).ToList();
+            }
+
+            bool compress(TwitchVideoDownload d) => d.DownloadParams.Compress ?? _preferencesService.CurrentPreferences.DownloadCompress;
+
+            string problem = FreeSpaceProblem(log, downloadParams, tempDir, outputFile,
+                converting.Sum(d => d.DownloadParams.EstimatedSizeBytes * (compress(d) ? 2 : 1)));
+
+            if (problem != null && converting.Count > 0)
+            {
+                log(Environment.NewLine + "Waiting until the video before it is finished and its temporary files are gone.");
+                setStatus("Waiting for disk space");
+
+                Task.WaitAll(converting.Select(d => _downloadTasks.TryGetValue(d.Id, out DownloadTask t) ? t.ContinueTask : Task.CompletedTask)
+                    .ToArray(), cancellationToken);
+
+                problem = FreeSpaceProblem(log, downloadParams, tempDir, outputFile, 0);
+            }
+
+            if (problem != null)
+            {
+                throw new ApplicationException(problem);
+            }
+        }
+
+        // null = enough space. reserved: bytes another download may still need, on whichever of the drives.
+        private static string FreeSpaceProblem(Action<string> log, DownloadParameters downloadParams, string tempDir,
+            string outputFile, long reserved)
         {
             long size = downloadParams.EstimatedSizeBytes;
             DriveInfo tempDrive = DriveOf(tempDir);
@@ -1279,7 +1337,7 @@ namespace TwitchLeecher.Services.Services
 
             if (size <= 0 || tempDrive == null || outputDrive == null)
             {
-                return;
+                return null;
             }
 
             var needed = new Dictionary<string, (DriveInfo Drive, long Bytes)>();
@@ -1290,18 +1348,21 @@ namespace TwitchLeecher.Services.Services
             needed[tempDrive.Name] = (tempDrive, Math.Max(0, size - kept));
             needed[outputDrive.Name] = (outputDrive, (needed.TryGetValue(outputDrive.Name, out var already) ? already.Bytes : 0) + size);
 
-            foreach ((DriveInfo drive, long bytes) in needed.Values)
+            foreach ((DriveInfo drive, long own) in needed.Values)
             {
+                long bytes = own + reserved;
                 long free = drive.AvailableFreeSpace;
                 log(Environment.NewLine + Environment.NewLine + "Free space on " + drive.Name + ": about " + Gigabytes(bytes) +
                     " needed, " + Gigabytes(free) + " free");
 
                 if (free < bytes)
                 {
-                    throw new ApplicationException("Not enough free space on " + drive.Name + " for this download: it needs about " +
-                                                   Gigabytes(bytes) + ", and " + Gigabytes(free) + " is free.");
+                    return "Not enough free space on " + drive.Name + " for this download: it needs about " +
+                           Gigabytes(bytes) + ", and " + Gigabytes(free) + " is free.";
                 }
             }
+
+            return null;
         }
 
         // the most specific mounted drive holding the path (on Linux "/" is rarely the right answer on its own)
