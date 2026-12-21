@@ -28,10 +28,6 @@
             <DependentUpon>InfoView.axaml</DependentUpon>
             <SubType>Code</SubType>
         </Compile>
-        <Compile Update="Views\LoadingView.axaml.cs">
-            <DependentUpon>LoadingView.axaml</DependentUpon>
-            <SubType>Code</SubType>
-        </Compile>
         <Compile Update="Views\LogView.axaml.cs">
             <DependentUpon>LogView.axaml</DependentUpon>
             <SubType>Code</SubType>
@@ -76,10 +72,6 @@
             <DependentUpon>InfoView.axaml</DependentUpon>
             <SubType>Code</SubType>
         </Compile>
-        <Compile Update="Views\LoadingView.axaml.cs">
-            <DependentUpon>LoadingView.axaml</DependentUpon>
-            <SubType>Code</SubType>
-        </Compile>
         <Compile Update="Views\LogView.axaml.cs">
             <DependentUpon>LogView.axaml</DependentUpon>
             <SubType>Code</SubType>
@@ -119,7 +111,6 @@
         <AdditionalFiles Include="Views\DownloadsView.axaml" />
         <AdditionalFiles Include="Views\DownloadView.axaml" />
         <AdditionalFiles Include="Views\InfoView.axaml" />
-        <AdditionalFiles Include="Views\LoadingView.axaml" />
         <AdditionalFiles Include="Views\LogView.axaml" />
         <AdditionalFiles Include="Views\MainWindow.axaml" />
         <AdditionalFiles Include="Views\PreferencesView.axaml" />
@@ -139,10 +130,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
         <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.2" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-        <PackageReference Include="Deadpikle.AvaloniaProgressRing" Version="0.11.0" />
     </ItemGroup>
     <ItemGroup>
         <Resource Include="..\Resources\Images\TL_Icon.png">

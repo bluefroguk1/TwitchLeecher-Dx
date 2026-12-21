@@ -41,11 +41,6 @@ namespace TwitchLeecher.Gui.Services
             Navigate(_services.GetRequiredService<AuthViewModel>());
         }
 
-        public void ShowLoading()
-        {
-            Navigate(_services.GetRequiredService<LoadingViewModel>());
-        }
-
         public void ShowSearch()
         {
             // already there (a search started from the form keeps the sidebar): don't build a second form
@@ -55,12 +50,6 @@ namespace TwitchLeecher.Gui.Services
             }
 
             Navigate(_services.GetRequiredService<SearchViewModel>());
-        }
-
-        // results are shown in the right-hand pane of the Search page
-        public void ShowSearchResults()
-        {
-            ShowSearch();
         }
 
         public void ShowDownload(DownloadParameters downloadParams)

@@ -26,7 +26,6 @@ namespace TwitchLeecher.Gui.Modules
             services.AddTransient<DownloadViewModel>();
             services.AddTransient<DownloadsViewModel>();
             services.AddTransient<InfoViewModel>();
-            services.AddTransient<LoadingViewModel>();
             services.AddTransient<LogViewModel>();
             services.AddTransient<PreferencesViewModel>();
             services.AddTransient<SearchViewModel>();

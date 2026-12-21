@@ -6,11 +6,7 @@ namespace TwitchLeecher.Gui.Interfaces
     {
         void ShowAuth();
 
-        void ShowLoading();
-
         void ShowSearch();
-
-        void ShowSearchResults();
 
         void ShowDownload(DownloadParameters downloadParams);
 
