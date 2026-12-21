@@ -226,42 +226,39 @@ namespace TwitchLeecher.Services.Services
                     return ex.StatusCode == HttpStatusCode.Unauthorized ? false : null;
                 }
 
-                if (!string.IsNullOrWhiteSpace(jsonStr))
+                JsonObject json;
+
+                try
                 {
-                    JsonObject json;
+                    json = JsonNodeExtensions.ParseObject(jsonStr);
+                }
+                catch (JsonException)
+                {
+                    // empty or not from Twitch, e.g. the login page of a public Wi-Fi
+                    return null;
+                }
 
-                    try
+                if (json != null)
+                {
+                    string login = json.Value<string>("login");
+                    string userId = json.Value<string>("user_id");
+                    string clientId = json.Value<string>("client_id");
+
+                    string checkClientId = subOnly ? Constants.ClientIdWeb : Constants.ClientId;
+
+                    if (
+                        !string.IsNullOrWhiteSpace(login)
+                        && !string.IsNullOrWhiteSpace(userId)
+                        && !string.IsNullOrWhiteSpace(clientId)
+                        && clientId.Equals(checkClientId, StringComparison.OrdinalIgnoreCase)
+                    )
                     {
-                        json = JsonNodeExtensions.ParseObject(jsonStr);
-                    }
-                    catch (JsonException)
-                    {
-                        // not Twitch answering, e.g. the login page of a public Wi-Fi
-                        return null;
-                    }
-
-                    if (json != null)
-                    {
-                        string login = json.Value<string>("login");
-                        string userId = json.Value<string>("user_id");
-                        string clientId = json.Value<string>("client_id");
-
-                        string checkClientId = subOnly ? Constants.ClientIdWeb : Constants.ClientId;
-
-                        if (
-                            !string.IsNullOrWhiteSpace(login)
-                            && !string.IsNullOrWhiteSpace(userId)
-                            && !string.IsNullOrWhiteSpace(clientId)
-                            && clientId.Equals(checkClientId, StringComparison.OrdinalIgnoreCase)
-                        )
+                        if (!subOnly)
                         {
-                            if (!subOnly)
-                            {
-                                SignedInLogin = login;
-                            }
-
-                            return true;
+                            SignedInLogin = login;
                         }
+
+                        return true;
                     }
                 }
             }
