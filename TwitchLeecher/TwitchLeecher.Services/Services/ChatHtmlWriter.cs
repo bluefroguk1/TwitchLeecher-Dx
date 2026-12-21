@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.RegularExpressions;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Shared.Extensions;
@@ -38,6 +39,7 @@ namespace TwitchLeecher.Services.Services
             IReadOnlyDictionary<string, string> emoteSources, ChatExtras extras = null, bool highRes = false)
         {
             StringBuilder sb = new StringBuilder();
+            EmbeddedImages embedded = new EmbeddedImages();
 
             sb.Append("<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>")
                 .Append(WebUtility.HtmlEncode(title)).Append(" - Chat</title><style>\n")
@@ -61,7 +63,7 @@ namespace TwitchLeecher.Services.Services
                 {
                     if (extras != null && extras.Badges.TryGetValue(badge, out ChatImage image))
                     {
-                        AppendImg(sb, image.Src, image.Title ?? badge, "g");
+                        sb.Append(Img(embedded, image.Src, image.Title ?? badge, "g"));
                     }
                 }
 
@@ -74,7 +76,7 @@ namespace TwitchLeecher.Services.Services
                 void Emote(string src, string code)
                 {
                     sb.Append("<span class=\"e\">");
-                    AppendImg(sb, src, code);
+                    sb.Append(Img(embedded, src, code));
                     sb.Append("</span>");
                     emoteEnd = sb.Length;
                 }
@@ -97,7 +99,7 @@ namespace TwitchLeecher.Services.Services
                             {
                                 // on top of the emote before: drop the space and put it inside that emote's box
                                 sb.Length = emoteEnd;
-                                string overlay = Img(tp.Src, word, "z");
+                                string overlay = Img(embedded, tp.Src, word, "z");
                                 sb.Insert(emoteEnd - "</span>".Length, overlay);
                                 emoteEnd += overlay.Length;
                                 continue;
@@ -117,7 +119,7 @@ namespace TwitchLeecher.Services.Services
                                      int.TryParse(cheer.Groups[2].Value, out int bits) &&
                                      tiers.LastOrDefault(t => t.Bits <= bits) is CheerTier tier)
                             {
-                                AppendImg(sb, tier.Src, word);
+                                sb.Append(Img(embedded, tier.Src, word));
                                 sb.Append("<span class=\"b\" style=\"color:")
                                     .Append(HexColor.IsMatch(tier.Color ?? "") ? tier.Color : "#efeff1").Append("\">")
                                     .Append(bits.ToString(CultureInfo.InvariantCulture)).Append("</span>");
@@ -148,19 +150,57 @@ namespace TwitchLeecher.Services.Services
                 sb.Append("</p>\n");
             }
 
+            embedded.AppendScript(sb);
+
             return sb.Append("</body></html>\n").ToString();
         }
 
-        private static void AppendImg(StringBuilder sb, string src, string title, string cssClass = null)
-        {
-            sb.Append(Img(src, title, cssClass));
-        }
-
-        private static string Img(string src, string title, string cssClass = null)
+        private static string Img(EmbeddedImages embedded, string src, string title, string cssClass = null)
         {
             string alt = WebUtility.HtmlEncode(title);
-            return "<img" + (cssClass == null ? "" : " class=\"" + cssClass + "\"") + " src=\"" + WebUtility.HtmlEncode(src) +
-                   "\" alt=\"" + alt + "\" title=\"" + alt + "\">";
+            return "<img" + (cssClass == null ? "" : " class=\"" + cssClass + "\"") + embedded.SrcAttribute(src) +
+                   " alt=\"" + alt + "\" title=\"" + alt + "\">";
+        }
+
+        // Embedded images (data: URIs) are written once, in a script at the end of the page, and each use refers to its
+        // number. Writing them out at every use made pages of hundreds of MB, and too big to build for a long chat.
+        private sealed class EmbeddedImages
+        {
+            private readonly Dictionary<string, int> _numbers = new Dictionary<string, int>();
+
+            public string SrcAttribute(string src)
+            {
+                if (!src.StartsWith("data:", StringComparison.Ordinal))
+                {
+                    return " src=\"" + WebUtility.HtmlEncode(src) + "\"";
+                }
+
+                if (!_numbers.TryGetValue(src, out int number))
+                {
+                    number = _numbers.Count;
+                    _numbers[src] = number;
+                }
+
+                return " data-i=\"" + number.ToString(CultureInfo.InvariantCulture) + "\"";
+            }
+
+            public void AppendScript(StringBuilder sb)
+            {
+                if (_numbers.Count == 0)
+                {
+                    return;
+                }
+
+                sb.Append("<script>\nconst images=[\n");
+
+                foreach (string src in _numbers.OrderBy(n => n.Value).Select(n => n.Key))
+                {
+                    // the type part comes from a web server, so escape it for the script
+                    sb.Append('"').Append(JavaScriptEncoder.Default.Encode(src)).Append("\",\n");
+                }
+
+                sb.Append("];\nfor(const e of document.querySelectorAll(\"img[data-i]\"))e.src=images[e.dataset.i];\n</script>\n");
+            }
         }
 
         // Returns "#RRGGBB" readable on the dark background: the user's colour (or a stable palette pick), lightened if too dark
