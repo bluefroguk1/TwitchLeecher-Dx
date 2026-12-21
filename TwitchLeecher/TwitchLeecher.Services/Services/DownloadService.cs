@@ -999,33 +999,31 @@ namespace TwitchLeecher.Services.Services
         private static Dictionary<string, string> DownloadEmotes(List<TwitchChatMessage> messages, Action<string> log,
             CancellationToken cancellationToken)
         {
-            Dictionary<string, string> sources = new Dictionary<string, string>();
-            HashSet<string> ids = new HashSet<string>(messages.SelectMany(m => m.Fragments)
-                .Where(f => f.EmoteId != null).Select(f => f.EmoteId));
+            List<string> ids = messages.SelectMany(m => m.Fragments)
+                .Where(f => f.EmoteId != null).Select(f => f.EmoteId).Distinct().ToList();
+            ConcurrentDictionary<string, string> sources = new ConcurrentDictionary<string, string>();
 
             log(Environment.NewLine + "Embedding " + ids.Count + " emotes...");
 
-            using (WebClient webClient = new WebClient())
+            Parallel.ForEach(ids, new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cancellationToken }, id =>
             {
-                foreach (string id in ids)
+                try
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
-
-                    try
+                    using (WebClient webClient = new WebClient())
                     {
                         string base64 = Convert.ToBase64String(webClient.DownloadData(ChatHtmlWriter.EmoteUrl(id)));
                         // animated emotes come back as GIF, so keep the server's type
                         string type = webClient.ResponseHeaders?[HttpResponseHeader.ContentType] ?? "image/png";
                         sources[id] = "data:" + type + ";base64," + base64;
                     }
-                    catch (WebException ex)
-                    {
-                        log(Environment.NewLine + "Emote " + id + " could not be downloaded: " + ex.Message);
-                    }
                 }
-            }
+                catch (WebException ex)
+                {
+                    log(Environment.NewLine + "Emote " + id + " could not be downloaded: " + ex.Message);
+                }
+            });
 
-            return sources;
+            return new Dictionary<string, string>(sources);
         }
 
         private void CleanUp(string directory, Action<string> log)
