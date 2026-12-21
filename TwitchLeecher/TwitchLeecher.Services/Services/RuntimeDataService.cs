@@ -111,13 +111,8 @@ namespace TwitchLeecher.Services.Services
 
                 string configFile = Path.Combine(appDataFolder, RUNTIMEDATA_FILE);
 
-                doc.Save(configFile);
-
-                if (!OperatingSystem.IsWindows())
-                {
-                    // Holds the Twitch tokens; on Windows they are DPAPI-encrypted instead.
-                    File.SetUnixFileMode(configFile, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-                }
+                // Owner only: holds the Twitch tokens; on Windows they are DPAPI-encrypted instead.
+                FileSystem.WriteFile(configFile, doc.Save, ownerOnly: true);
 
                 _runtimeData = runtimeData;
             }
