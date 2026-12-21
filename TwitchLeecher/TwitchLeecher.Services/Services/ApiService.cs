@@ -1478,8 +1478,7 @@ namespace TwitchLeecher.Services.Services
                         }
                     }.ToJsonString();
 
-                    JsonNode comments = JsonNodeExtensions.ParseObject(webClient.UploadString(GQL_URL, request))
-                        .SelectToken("$.data.video.comments");
+                    JsonNode comments = GetChatPage(webClient, request, () => onPage(TimeSpan.FromSeconds(position)));
 
                     JsonArray edges = comments is JsonObject ? comments.Value<JsonArray>("edges") : null;
 
@@ -1538,6 +1537,34 @@ namespace TwitchLeecher.Services.Services
 
                     // shortcut: a single second with more messages than one page loses the overflow; move on so we never loop
                     position = added > 0 ? lastOffset : lastOffset + 1;
+                }
+            }
+        }
+
+        // A failed page must not pass for the end of the chat, or the saved chat stops short without a word.
+        // checkCanceled throws when the download was canceled.
+        private static JsonNode GetChatPage(HttpRequestClient webClient, string request, Action checkCanceled)
+        {
+            const int attempts = 3;
+
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    JsonObject reply = JsonNodeExtensions.ParseObject(webClient.UploadString(GQL_URL, request));
+                    JsonNode comments = reply.SelectToken("$.data.video.comments");
+
+                    if (comments is not JsonObject && reply["errors"] is JsonArray { Count: > 0 } errors)
+                    {
+                        throw new HttpRequestException("Twitch could not load the chat: " + errors[0]?["message"]);
+                    }
+
+                    return comments;
+                }
+                catch (HttpRequestException) when (attempt < attempts)
+                {
+                    checkCanceled();
+                    Thread.Sleep(TimeSpan.FromSeconds(2 * attempt));
                 }
             }
         }
