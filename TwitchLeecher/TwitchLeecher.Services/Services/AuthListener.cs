@@ -66,7 +66,7 @@ namespace TwitchLeecher.Services.Services
 
                             if (query.ContainsKey("access_token"))
                             {
-                                if (_authService.ValidateAuthentication(query["access_token"], false))
+                                if (await _authService.ValidateAuthentication(query["access_token"], false) == true)
                                 {
                                     _eventAggregator.GetEvent<AuthResultEvent>().Publish(true);
                                 }
@@ -74,7 +74,7 @@ namespace TwitchLeecher.Services.Services
                             else
                             {
                                 // Validates, stores the token and publishes SubOnlyAuthChangedEvent.
-                                _authService.ValidateAuthentication(query["sub_token"], true);
+                                await _authService.ValidateAuthentication(query["sub_token"], true);
                             }
 
                             return;

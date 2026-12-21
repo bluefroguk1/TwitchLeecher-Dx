@@ -66,7 +66,7 @@ namespace TwitchLeecher.Gui.ViewModels
                     return;
                 }
 
-                if (!_authService.ValidateAuthentication(result.AccessToken, false))
+                if (await _authService.ValidateAuthentication(result.AccessToken, false) != true)
                 {
                     await _dialogService.ShowMessageBox("Twitch could not validate the sign-in. Please try again.",
                         "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -74,7 +74,7 @@ namespace TwitchLeecher.Gui.ViewModels
                 }
 
                 // sub-only access is always set up at sign-in, so the user never has to ask for it
-                if (result.SubOnlyToken == null || !_authService.ValidateAuthentication(result.SubOnlyToken, true))
+                if (result.SubOnlyToken == null || await _authService.ValidateAuthentication(result.SubOnlyToken, true) != true)
                 {
                     await _dialogService.ShowMessageBox(
                         "You are signed in, but sub-only downloads could not be enabled. To try again, log out and sign in again.",

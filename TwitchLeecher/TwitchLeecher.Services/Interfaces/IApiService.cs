@@ -7,13 +7,14 @@ namespace TwitchLeecher.Services.Interfaces
 {
     public interface IApiService
     {
-        bool ValidateAuthentication(string accessToken, bool subOnly);
+        // true = accepted, false = Twitch rejected the token, null = could not tell (offline, Twitch down)
+        bool? ValidateAuthentication(string accessToken, bool subOnly);
 
         // Twitch login of the last main token that validated, for "Signed in as"
         string SignedInLogin { get; }
 
         // true = Twitch accepts the token, false = Twitch rejected it (expired, revoked, password changed),
-        // null = could not tell (offline, Twitch down). Unlike ValidateAuthentication it changes nothing.
+        // null = could not tell (offline, Twitch down). Unlike ValidateAuthentication it leaves SignedInLogin alone.
         bool? CheckToken(string accessToken, bool subOnly);
 
         void RevokeAuthentication(string accessToken, bool subOnly);

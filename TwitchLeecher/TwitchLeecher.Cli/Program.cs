@@ -365,7 +365,7 @@ public static class Program
     private static bool IsSignedIn(IServiceProvider provider)
     {
         string token = provider.GetRequiredService<IRuntimeDataService>().RuntimeData.AuthInfo?.AccessToken;
-        return !string.IsNullOrWhiteSpace(token) && provider.GetRequiredService<IApiService>().ValidateAuthentication(token, false);
+        return !string.IsNullOrWhiteSpace(token) && provider.GetRequiredService<IApiService>().ValidateAuthentication(token, false) == true;
     }
 
     private static TwitchVideoQuality FindQuality(List<TwitchVideoQuality> qualities, string wanted)

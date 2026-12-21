@@ -78,7 +78,7 @@ namespace TwitchLeecher.Gui.ViewModels
                 }
 
                 // Validates, stores the token and publishes SubOnlyAuthChangedEvent, which closes this screen.
-                if (result.SubOnlyToken != null && !_authService.ValidateAuthentication(result.SubOnlyToken, true))
+                if (result.SubOnlyToken != null && await _authService.ValidateAuthentication(result.SubOnlyToken, true) != true)
                 {
                     await _dialogService.ShowMessageBox("Twitch could not validate the sub-only token. Please try again.",
                         "Sub-only", MessageBoxButton.OK, MessageBoxImage.Error);

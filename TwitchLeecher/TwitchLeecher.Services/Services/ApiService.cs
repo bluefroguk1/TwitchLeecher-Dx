@@ -12,6 +12,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using TwitchLeecher.Core.Constants;
 using TwitchLeecher.Core.Enums;
@@ -203,7 +204,7 @@ namespace TwitchLeecher.Services.Services
 
         public string SignedInLogin { get; private set; }
 
-        public bool ValidateAuthentication(string accessToken, bool subOnly)
+        public bool? ValidateAuthentication(string accessToken, bool subOnly)
         {
             if (string.IsNullOrWhiteSpace(accessToken))
             {
@@ -220,15 +221,25 @@ namespace TwitchLeecher.Services.Services
                 {
                     jsonStr = webClient.DownloadString(AUTH_URL);
                 }
-                catch (HttpRequestException)
+                catch (HttpRequestException ex)
                 {
-                    // Any HttpRequestException indicates that the access token could not be verified
-                    return false;
+                    // only 401 means the token is bad; anything else is network or Twitch trouble
+                    return ex.StatusCode == HttpStatusCode.Unauthorized ? false : null;
                 }
 
                 if (!string.IsNullOrWhiteSpace(jsonStr))
                 {
-                    JsonObject json = JsonNodeExtensions.ParseObject(jsonStr);
+                    JsonObject json;
+
+                    try
+                    {
+                        json = JsonNodeExtensions.ParseObject(jsonStr);
+                    }
+                    catch (JsonException)
+                    {
+                        // not Twitch answering, e.g. the login page of a public Wi-Fi
+                        return null;
+                    }
 
                     if (json != null)
                     {
