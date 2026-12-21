@@ -24,6 +24,9 @@ namespace TwitchLeecher.Gui.ViewModels
         private bool _isAuthenticated;
         private bool _isAuthenticatedSubOnly;
 
+        // done once the saved sign-in has been checked at start-up
+        private readonly TaskCompletionSource _signInChecked = new TaskCompletionSource();
+
         private bool _showAuthError;
         private bool _showAuthSubOnlyError;
 
@@ -351,13 +354,13 @@ namespace TwitchLeecher.Gui.ViewModels
             DownloadsCount = count;
         }
 
-        public void Loaded()
+        public async void Loaded()
         {
             try
             {
-                CheckAuthenticationSubOnly();
+                await CheckAuthenticationSubOnly();
 
-                if (!CheckAuthentication())
+                if (!await CheckAuthentication())
                 {
                     _navigationService.ShowAuth();
                 }
@@ -370,11 +373,17 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 _dialogService.ShowAndLogException(ex);
             }
+            finally
+            {
+                _signInChecked.TrySetResult();
+            }
         }
 
-        public void Shown()
+        public async void Shown()
         {
             ShowUpdateDialog();
+
+            await _signInChecked.Task;
 
             if (_showAuthError)
             {
@@ -391,29 +400,30 @@ namespace TwitchLeecher.Gui.ViewModels
             }
         }
 
-        private bool CheckAuthentication()
+        private async Task<bool> CheckAuthentication()
         {
             AuthInfo authInfo = _runtimeDataService.RuntimeData.AuthInfo;
 
             if (authInfo != null && !string.IsNullOrWhiteSpace(authInfo.AccessToken))
             {
-                bool valid = _authService.ValidateAuthentication(authInfo.AccessToken, false);
+                // offline or Twitch down: carry on with the saved sign-in instead of asking for a new one
+                bool rejected = await _authService.ValidateAuthentication(authInfo.AccessToken, false) == false;
 
-                _showAuthError = !valid;
+                _showAuthError = rejected;
 
-                return valid;
+                return !rejected;
             }
 
             return false;
         }
 
-        private void CheckAuthenticationSubOnly()
+        private async Task CheckAuthenticationSubOnly()
         {
             AuthInfo authInfo = _runtimeDataService.RuntimeData.AuthInfo;
 
             if (authInfo != null && !string.IsNullOrWhiteSpace(authInfo.AccessTokenSubOnly))
             {
-                _showAuthSubOnlyError = !_authService.ValidateAuthentication(authInfo.AccessTokenSubOnly, true);
+                _showAuthSubOnlyError = await _authService.ValidateAuthentication(authInfo.AccessTokenSubOnly, true) == false;
             }
         }
 
@@ -441,6 +451,9 @@ namespace TwitchLeecher.Gui.ViewModels
 
         private void ShowSearchOnStart()
         {
+            // logging out paused the queue
+            _downloadService.Resume();
+
             _navigationService.ShowSearch();
             SearchOnStartup();
         }

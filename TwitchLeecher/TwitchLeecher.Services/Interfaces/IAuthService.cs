@@ -1,4 +1,6 @@
-﻿namespace TwitchLeecher.Services.Interfaces
+﻿using System.Threading.Tasks;
+
+namespace TwitchLeecher.Services.Interfaces
 {
     public interface IAuthService
     {
@@ -7,7 +9,9 @@
         // Twitch login of the signed-in account, or null
         string UserName { get; }
 
-        bool ValidateAuthentication(string accessToken, bool subOnly);
+        // Stores an accepted token and drops a rejected one. null = could not tell (offline, Twitch down):
+        // a saved token is kept and still used, a new one is not stored.
+        Task<bool?> ValidateAuthentication(string accessToken, bool subOnly);
 
         void RevokeAuthentication();
     }

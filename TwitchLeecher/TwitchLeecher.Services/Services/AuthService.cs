@@ -1,4 +1,5 @@
-﻿using TwitchLeecher.Core.Events;
+﻿using System.Threading.Tasks;
+using TwitchLeecher.Core.Events;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
 using TwitchLeecher.Shared.Events;
@@ -66,13 +67,26 @@ namespace TwitchLeecher.Services.Services
             return curAuthInfo;
         }
 
-        public bool ValidateAuthentication(string accessToken, bool subOnly)
+        public async Task<bool?> ValidateAuthentication(string accessToken, bool subOnly)
         {
-            AuthInfo authInfo = GetCurrentAuthInfo();
-
             if (!string.IsNullOrWhiteSpace(accessToken))
             {
-                if (_apiService.ValidateAuthentication(accessToken, subOnly))
+                // the web request runs in the background, the events below on the caller's (UI) thread
+                bool? valid = await Task.Run(() => _apiService.ValidateAuthentication(accessToken, subOnly));
+
+                AuthInfo authInfo = GetCurrentAuthInfo();
+
+                if (valid == null)
+                {
+                    if (accessToken == (subOnly ? authInfo.AccessTokenSubOnly : authInfo.AccessToken))
+                    {
+                        FireIsAuthorizedChanged(authInfo);
+                    }
+
+                    return null;
+                }
+
+                if (valid.Value)
                 {
                     if (subOnly)
                     {
