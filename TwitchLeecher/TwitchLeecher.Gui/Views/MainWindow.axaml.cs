@@ -20,7 +20,9 @@ namespace TwitchLeecher.Gui.Views
         private readonly IRuntimeDataService _runtimeDataService;
         private readonly IPreferencesService _preferencesService;
         private readonly NamedPipeManager _namedPipeManager;
+        private readonly MainWindowVM _viewModel;
 
+        private bool _started;
         private bool _shown;
 
         private bool _trayPromptOpen;
@@ -36,6 +38,7 @@ namespace TwitchLeecher.Gui.Views
             IEventAggregator eventAggregator,
             IPreferencesService preferencesService)
         {
+            _viewModel = viewModel;
             _dialogService = dialogService;
             _runtimeDataService = runtimeDataService;
             _preferencesService = preferencesService;
@@ -46,7 +49,7 @@ namespace TwitchLeecher.Gui.Views
 
             // the login callback arrives in the browser, so pull the app back in front afterwards
             eventAggregator.GetEvent<AuthResultEvent>().Subscribe(OnSignedIn);
-            eventAggregator.GetEvent<SubOnlyAuthChangedEvent>().Subscribe(OnSignedIn);
+            eventAggregator.GetEvent<SubOnlyAuthChangedEvent>().Subscribe(OnSubOnlyChanged);
 
             InitializeComponent();
 
@@ -70,13 +73,7 @@ namespace TwitchLeecher.Gui.Views
 
             Loaded += (s, e) =>
             {
-                DataContext = viewModel;
-
-                if (viewModel != null)
-                {
-                    viewModel.Loaded();
-                }
-
+                Start();
                 LoadWindowState();
             };
 
@@ -134,6 +131,20 @@ namespace TwitchLeecher.Gui.Views
 
         #region Methods
 
+        // The sign-in check, the saved queue, watched searches and the schedule. Runs when the window first opens, or
+        // straight away for a start in the tray, where the window may not open for days.
+        public void Start()
+        {
+            if (_started)
+            {
+                return;
+            }
+
+            _started = true;
+            DataContext = _viewModel;
+            _viewModel?.Loaded();
+        }
+
         private void OnPipeMessage(string message)
         {
             if (message == "Activate")
@@ -147,6 +158,15 @@ namespace TwitchLeecher.Gui.Views
             if (signedIn)
             {
                 BringToFront();
+            }
+        }
+
+        // The check of the saved sign-in at start-up also ends up here; it must not open a window hidden in the tray.
+        private void OnSubOnlyChanged(bool signedIn)
+        {
+            if (IsVisible)
+            {
+                OnSignedIn(signedIn);
             }
         }
 

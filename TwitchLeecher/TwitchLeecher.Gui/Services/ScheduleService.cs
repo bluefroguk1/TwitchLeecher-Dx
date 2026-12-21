@@ -45,7 +45,15 @@ namespace TwitchLeecher.Gui.Services
 
             if (!prefs.ScheduleEnabled)
             {
-                // nothing to do, and a later switch-on must not see a stale "was open"
+                // no window will open for these any more
+                foreach (TwitchVideoDownload download in _downloadService.Downloads
+                             .Where(d => d.DownloadState == DownloadState.Paused && d.DownloadParams.WaitForSchedule)
+                             .ToList())
+                {
+                    _downloadService.Resume(download.Id);
+                }
+
+                // a later switch-on must not see a stale "was open"
                 _wasOpen = null;
                 _startedBySchedule.Clear();
                 return;
@@ -70,8 +78,7 @@ namespace TwitchLeecher.Gui.Services
                 // window closed: hold what the schedule started, it carries on next time
                 foreach (TwitchVideoDownload download in _downloadService.Downloads
                              .Where(d => _startedBySchedule.Contains(d.Id) &&
-                                         (d.DownloadState == DownloadState.Queued ||
-                                          d.DownloadState == DownloadState.Downloading))
+                                         (d.DownloadState == DownloadState.Queued || d.CanPause))
                              .ToList())
                 {
                     download.DownloadParams.WaitForSchedule = true;
