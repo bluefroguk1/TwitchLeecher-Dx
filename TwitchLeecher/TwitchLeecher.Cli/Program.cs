@@ -297,7 +297,16 @@ public static class Program
             downloadService.Cancel(download.Id);
         };
 
-        return WaitFor(download);
+        int result = WaitFor(download);
+
+        // an interrupted download is kept so the app can resume it; here nothing can, so clean up its chunks
+        while (download.IsPaused && downloadService.Downloads.Contains(download))
+        {
+            downloadService.Remove(download.Id);
+            Thread.Sleep(100);
+        }
+
+        return result;
     }
 
     // Prints status and progress until the download ends; the download service runs it on its own timer.
@@ -310,7 +319,7 @@ public static class Program
         {
             DownloadState state = download.DownloadState;
 
-            if (state is DownloadState.Done or DownloadState.CompletedWithWarning or DownloadState.Error or DownloadState.Canceled)
+            if (state is DownloadState.Done or DownloadState.CompletedWithWarning or DownloadState.Error or DownloadState.Canceled or DownloadState.Paused)
             {
                 if (live)
                 {
@@ -329,7 +338,8 @@ public static class Program
                     Console.Error.WriteLine(download.Log);
                 }
 
-                Console.WriteLine(state.GetDescription());
+                // paused = interrupted by a network or disk error
+                Console.WriteLine(state == DownloadState.Paused ? download.FailureReason : state.GetDescription());
 
                 if (chatLost)
                 {

@@ -9,9 +9,9 @@ namespace TwitchLeecher.Services.Interfaces
     {
         string FFMPEGExe { get; }
 
-        IEnumerable<string> ConcatParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, TwitchPlaylist vodPlaylist, string concatFile);
+        IEnumerable<string> ConcatParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, TwitchPlaylist vodPlaylist, string concatFile, CancellationToken cancellationToken);
 
-        void ConvertVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, string metadataFile = null);
+        void ConvertVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null);
 
         // Re-encodes a finished video to save space. Replaces the file only if the result is smaller;
         // returns a warning to show, or null.

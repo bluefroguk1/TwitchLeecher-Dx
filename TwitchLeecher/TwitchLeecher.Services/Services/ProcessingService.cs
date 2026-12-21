@@ -33,7 +33,7 @@ namespace TwitchLeecher.Services.Services
         #region Methods
 
         public IEnumerable<string> ConcatParts(Action<string> log, Action<string> setStatus, Action<double> setProgress,
-            TwitchPlaylist vodPlaylist, string concatFile)
+            TwitchPlaylist vodPlaylist, string concatFile, CancellationToken cancellationToken)
         {
             var warnings = new List<string>();
             
@@ -67,6 +67,13 @@ namespace TwitchLeecher.Services.Services
 
                 for (int i = 0; i < partsCount; i++)
                 {
+                    if (cancellationToken.IsCancellationRequested)
+                    {
+                        outputStream.Close();
+                        FileSystem.DeleteFile(concatFile);
+                        cancellationToken.ThrowIfCancellationRequested();
+                    }
+
                     TwitchPlaylistPart part = vodPlaylist[i];
 
                     if (!File.Exists(part.LocalFile)) {
@@ -91,9 +98,9 @@ namespace TwitchLeecher.Services.Services
 
 
         public void ConvertVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress,
-            Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, string metadataFile = null)
+            Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null)
         {
-            RunFfmpeg(log, setStatus, setProgress, setIsIndeterminate, sourceFile, outputFile, cropInfo, null, metadataFile: metadataFile);
+            RunFfmpeg(log, setStatus, setProgress, setIsIndeterminate, sourceFile, outputFile, cropInfo, null, cancellationToken, metadataFile);
         }
 
         public IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus,
@@ -546,10 +553,6 @@ namespace TwitchLeecher.Services.Services
                 psi.ArgumentList.Add("-map_chapters");
                 psi.ArgumentList.Add("1");
             }
-            psi.ArgumentList.Add("-analyzeduration");
-            psi.ArgumentList.Add(int.MaxValue.ToString(CultureInfo.InvariantCulture));
-            psi.ArgumentList.Add("-probesize");
-            psi.ArgumentList.Add(int.MaxValue.ToString(CultureInfo.InvariantCulture));
             psi.ArgumentList.Add("-c:v");
             psi.ArgumentList.Add("copy");
             psi.ArgumentList.Add("-c:a");
@@ -614,6 +617,12 @@ namespace TwitchLeecher.Services.Services
                 p.BeginErrorReadLine();
                 p.BeginOutputReadLine();
 
+                // a cancel stops ffmpeg straight away; the exit code below then reports it
+                using CancellationTokenRegistration killOnCancel = cancellationToken.Register(() =>
+                {
+                    try { p.Kill(true); } catch { }
+                });
+
                 if (piped)
                 {
                     try
@@ -627,6 +636,7 @@ namespace TwitchLeecher.Services.Services
                         try { if (!p.HasExited) p.Kill(true); } catch { }
                         p.WaitForExit();
                         try { if (File.Exists(outputFile)) File.Delete(outputFile); } catch { }
+                        cancellationToken.ThrowIfCancellationRequested();
                         throw;
                     }
                 }
@@ -639,6 +649,10 @@ namespace TwitchLeecher.Services.Services
                 }
                 else
                 {
+                    // a half-written video looks finished and blocks the retry with "File already exists"
+                    try { if (File.Exists(outputFile)) File.Delete(outputFile); } catch { }
+                    cancellationToken.ThrowIfCancellationRequested();
+
                     if (!logQueue.IsEmpty)
                     {
                         foreach (string line in logQueue)
