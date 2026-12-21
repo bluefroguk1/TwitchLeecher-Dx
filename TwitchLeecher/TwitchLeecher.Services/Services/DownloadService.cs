@@ -55,6 +55,9 @@ namespace TwitchLeecher.Services.Services
 
         private volatile bool _paused;
 
+        // one video is joined, converted and compressed at a time, while the next one may already download
+        private readonly SemaphoreSlim _processingGate = new SemaphoreSlim(1);
+
         #endregion Fields
 
         #region Constructors
@@ -153,7 +156,9 @@ namespace TwitchLeecher.Services.Services
             {
                 try
                 {
-                    if (!_downloads.Where(d => d.DownloadState == DownloadState.Downloading).Any())
+                    // One download at a time, but it needn't wait for the one before to be converted. At most two at once,
+                    // so fetched chunks don't pile up on the drive behind a slow compression.
+                    if (!_downloads.Any(d => d.CanPause) && _downloads.Count(d => d.IsDownloading) < 2)
                     {
                         TwitchVideoDownload download = _downloads.Where(d => d.DownloadState == DownloadState.Queued)
                             .FirstOrDefault();
@@ -191,6 +196,9 @@ namespace TwitchLeecher.Services.Services
                         Action<string> setStatus = download.SetStatus;
                         Action<double> setProgress = download.SetProgress;
                         Action<bool> setIsIndeterminate = download.SetIsIndeterminate;
+
+                        // set while this download holds _processingGate
+                        bool processing = false;
 
                         // Names the step that is running, so a failure can say what went wrong.
                         string stage = "Couldn't start the download";
@@ -263,6 +271,16 @@ namespace TwitchLeecher.Services.Services
 
                             // joining uses up the chunks, so from here on it is finish or cancel
                             download.SetChunksDone();
+
+                            if (!_processingGate.Wait(0))
+                            {
+                                setStatus("Waiting for the video before it");
+                                setIsIndeterminate(true);
+                                _processingGate.Wait(cancellationToken);
+                            }
+
+                            processing = true;
+                            setIsIndeterminate(false);
 
                             stage = "Couldn't create the output folder";
                             CheckOutputDirectory(log, Path.GetDirectoryName(outputFile));
@@ -341,6 +359,11 @@ namespace TwitchLeecher.Services.Services
 
                         Task continueTask = downloadVideoTask.ContinueWith((Task<IEnumerable<string>> task) =>
                         {
+                            if (processing)
+                            {
+                                _processingGate.Release();
+                            }
+
                             download.SetTransferring(false);
                             setIsIndeterminate(false);
 
