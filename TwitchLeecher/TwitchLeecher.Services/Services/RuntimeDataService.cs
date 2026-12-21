@@ -111,7 +111,8 @@ namespace TwitchLeecher.Services.Services
 
                 string configFile = Path.Combine(appDataFolder, RUNTIMEDATA_FILE);
 
-                doc.Save(configFile);
+                // owner only: holds the Twitch tokens
+                FileSystem.WriteFile(configFile, doc.Save, ownerOnly: true);
 
                 _runtimeData = runtimeData;
             }
