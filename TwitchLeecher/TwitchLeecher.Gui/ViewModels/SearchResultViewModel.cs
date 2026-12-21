@@ -37,6 +37,7 @@ namespace TwitchLeecher.Gui.ViewModels
         private readonly object _commandLockObject;
 
         private ICommand _viewCommand;
+        private bool _preparingDownload;
         private ICommand _downloadCommand;
         private ICommand _seachCommand;
 
@@ -380,49 +381,50 @@ namespace TwitchLeecher.Gui.ViewModels
             }
         }
 
-        private void DownloadVideo(string id)
+        private async void DownloadVideo(string id)
         {
+            TwitchVideo video = Videos.FirstOrDefault(v => v.Id == id);
+
+            // a second click while Twitch is still answering the first would open or queue it twice
+            if (video == null || _preparingDownload)
+            {
+                return;
+            }
+
+            _preparingDownload = true;
+
             try
             {
-                lock (_commandLockObject)
+                // API calls off the UI thread so the window stays responsive
+                (DownloadParameters downloadParams, string problem) = await Task.Run(() =>
                 {
-                    if (!string.IsNullOrWhiteSpace(id))
-                    {
-                        TwitchVideo video = Videos.Where(v => v.Id == id).FirstOrDefault();
+                    DownloadParameters p = _quickDownloadService.CreateDownloadParams(video, out string reason);
+                    return (p, reason);
+                });
 
-                        if (video != null)
-                        {
-                            DownloadParameters downloadParams = _quickDownloadService.CreateDownloadParams(video, out string problem);
+                if (downloadParams != null && !_preferencesService.CurrentPreferences.DownloadQuickDownload)
+                {
+                    _navigationService.ShowDownload(downloadParams);
+                    return;
+                }
 
-                            if (downloadParams == null)
-                            {
-                                _dialogService.ShowMessageBox(problem, "Download", MessageBoxButton.OK,
-                                    MessageBoxImage.Exclamation);
-                                return;
-                            }
+                // #96: quick download skips the dialog and queues with the default settings
+                string notQueued = downloadParams == null ? problem : _quickDownloadService.TryEnqueue(downloadParams);
 
-                            if (_preferencesService.CurrentPreferences.DownloadQuickDownload)
-                            {
-                                // #96: skip the dialog and queue with the default settings
-                                string notQueued = _quickDownloadService.TryEnqueue(downloadParams);
-                                if (notQueued != null)
-                                {
-                                    // the only feedback for a click that queued nothing
-                                    _dialogService.ShowMessageBox(notQueued, "Download", MessageBoxButton.OK,
-                                        MessageBoxImage.Exclamation);
-                                }
-                            }
-                            else
-                            {
-                                _navigationService.ShowDownload(downloadParams);
-                            }
-                        }
-                    }
+                if (notQueued != null)
+                {
+                    // the only feedback for a click that queued nothing
+                    await _dialogService.ShowMessageBox(notQueued, "Download", MessageBoxButton.OK,
+                        MessageBoxImage.Exclamation);
                 }
             }
             catch (Exception ex)
             {
                 _dialogService.ShowAndLogException(ex);
+            }
+            finally
+            {
+                _preparingDownload = false;
             }
         }
 
