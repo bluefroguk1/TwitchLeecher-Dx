@@ -282,7 +282,7 @@ namespace TwitchLeecher.Services.Services
 
                 string configFile = Path.Combine(appDataFolder, CONFIG_FILE);
 
-                doc.Save(configFile);
+                FileSystem.WriteFile(configFile, doc.Save);
 
                 _currentPreferences = preferences;
 
@@ -298,400 +298,99 @@ namespace TwitchLeecher.Services.Services
 
                 Preferences preferences = CreateDefault();
 
-                if (File.Exists(configFile))
+                if (!File.Exists(configFile))
                 {
-                    XDocument doc = XDocument.Load(configFile);
-
-                    XElement preferencesEl = doc.Root;
-
-                    if (preferencesEl != null)
-                    {
-                        XAttribute prefVersionAttr = preferencesEl.Attribute(PREFERENCES_VERSION_ATTR);
-
-                        if (prefVersionAttr != null && Version.TryParse(prefVersionAttr.Value, out Version prefVersion))
-                        {
-                            preferences.Version = prefVersion;
-                        }
-                        else
-                        {
-                            preferences.Version = new Version(1, 0);
-                        }
-
-                        XElement appEl = preferencesEl.Element(APP_EL);
-
-                        if (appEl != null)
-                        {
-                            XElement appCheckForUpdatesEl = appEl.Element(APP_CHECKFORUPDATES_EL);
-
-                            if (appCheckForUpdatesEl != null)
-                            {
-                                try
-                                {
-                                    preferences.AppCheckForUpdates = appCheckForUpdatesEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement appShowDonationButtonEl = appEl.Element(APP_SHOWDONATIONBUTTON_EL);
-
-                            if (appShowDonationButtonEl != null)
-                            {
-                                try
-                                {
-                                    preferences.AppShowDonationButton = appShowDonationButtonEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            var themeEl = appEl.Element(APP_THEME);
-                            if (themeEl != null)
-                            {
-                                try
-                                {
-                                    preferences.Theme = themeEl.GetValueAsString();
-                                    if (!AvailableThemes.Contains(preferences.Theme))
-                                    {
-                                        preferences.Theme = "New";
-                                    }
-                                }
-                                catch
-                                {
-                                    preferences.Theme = "New";
-                                }
-                            }
-                        }
-
-                        var maxConnectionsEl = preferencesEl.Element(MAX_CONNECTIONS_EL);
-                        if (maxConnectionsEl != null)
-                        {
-                            preferences.MaxConnectionCount = maxConnectionsEl.GetValueAsInt();
-                        }
-                        else
-                        {
-                            preferences.MaxConnectionCount = 10;
-                        }
-
-                        XElement searchEl = preferencesEl.Element(SEARCH_EL);
-
-                        if (searchEl != null)
-                        {
-                            XElement searchFavChannelsEl = searchEl.Element(SEARCH_FAVCHANNELS_EL);
-
-                            if (searchFavChannelsEl != null)
-                            {
-                                try
-                                {
-                                    string favChannelsStr = searchFavChannelsEl.GetValueAsString();
-
-                                    if (!string.IsNullOrWhiteSpace(favChannelsStr))
-                                    {
-                                        string[] channelList = favChannelsStr.Split(new char[] { ';' },
-                                            StringSplitOptions.RemoveEmptyEntries);
-
-                                        if (channelList.Length > 0)
-                                        {
-                                            preferences.SearchFavouriteChannels.AddRange(channelList);
-                                        }
-                                    }
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be parsed
-                                }
-                            }
-
-                            XElement searchChannelNameEl = searchEl.Element(SEARCH_CHANNELNAME_EL);
-
-                            if (searchChannelNameEl != null)
-                            {
-                                try
-                                {
-                                    preferences.SearchChannelName = searchChannelNameEl.GetValueAsString();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement searchVideoTypeEl = searchEl.Element(SEARCH_VIDEOTYPE_EL);
-
-                            if (searchVideoTypeEl != null)
-                            {
-                                try
-                                {
-                                    preferences.SearchVideoType = searchVideoTypeEl.GetValueAsEnum<VideoType>();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement searchLoadLimitTypeEl = searchEl.Element(SEARCH_LOADLIMITTYPE_EL);
-
-                            if (searchLoadLimitTypeEl != null)
-                            {
-                                try
-                                {
-                                    preferences.SearchLoadLimitType =
-                                        searchLoadLimitTypeEl.GetValueAsEnum<LoadLimitType>();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement searchLoadLastDaysEl = searchEl.Element(SEARCH_LOADLASTDAYS_EL);
-
-                            if (searchLoadLastDaysEl != null)
-                            {
-                                try
-                                {
-                                    preferences.SearchLoadLastDays = searchLoadLastDaysEl.GetValueAsInt();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement searchLoadLastVodsEl = searchEl.Element(SEARCH_LOADLASTVODS_EL);
-
-                            if (searchLoadLastVodsEl != null)
-                            {
-                                try
-                                {
-                                    preferences.SearchLoadLastVods = searchLoadLastVodsEl.GetValueAsInt();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement searchOnStartupEl = searchEl.Element(SEARCH_SEARCHONSTARTUP_EL);
-
-                            if (searchOnStartupEl != null)
-                            {
-                                try
-                                {
-                                    preferences.SearchOnStartup = searchOnStartupEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement searchDefaultFavouritesEl = searchEl.Element(SEARCH_DEFAULTFAVOURITES_EL);
-
-                            if (searchDefaultFavouritesEl != null)
-                            {
-                                try
-                                {
-                                    preferences.SearchDefaultFavourites = searchDefaultFavouritesEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-                        }
-
-                        XElement downloadEl = preferencesEl.Element(DOWNLOAD_EL);
-
-                        if (downloadEl != null)
-                        {
-                            XElement downloadTempFolderEl = downloadEl.Element(DOWNLOAD_TEMPFOLDER_EL);
-
-                            if (downloadTempFolderEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadTempFolder = downloadTempFolderEl.GetValueAsString();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement downloadFolderEl = downloadEl.Element(DOWNLOAD_FOLDER_EL);
-
-                            if (downloadFolderEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadFolder = downloadFolderEl.GetValueAsString();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement downloadFileNameEl = downloadEl.Element(DOWNLOAD_FILENAME_EL);
-
-                            if (downloadFileNameEl != null)
-                            {
-                                try
-                                {
-                                    if (preferences.Version.Pad() >= new Version(2, 0, 0, 0))
-                                    {
-                                        preferences.DownloadFileName = downloadFileNameEl.GetValueAsString();
-                                    }
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement downloadDefaultQualityEl = downloadEl.Element(DOWNLOAD_DEFAULTQUALITY_EL);
-
-                            if (downloadDefaultQualityEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadDefaultQuality = Preferences.DefaultQualities.Find(q =>
-                                        q.VerticalResolution == downloadDefaultQualityEl.GetValueAsInt());
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement donwloadSubfolderForFavEl = downloadEl.Element(DOWNLOAD_SUBFOLDERSFORFAV_EL);
-
-                            if (donwloadSubfolderForFavEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadSubfoldersForFav = donwloadSubfolderForFavEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement donwloadRemoveCompletedEl = downloadEl.Element(DOWNLOAD_REMOVECOMPLETED_EL);
-
-                            if (donwloadRemoveCompletedEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadRemoveCompleted = donwloadRemoveCompletedEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement downloadChatRealTimeEl = downloadEl.Element(DOWNLOAD_CHATREALTIME_EL);
-
-                            if (downloadChatRealTimeEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadChatRealTime = downloadChatRealTimeEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement downloadKeepTsOnFailureEl = downloadEl.Element(DOWNLOAD_KEEPTSONFAILURE_EL);
-
-                            if (downloadKeepTsOnFailureEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadKeepTsOnFailure = downloadKeepTsOnFailureEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement donwloadDisableConversionEl = downloadEl.Element(DOWNLOAD_DISABLECONVERSION_EL);
-
-                            if (donwloadDisableConversionEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadDisableConversion =
-                                        donwloadDisableConversionEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement downloadQuickDownloadEl = downloadEl.Element(DOWNLOAD_QUICKDOWNLOAD_EL);
-
-                            if (downloadQuickDownloadEl != null)
-                            {
-                                try
-                                {
-                                    preferences.DownloadQuickDownload = downloadQuickDownloadEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-                        }
-
-                        XElement miscEl = preferencesEl.Element(MISC_EL);
-
-                        if (miscEl != null)
-                        {
-                            XElement miscUseExternalPlayerEl = miscEl.Element(MISC_USEEXTERNALPLAYER_EL);
-
-                            if (miscUseExternalPlayerEl != null)
-                            {
-                                try
-                                {
-                                    preferences.MiscUseExternalPlayer = miscUseExternalPlayerEl.GetValueAsBool();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-
-                            XElement miscExternalPlayerEl = miscEl.Element(MISC_EXTERNALPLAYER_EL);
-
-                            if (miscExternalPlayerEl != null)
-                            {
-                                try
-                                {
-                                    preferences.MiscExternalPlayer = miscExternalPlayerEl.GetValueAsString();
-                                }
-                                catch
-                                {
-                                    // Value from config file could not be loaded, use default value
-                                }
-                            }
-                        }
-                    }
+                    return preferences;
                 }
 
+                XElement preferencesEl;
+
+                try
+                {
+                    preferencesEl = XDocument.Load(configFile).Root;
+                }
+                catch (XmlException)
+                {
+                    // damaged: start with the defaults, and keep the file because the next save would replace it
+                    File.Copy(configFile, configFile + ".bak", true);
+                    return preferences;
+                }
+
+                preferences.Version = Version.TryParse(preferencesEl.Attribute(PREFERENCES_VERSION_ATTR)?.Value, out Version prefVersion)
+                    ? prefVersion
+                    : new Version(1, 0);
+
+                Read(preferencesEl, MAX_CONNECTIONS_EL, el => preferences.MaxConnectionCount = el.GetValueAsInt());
+
+                XElement appEl = preferencesEl.Element(APP_EL);
+                Read(appEl, APP_CHECKFORUPDATES_EL, el => preferences.AppCheckForUpdates = el.GetValueAsBool());
+                Read(appEl, APP_SHOWDONATIONBUTTON_EL, el => preferences.AppShowDonationButton = el.GetValueAsBool());
+                Read(appEl, APP_THEME, el =>
+                {
+                    string theme = el.GetValueAsString();
+
+                    if (AvailableThemes.Contains(theme))
+                    {
+                        preferences.Theme = theme;
+                    }
+                });
+
+                XElement searchEl = preferencesEl.Element(SEARCH_EL);
+                Read(searchEl, SEARCH_FAVCHANNELS_EL, el => preferences.SearchFavouriteChannels.AddRange(
+                    el.GetValueAsString().Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)));
+                Read(searchEl, SEARCH_CHANNELNAME_EL, el => preferences.SearchChannelName = el.GetValueAsString());
+                Read(searchEl, SEARCH_VIDEOTYPE_EL, el => preferences.SearchVideoType = el.GetValueAsEnum<VideoType>());
+                Read(searchEl, SEARCH_LOADLIMITTYPE_EL, el => preferences.SearchLoadLimitType = el.GetValueAsEnum<LoadLimitType>());
+                Read(searchEl, SEARCH_LOADLASTDAYS_EL, el => preferences.SearchLoadLastDays = el.GetValueAsInt());
+                Read(searchEl, SEARCH_LOADLASTVODS_EL, el => preferences.SearchLoadLastVods = el.GetValueAsInt());
+                Read(searchEl, SEARCH_SEARCHONSTARTUP_EL, el => preferences.SearchOnStartup = el.GetValueAsBool());
+                Read(searchEl, SEARCH_DEFAULTFAVOURITES_EL, el => preferences.SearchDefaultFavourites = el.GetValueAsBool());
+
+                XElement downloadEl = preferencesEl.Element(DOWNLOAD_EL);
+                Read(downloadEl, DOWNLOAD_FILENAME_EL, el =>
+                {
+                    // older versions used other wildcards
+                    if (preferences.Version.Pad() >= new Version(2, 0, 0, 0))
+                    {
+                        preferences.DownloadFileName = el.GetValueAsString();
+                    }
+                });
+                Read(downloadEl, DOWNLOAD_DEFAULTQUALITY_EL, el => preferences.DownloadDefaultQuality =
+                    Preferences.DefaultQualities.First(q => q.VerticalResolution == el.GetValueAsInt()));
+                Read(downloadEl, DOWNLOAD_TEMPFOLDER_EL, el => preferences.DownloadTempFolder = el.GetValueAsString());
+                Read(downloadEl, DOWNLOAD_FOLDER_EL, el => preferences.DownloadFolder = el.GetValueAsString());
+                Read(downloadEl, DOWNLOAD_SUBFOLDERSFORFAV_EL, el => preferences.DownloadSubfoldersForFav = el.GetValueAsBool());
+                Read(downloadEl, DOWNLOAD_REMOVECOMPLETED_EL, el => preferences.DownloadRemoveCompleted = el.GetValueAsBool());
+                Read(downloadEl, DOWNLOAD_KEEPTSONFAILURE_EL, el => preferences.DownloadKeepTsOnFailure = el.GetValueAsBool());
+                Read(downloadEl, DOWNLOAD_CHATREALTIME_EL, el => preferences.DownloadChatRealTime = el.GetValueAsBool());
+                Read(downloadEl, DOWNLOAD_DISABLECONVERSION_EL, el => preferences.DownloadDisableConversion = el.GetValueAsBool());
+                Read(downloadEl, DOWNLOAD_QUICKDOWNLOAD_EL, el => preferences.DownloadQuickDownload = el.GetValueAsBool());
+
+                XElement miscEl = preferencesEl.Element(MISC_EL);
+                Read(miscEl, MISC_USEEXTERNALPLAYER_EL, el => preferences.MiscUseExternalPlayer = el.GetValueAsBool());
+                Read(miscEl, MISC_EXTERNALPLAYER_EL, el => preferences.MiscExternalPlayer = el.GetValueAsString());
+
                 return preferences;
+            }
+        }
+
+        // One value on its own, so a missing or bad one keeps its default and the others still load.
+        private static void Read(XElement parent, string name, Action<XElement> set)
+        {
+            XElement el = parent?.Element(name);
+
+            if (el == null)
+            {
+                return;
+            }
+
+            try
+            {
+                set(el);
+            }
+            catch
+            {
+                // bad value in the config file, keep the default
             }
         }
 
