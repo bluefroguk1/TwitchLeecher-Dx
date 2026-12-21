@@ -1119,33 +1119,47 @@ namespace TwitchLeecher.Services.Services
         private static Dictionary<string, string> DownloadEmotes(List<TwitchChatMessage> messages, Action<string> log,
             CancellationToken cancellationToken, bool highRes)
         {
-            Dictionary<string, string> sources = new Dictionary<string, string>();
-            HashSet<string> ids = new HashSet<string>(messages.SelectMany(m => m.Fragments)
-                .Where(f => f.EmoteId != null).Select(f => f.EmoteId));
+            List<string> ids = messages.SelectMany(m => m.Fragments)
+                .Where(f => f.EmoteId != null).Select(f => f.EmoteId).Distinct().ToList();
 
             log(Environment.NewLine + "Embedding " + ids.Count + " emotes...");
 
-            using (HttpRequestClient webClient = new HttpRequestClient())
-            {
-                foreach (string id in ids)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
+            Dictionary<string, string> data = EmbedImages(ids.Select(id => ChatHtmlWriter.EmoteUrl(id, highRes)), log, cancellationToken);
 
-                    try
+            return ids.Where(id => data.ContainsKey(ChatHtmlWriter.EmoteUrl(id, highRes)))
+                .ToDictionary(id => id, id => data[ChatHtmlWriter.EmoteUrl(id, highRes)]);
+        }
+
+        // Downloads images, a few at a time, as data: URIs by URL; failed ones are logged and left out
+        private static Dictionary<string, string> EmbedImages(IEnumerable<string> urls, Action<string> log,
+            CancellationToken cancellationToken)
+        {
+            ConcurrentDictionary<string, string> images = new ConcurrentDictionary<string, string>();
+
+            Parallel.ForEach(urls.Distinct(), new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cancellationToken }, url =>
+            {
+                try
+                {
+                    using (HttpRequestClient client = new HttpRequestClient())
                     {
-                        string base64 = Convert.ToBase64String(webClient.DownloadData(ChatHtmlWriter.EmoteUrl(id, highRes), cancellationToken));
+                        string base64 = Convert.ToBase64String(client.DownloadData(url, cancellationToken));
                         // animated emotes come back as GIF, so keep the server's type
-                        string type = webClient.GetResponseHeader("Content-Type") ?? "image/png";
-                        sources[id] = "data:" + type + ";base64," + base64;
-                    }
-                    catch (Exception ex) when (ex is HttpRequestException or IOException)
-                    {
-                        log(Environment.NewLine + "Emote " + id + " could not be downloaded: " + ex.Message);
+                        string type = client.GetResponseHeader("Content-Type") ?? "image/png";
+                        images[url] = "data:" + type + ";base64," + base64;
                     }
                 }
-            }
+                catch (Exception) when (cancellationToken.IsCancellationRequested)
+                {
+                    // a cancel in the middle of a reply isn't always an OperationCanceledException; reported once, below
+                }
+                catch (Exception ex) when (ex is HttpRequestException or IOException)
+                {
+                    log(Environment.NewLine + "Image " + url + " could not be downloaded: " + ex.Message);
+                }
+            });
 
-            return sources;
+            cancellationToken.ThrowIfCancellationRequested();
+            return new Dictionary<string, string>(images);
         }
 
         // The BTTV/FFZ/7TV emotes, badges and cheermotes this chat uses, embedded as data: URIs like the Twitch emotes
@@ -1204,69 +1218,49 @@ namespace TwitchLeecher.Services.Services
 
             if (embed)
             {
-                using (HttpRequestClient client = new HttpRequestClient())
+                // only the cheer tiers that appear: each word like "Cheer100" picks the highest tier at or below it
+                List<(List<CheerTier> Tiers, int Index)> cheers = new List<(List<CheerTier>, int)>();
+
+                foreach (string word in words)
                 {
-                    string Embed(string url)
-                    {
-                        cancellationToken.ThrowIfCancellationRequested();
+                    System.Text.RegularExpressions.Match cheer = System.Text.RegularExpressions.Regex.Match(word, "^([A-Za-z]+)([0-9]+)$");
 
-                        try
+                    if (cheer.Success && used.Cheermotes.TryGetValue(cheer.Groups[1].Value, out List<CheerTier> tiers) &&
+                        int.TryParse(cheer.Groups[2].Value, out int bits))
+                    {
+                        int index = tiers.FindLastIndex(t => t.Bits <= bits);
+
+                        if (index >= 0 && !cheers.Contains((tiers, index)))
                         {
-                            byte[] data = client.DownloadData(url, cancellationToken);
-                            string type = client.GetResponseHeader("Content-Type") ?? "image/png";
-                            return "data:" + type + ";base64," + Convert.ToBase64String(data);
-                        }
-                        catch (HttpRequestException ex)
-                        {
-                            log(Environment.NewLine + "Image " + url + " could not be downloaded: " + ex.Message);
-                            return null;
+                            cheers.Add((tiers, index));
                         }
                     }
+                }
 
-                    foreach (string code in used.Emotes.Keys.ToList())
+                Dictionary<string, string> data = EmbedImages(used.Emotes.Values.Concat(used.Badges.Values).Select(i => i.Src)
+                    .Concat(cheers.Select(c => c.Tiers[c.Index].Src)), log, cancellationToken);
+
+                foreach (Dictionary<string, ChatImage> images in new[] { used.Emotes, used.Badges })
+                {
+                    foreach (string code in images.Keys.ToList())
                     {
-                        string data = Embed(used.Emotes[code].Src);
-
-                        if (data == null)
+                        if (data.TryGetValue(images[code].Src, out string src))
                         {
-                            used.Emotes.Remove(code);
+                            images[code] = images[code] with { Src = src };
                         }
                         else
                         {
-                            used.Emotes[code] = used.Emotes[code] with { Src = data };
+                            images.Remove(code);
                         }
                     }
+                }
 
-                    foreach (string badge in used.Badges.Keys.ToList())
+                // a cheer image that failed keeps its link
+                foreach ((List<CheerTier> tiers, int index) in cheers)
+                {
+                    if (data.TryGetValue(tiers[index].Src, out string src))
                     {
-                        string data = Embed(used.Badges[badge].Src);
-
-                        if (data == null)
-                        {
-                            used.Badges.Remove(badge);
-                        }
-                        else
-                        {
-                            used.Badges[badge] = used.Badges[badge] with { Src = data };
-                        }
-                    }
-
-                    // only the cheer tiers that appear: each word like "Cheer100" picks the highest tier at or below it
-                    foreach (string word in words)
-                    {
-                        System.Text.RegularExpressions.Match cheer = System.Text.RegularExpressions.Regex.Match(word, "^([A-Za-z]+)([0-9]+)$");
-
-                        if (cheer.Success && used.Cheermotes.TryGetValue(cheer.Groups[1].Value, out List<CheerTier> tiers) &&
-                            int.TryParse(cheer.Groups[2].Value, out int bits))
-                        {
-                            int index = tiers.FindLastIndex(t => t.Bits <= bits);
-
-                            if (index >= 0 && !tiers[index].Src.StartsWith("data:"))
-                            {
-                                string data = Embed(tiers[index].Src);
-                                tiers[index] = tiers[index] with { Src = data ?? tiers[index].Src };
-                            }
-                        }
+                        tiers[index] = tiers[index] with { Src = src };
                     }
                 }
             }
