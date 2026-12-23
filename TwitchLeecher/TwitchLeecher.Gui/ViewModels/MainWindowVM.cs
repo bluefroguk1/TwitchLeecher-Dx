@@ -364,31 +364,24 @@ namespace TwitchLeecher.Gui.ViewModels
         {
             try
             {
-                _downloadService.Pause();
+                bool idle = _downloadService.CanShutdown();
+                string message = question ?? "Do you really want to logout?";
 
-                MessageBoxResult? result = null;
+                if (!idle)
+                {
+                    message += Environment.NewLine + Environment.NewLine +
+                               "Logging out also cancels every download that is running, waiting or paused.";
+                }
 
-                if (_downloadService.CanShutdown())
-                {
-                    result = await _dialogService.ShowMessageBox(question ?? "Do you really want to logout?", caption ?? "Logout",
-                        MessageBoxButton.YesNo, MessageBoxImage.Question);
-                }
-                else
-                {
-                    result = await _dialogService.ShowMessageBox(
-                        "Do you want to abort all running downloads and logout?",
-                        "Logout", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-                }
+                // downloads carry on until the user says yes: nobody may be there to answer
+                MessageBoxResult result = await _dialogService.ShowMessageBox(message, caption ?? "Logout",
+                    MessageBoxButton.YesNo, idle ? MessageBoxImage.Question : MessageBoxImage.Warning);
 
                 if (result == MessageBoxResult.Yes)
                 {
                     _downloadService.Shutdown();
                     _authService.RevokeAuthentication();
                     _navigationService.ShowAuth();
-                }
-                else
-                {
-                    _downloadService.Resume();
                 }
             }
             catch (Exception ex)
