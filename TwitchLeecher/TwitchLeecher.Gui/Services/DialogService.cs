@@ -175,9 +175,11 @@ namespace TwitchLeecher.Gui.Services
             view.ShowDialog(mainWindow);
         }
 
+        public bool CanSignInInApp => TwitchSignInWindow.IsWebViewAvailable();
+
         public async Task<TwitchSignInResult> ShowTwitchSignIn(bool signIn, bool subOnly)
         {
-            if (!TwitchSignInWindow.IsWebViewAvailable())
+            if (!CanSignInInApp)
             {
                 return null;
             }

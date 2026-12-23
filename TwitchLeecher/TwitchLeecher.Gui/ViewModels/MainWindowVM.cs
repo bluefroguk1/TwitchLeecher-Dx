@@ -53,7 +53,6 @@ namespace TwitchLeecher.Gui.ViewModels
 
         private ICommand _showSearchCommand;
         private ICommand _showDownloadsCommand;
-        private ICommand _showSubOnlyCommand;
         private ICommand _showPreferencesCommand;
         private ICommand _donateCommand;
         private ICommand _showInfoCommand;
@@ -209,11 +208,8 @@ namespace TwitchLeecher.Gui.ViewModels
             private set
             {
                 SetProperty(ref _isAuthenticatedSubOnly, value, nameof(IsAuthenticatedSubOnly));
-                FirePropertyChanged(nameof(SubOnlyLabel));
             }
         }
-
-        public string SubOnlyLabel => IsAuthenticatedSubOnly ? "Sub-only: on" : "Sub-only: off";
 
         public ViewModelBase MainView
         {
@@ -233,8 +229,6 @@ namespace TwitchLeecher.Gui.ViewModels
         public ICommand ShowSearchCommand => _showSearchCommand ??= new DelegateCommand(ShowSearch);
 
         public ICommand RevokeCommand => _revokeCommand ??= new DelegateCommand(RevokeAuthentication);
-
-        public ICommand ShowSubOnlyCommand => _showSubOnlyCommand ??= new DelegateCommand(ShowSubOnly);
 
         public ICommand ShowDownloadsCommand => _showDownloadsCommand ??= new DelegateCommand(ShowDownloads);
 
@@ -333,15 +327,6 @@ namespace TwitchLeecher.Gui.ViewModels
             catch (Exception ex)
             {
                 _dialogService.ShowAndLogException(ex);
-            }
-        }
-
-
-        private void ShowSubOnly()
-        {
-            lock (_commandLockObject)
-            {
-                _navigationService.ShowAuthSubOnly();
             }
         }
 
@@ -535,6 +520,19 @@ namespace TwitchLeecher.Gui.ViewModels
             if (success)
             {
                 ShowSearchOnStart();
+
+                // without a web view the sign-in ran in the browser, where sub-only access is a step of its own
+                if (!IsAuthenticatedSubOnly && !_dialogService.CanSignInInApp)
+                {
+                    try
+                    {
+                        _navigationService.ShowAuthSubOnly();
+                    }
+                    catch (Exception ex)
+                    {
+                        _dialogService.ShowAndLogException(ex);
+                    }
+                }
             }
             else
             {
