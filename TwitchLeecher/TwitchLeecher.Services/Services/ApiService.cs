@@ -59,6 +59,9 @@ namespace TwitchLeecher.Services.Services
         private readonly Regex _rxCodecs = new Regex("CODECS\\=\"(?<codecs>.*?)\"");
         private IPreferencesService _preferencesService;
         private readonly ILogService _logService;
+        // set by the hourly check, until the user signs in again
+        private volatile string _rejectedSubOnlyToken;
+
         private readonly object _nextRequestLock = new object();
         private DateTime? _nextRequest;
         private readonly IEventAggregator _eventAggregator;
@@ -108,7 +111,8 @@ namespace TwitchLeecher.Services.Services
 
             string accessTokenSubOnly = _runtimeDataService.RuntimeData.AuthInfo.AccessTokenSubOnly;
 
-            if (!string.IsNullOrWhiteSpace(accessTokenSubOnly))
+            // Twitch refuses the whole request when the token is dead; without one, public videos still work
+            if (!string.IsNullOrWhiteSpace(accessTokenSubOnly) && accessTokenSubOnly != _rejectedSubOnlyToken)
             {
                 wc.Headers.Add("Authorization", $"OAuth {accessTokenSubOnly}");
             }
@@ -189,6 +193,11 @@ namespace TwitchLeecher.Services.Services
                 catch (WebException ex) when (ex.Response is HttpWebResponse response &&
                                               response.StatusCode == HttpStatusCode.Unauthorized)
                 {
+                    if (subOnly)
+                    {
+                        _rejectedSubOnlyToken = accessToken;
+                    }
+
                     return false;
                 }
                 catch (Exception)
