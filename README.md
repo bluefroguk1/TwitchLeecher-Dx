@@ -79,7 +79,7 @@ Downloads show their progress, and Ctrl+C cancels. `tl --help` shows all of this
 **Exit codes** (for scripts): `0` done, `1` failed (also when `--chat` was asked for but could not be saved; the video is still kept), `2` wrong usage, `3` not signed in.
 
 ## Building from source
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+You need the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0).
 
 ```
 dotnet build TwitchLeecher/TwitchLeecher/TwitchLeecher.csproj -c Release
