@@ -279,6 +279,9 @@
                                 <ComboBoxItem Content="as JSON (for other tools)" />
                             </ComboBox>
                         </StackPanel>
+                        <CheckBox Content="Save subtitles" IsChecked="{Binding DownloadParams.SaveSubtitles}"
+                                  IsVisible="{Binding DownloadParams.CanSaveSubtitles}"
+                                  ToolTip.Tip="Saves the streamer's closed captions as an .srt file next to the video. Most streams have none; the download then ends with a note." />
                         <CheckBox Content="Save video details" IsChecked="{Binding DownloadParams.SaveVodInfo}"
                                   ToolTip.Tip="Saves title, channel, id, link, date, length and quality in a small file next to the video." />
                         <CheckBox Content="Compress after download" IsChecked="{Binding CompressDownload}"
