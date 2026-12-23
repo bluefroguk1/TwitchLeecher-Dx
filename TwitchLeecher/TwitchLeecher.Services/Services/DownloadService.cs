@@ -383,6 +383,14 @@ namespace TwitchLeecher.Services.Services
                             warnings.AddRange(downloadWarnings);
                             warnings.AddRange(processingWarnings);
 
+                            // before compressing, which drops most captions
+                            if (downloadParams.SaveSubtitles && !quality.IsAudioOnly)
+                            {
+                                cancellationToken.ThrowIfCancellationRequested();
+                                SaveSubtitles(log, setStatus, setIsIndeterminate, downloadParams, outputFile, tempDir, warnings,
+                                    cancellationToken);
+                            }
+
                             bool compress = downloadParams.Compress ??
                                             _preferencesService.CurrentPreferences.DownloadCompress;
 
@@ -1056,6 +1064,38 @@ namespace TwitchLeecher.Services.Services
             }
 
             setProgress(100);
+        }
+
+        private void SaveSubtitles(Action<string> log, Action<string> setStatus, Action<bool> setIsIndeterminate,
+            DownloadParameters downloadParams, string outputFile, string tempDir, List<string> warnings,
+            CancellationToken cancellationToken)
+        {
+            string srtFile = Path.ChangeExtension(outputFile, ".srt");
+
+            setStatus("Saving Subtitles");
+            setIsIndeterminate(true);
+            log(Environment.NewLine + Environment.NewLine + "Saving subtitles to '" + srtFile + "'...");
+
+            try
+            {
+                if (_processingService.SaveSubtitles(log, outputFile, downloadParams.SelectedQuality.Codecs, srtFile, tempDir,
+                        cancellationToken))
+                {
+                    log(Environment.NewLine + "Subtitles saved.");
+                }
+                else
+                {
+                    warnings.Add(TwitchVideoDownload.NO_CAPTIONS);
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                // the video is already saved; losing subtitles should not fail the download
+                warnings.Add(TwitchVideoDownload.SUBTITLES_FAILED);
+                log(Environment.NewLine + "Saving subtitles failed:" + Environment.NewLine + ex);
+            }
+
+            setIsIndeterminate(false);
         }
 
         private void SaveVodInfo(Action<string> log, DownloadParameters downloadParams, string outputFile,

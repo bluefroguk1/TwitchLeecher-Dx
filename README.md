@@ -39,6 +39,7 @@ That means no big temporary file and no waiting at the end.
 - Watch a search: new videos and clips are downloaded automatically
 - Run in the tray or start with Windows, so your downloads keep going
 - Save the chat next to your video, with emotes
+- Save the streamer's closed captions as subtitles, when the stream has them
 - Shrink videos after they download to save space
 - Downloaded videos have chapter support for each game played
 - Command-line tool (`tl`) for searching and downloading from a terminal or script
@@ -51,7 +52,7 @@ Twitch Leecher comes with a small command-line tool, `tl` (`tl.exe` on Windows),
 tl search <channel> [--type broadcast|highlight|upload] [--last <n>]
 tl qualities <vod url or id>
 tl info <vod url or id>
-tl download <vod url or id> [--quality <q>] [--from <time>] [--to <time>] [--out <folder>] [--name <file name>] [--chat <format>]
+tl download <vod url or id> [--quality <q>] [--from <time>] [--to <time>] [--out <folder>] [--name <file name>] [--chat <format>] [--subtitles]
 ```
 
 `tl info` prints the video's details, qualities and game chapters as JSON.
@@ -73,10 +74,11 @@ tl download 123456789 --quality 1080p60 --from 1:00:00 --to 1:30:00
 | `--out` | Folder to save to | the download folder in Settings |
 | `--name` | File name | the file name pattern in Settings |
 | `--chat` | Also save the chat: `text`, `html`, `html-emotes` (emotes embedded) or `json` | no chat |
+| `--subtitles` | Also save the streamer's closed captions as an `.srt` file. Most streams have none | no subtitles |
 
 Downloads show their progress, and Ctrl+C cancels. `tl --help` shows all of this.
 
-**Exit codes** (for scripts): `0` done, `1` failed (also when `--chat` was asked for but could not be saved; the video is still kept), `2` wrong usage, `3` not signed in.
+**Exit codes** (for scripts): `0` done, `1` failed (also when `--chat` or `--subtitles` was asked for but could not be saved; the video is still kept), `2` wrong usage, `3` not signed in.
 
 ## Building from source
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).

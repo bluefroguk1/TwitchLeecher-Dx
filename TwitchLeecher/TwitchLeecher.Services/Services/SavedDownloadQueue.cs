@@ -48,6 +48,7 @@ namespace TwitchLeecher.Services.Services
         public bool? Compress { get; set; }
         public bool DownloadChat { get; set; }
         public bool SaveVodInfo { get; set; }
+        public bool SaveSubtitles { get; set; }
         public ChatFormat ChatFormat { get; set; }
         public bool CropStart { get; set; }
         public TimeSpan CropStartTime { get; set; }
@@ -89,6 +90,7 @@ namespace TwitchLeecher.Services.Services
                 Compress = p.Compress,
                 DownloadChat = p.DownloadChat,
                 SaveVodInfo = p.SaveVodInfo,
+                SaveSubtitles = p.SaveSubtitles,
                 ChatFormat = p.ChatFormat,
                 CropStart = p.CropStart,
                 CropStartTime = p.CropStartTime,
@@ -121,6 +123,7 @@ namespace TwitchLeecher.Services.Services
                 Compress = Compress,
                 DownloadChat = DownloadChat,
                 SaveVodInfo = SaveVodInfo,
+                SaveSubtitles = SaveSubtitles,
                 ChatFormat = ChatFormat,
                 CropStart = CropStart,
                 CropStartTime = CropStartTime,

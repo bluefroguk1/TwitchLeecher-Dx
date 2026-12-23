@@ -29,6 +29,7 @@ public static class Program
           tl info <vod url or id>
           tl download <vod url or id> [--quality <q>] [--from <time>] [--to <time>]
                                       [--out <folder>] [--name <file name>] [--chat <format>]
+                                      [--subtitles]
 
         --type     video type to list (default broadcast)
         --last     number of videos to list (default 10)
@@ -37,11 +38,12 @@ public static class Program
         --out      folder to save to (default: the download folder in Settings)
         --name     file name (default: the file name pattern in Settings)
         --chat     also save the chat: text, html, html-emotes (emotes embedded) or json
+        --subtitles  also save the streamer's closed captions as .srt; most streams have none
 
         info prints the video's details, qualities and game chapters as JSON.
 
         Uses the app's settings and Twitch sign-in: sign in once in Twitch Leecher first.
-        Exit codes: 0 done, 1 failed (also when --chat was asked for but could not be saved), 2 wrong usage, 3 not signed in.
+        Exit codes: 0 done, 1 failed (also when --chat or --subtitles was asked for but could not be saved), 2 wrong usage, 3 not signed in.
         """;
 
     public static int Main(string[] args)
@@ -267,7 +269,8 @@ public static class Program
             CropEnd = to.HasValue,
             CropEndTime = to ?? video.Length,
             DownloadChat = chat.HasValue,
-            ChatFormat = chat ?? ChatFormat.Text
+            ChatFormat = chat ?? ChatFormat.Text,
+            SaveSubtitles = options.ContainsKey("subtitles")
         };
 
         downloadParams.Validate();
@@ -333,7 +336,10 @@ public static class Program
                 bool chatLost = state == DownloadState.CompletedWithWarning && download.DownloadParams.DownloadChat &&
                                 download.Log.Contains("Chat could not be saved");
 
-                if (!ok || chatLost)
+                bool subtitlesLost = state == DownloadState.CompletedWithWarning && download.DownloadParams.SaveSubtitles &&
+                                     download.Log.Contains(TwitchVideoDownload.SUBTITLES_FAILED);
+
+                if (!ok || chatLost || subtitlesLost)
                 {
                     Console.Error.WriteLine(download.Log);
                 }
@@ -341,9 +347,15 @@ public static class Program
                 // paused = interrupted by a network or disk error
                 Console.WriteLine(state == DownloadState.Paused ? download.FailureReason : state.GetDescription());
 
-                if (chatLost)
+                if (state == DownloadState.CompletedWithWarning && download.Log.Contains(TwitchVideoDownload.NO_CAPTIONS))
                 {
-                    Console.Error.WriteLine("The video was saved, but its chat could not be saved (see the log above).");
+                    Console.WriteLine(TwitchVideoDownload.NO_CAPTIONS);
+                }
+
+                if (chatLost || subtitlesLost)
+                {
+                    string lost = chatLost && subtitlesLost ? "chat and subtitles" : chatLost ? "chat" : "subtitles";
+                    Console.Error.WriteLine($"The video was saved, but its {lost} could not be saved (see the log above).");
                     return FAILED;
                 }
 
@@ -404,7 +416,11 @@ public static class Program
 
         for (int i = 0; i < args.Length; i++)
         {
-            if (args[i].StartsWith("--"))
+            if (args[i].Equals("--subtitles", StringComparison.OrdinalIgnoreCase))
+            {
+                options["subtitles"] = "";
+            }
+            else if (args[i].StartsWith("--"))
             {
                 if (i + 1 >= args.Length)
                 {
@@ -431,7 +447,7 @@ public static class Program
             return false;
         }
 
-        string[] known = ["type", "last", "quality", "from", "to", "out", "name", "chat"];
+        string[] known = ["type", "last", "quality", "from", "to", "out", "name", "chat", "subtitles"];
         string unknown = options.Keys.FirstOrDefault(k => !known.Contains(k, StringComparer.OrdinalIgnoreCase));
 
         if (unknown != null)

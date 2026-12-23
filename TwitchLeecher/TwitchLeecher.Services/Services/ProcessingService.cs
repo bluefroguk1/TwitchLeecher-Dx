@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using TwitchLeecher.Core.Enums;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
@@ -194,6 +195,99 @@ namespace TwitchLeecher.Services.Services
             string playlistFile = Path.Combine(Path.GetDirectoryName(vodPlaylist[0].LocalFile), PLAYLIST_FILE);
             File.WriteAllText(playlistFile, sb.Append("#EXT-X-ENDLIST\n").ToString());
             return playlistFile;
+        }
+
+        public bool SaveSubtitles(Action<string> log, string videoFile, string codecs, string srtFile, string tempDir,
+            CancellationToken cancellationToken)
+        {
+            bool hevc = codecs != null && (codecs.Contains("hvc1") || codecs.Contains("hev1"));
+
+            if (codecs != null && codecs.Contains("av01"))
+            {
+                // shortcut: AV1 keeps captions in another place; add it to Captions once Twitch has such VODs with captions
+                throw new NotSupportedException("Reading captions from AV1 videos is not supported.");
+            }
+
+            string sccFile = Path.Combine(tempDir, "captions.scc");
+            bool found = false;
+
+            // only the part of the picture data that can hold captions; the times count from the start of the file
+            ReadFfmpeg(log, new[] { "-i", videoFile, "-map", "0:v:0", "-c", "copy", "-bsf:v",
+                "filter_units=pass_types=" + (hevc ? "39" : "6"), "-muxdelay", "0", "-muxpreload", "0", "-f", "mpegts", "-" },
+                output =>
+                {
+                    using (StreamWriter scc = new StreamWriter(sccFile))
+                    {
+                        found = Captions.WriteScc(output, scc, hevc);
+                    }
+                }, cancellationToken);
+
+            if (!found)
+            {
+                return false;
+            }
+
+            string srt = null;
+            ReadFfmpeg(log, new[] { "-i", sccFile, "-f", "srt", "-" },
+                output => srt = new StreamReader(output, Encoding.UTF8).ReadToEnd(), cancellationToken);
+
+            string subtitles = Captions.Tidy(srt);
+
+            if (subtitles == null)
+            {
+                return false;
+            }
+
+            File.WriteAllText(srtFile, subtitles);
+            return true;
+        }
+
+        // Runs ffmpeg and hands its output to read; throws when it fails
+        private void ReadFfmpeg(Action<string> log, string[] args, Action<Stream> read, CancellationToken cancellationToken)
+        {
+            ProcessStartInfo psi = new ProcessStartInfo(FFMPEGExe)
+            {
+                RedirectStandardError = true,
+                RedirectStandardOutput = true,
+                StandardErrorEncoding = Encoding.UTF8,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+
+            foreach (string arg in new[] { "-nostdin", "-hide_banner", "-loglevel", "error" }.Concat(args))
+            {
+                psi.ArgumentList.Add(arg);
+            }
+
+            log(Environment.NewLine + "Command line arguments: " + string.Join(" ", psi.ArgumentList));
+
+            using (Process p = Process.Start(psi))
+            {
+                Task<string> errors = p.StandardError.ReadToEndAsync();
+
+                using (cancellationToken.Register(() => { try { p.Kill(true); } catch { } }))
+                {
+                    try
+                    {
+                        read(p.StandardOutput.BaseStream);
+                    }
+                    catch
+                    {
+                        try { p.Kill(true); } catch { }
+                        cancellationToken.ThrowIfCancellationRequested();
+                        throw;
+                    }
+
+                    p.WaitForExit();
+                }
+
+                cancellationToken.ThrowIfCancellationRequested();
+
+                if (p.ExitCode != 0)
+                {
+                    throw new ApplicationException("ffmpeg ended with exit code " + p.ExitCode + ": " + errors.Result.Trim());
+                }
+            }
         }
 
         // Copies a chunk into ffmpeg's stdin and deletes it (unless the caller needs it for a fallback). Returns false if ffmpeg closed its input early.

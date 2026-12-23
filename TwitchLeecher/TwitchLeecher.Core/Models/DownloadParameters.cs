@@ -32,6 +32,7 @@ namespace TwitchLeecher.Core.Models
         private bool _downloadChat;
         private bool? _compress;
         private bool _saveVodInfo;
+        private bool _saveSubtitles;
         private ChatFormat _chatFormat;
 
         private TimeSpan _cropStartTime;
@@ -94,6 +95,7 @@ namespace TwitchLeecher.Core.Models
             {
                 SetProperty(ref _selectedQuality, value, nameof(SelectedQuality));
                 FirePropertyChanged(nameof(CanCompress));
+                FirePropertyChanged(nameof(CanSaveSubtitles));
                 FirePropertyChanged(nameof(EstimatedSizeStr));
             }
         }
@@ -178,6 +180,16 @@ namespace TwitchLeecher.Core.Models
             get { return _saveVodInfo; }
             set { SetProperty(ref _saveVodInfo, value, nameof(SaveVodInfo)); }
         }
+
+        // also save the streamer's closed captions as <video>.srt
+        public bool SaveSubtitles
+        {
+            get { return _saveSubtitles; }
+            set { SetProperty(ref _saveSubtitles, value, nameof(SaveSubtitles)); }
+        }
+
+        // clips carry no captions, audio has no picture to carry them
+        public bool CanSaveSubtitles => !_video.IsClip && !(_selectedQuality?.IsAudioOnly ?? false);
 
         // Text keeps the .chat.txt output; the HTML formats write .chat.html with emotes
         public ChatFormat ChatFormat
