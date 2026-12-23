@@ -279,8 +279,9 @@ namespace TwitchLeecher.Services.Services
 
                     SetNextRequestTime(webClient);
                 }
-                catch (WebException)
+                catch (WebException ex) when ((ex.Response as HttpWebResponse)?.StatusCode == HttpStatusCode.BadRequest)
                 {
+                    // not a possible channel name; any other error says nothing about the channel, so callers get it
                     return null;
                 }
 
