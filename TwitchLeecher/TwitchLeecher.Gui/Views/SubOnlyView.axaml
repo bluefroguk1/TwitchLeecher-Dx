@@ -4,7 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:viewModels="clr-namespace:TwitchLeecher.Gui.ViewModels"
-             xmlns:avalonia="using:TwitchLeecher.Gui.Controls"
              mc:Ignorable="d"
              d:DesignHeight="300" d:DesignWidth="300"
              x:DataType="viewModels:SubOnlyViewModel">
@@ -17,23 +16,11 @@
         </Border>
 
         <TextBlock TextWrapping="Wrap"
-                   Text="To download subscriber-only videos, sign in to Twitch once more in the window that opens." />
+                   Text="You are signed in. To also download subscriber-only videos, open twitch.tv in your browser while signed in, open the browser console (usually Ctrl + Shift + J) and paste this script:" />
+        <TextBox IsReadOnly="True" TextWrapping="Wrap" Text="{Binding ManualScript}" />
         <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}"
                    Text="This stores a token that gives full access to your Twitch account on this computer." />
-
-        <Button Command="{Binding ConnectCommand}" HorizontalAlignment="Left">
-            <StackPanel Orientation="Horizontal">
-                <avalonia:Icon Value="fa-solid fa-right-to-bracket" Margin="0,4,0,2" Width="16" Height="16" />
-                <TextBlock Text="Connect sub-only" VerticalAlignment="Center" Margin="5,0,0,0" />
-            </StackPanel>
-        </Button>
-
-        <Expander Header="Manual method" IsExpanded="{Binding IsManualExpanded}" HorizontalAlignment="Stretch">
-            <StackPanel Spacing="8">
-                <TextBlock TextWrapping="Wrap"
-                           Text="Only if the button above does not work: open twitch.tv in your browser while signed in, open the browser console (usually Ctrl + Shift + J) and paste this script:" />
-                <TextBox IsReadOnly="True" TextWrapping="Wrap" Text="{Binding ManualScript}" />
-            </StackPanel>
-        </Expander>
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}"
+                   Text="Don't need it? Pick Search at the top. To set it up later, log out and sign in again." />
     </StackPanel>
 </UserControl>

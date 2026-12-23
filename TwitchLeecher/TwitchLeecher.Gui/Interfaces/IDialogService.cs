@@ -22,6 +22,9 @@ namespace TwitchLeecher.Gui.Interfaces
 
         void SetBusy();
 
+        // false when the system has no web view: signing in then uses the browser
+        bool CanSignInInApp { get; }
+
         /// <summary>
         /// Shows the in-app Twitch sign-in. Returns null when this system has no web view,
         /// so the caller can fall back to the browser.

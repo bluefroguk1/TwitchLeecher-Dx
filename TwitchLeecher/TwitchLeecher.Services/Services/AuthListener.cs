@@ -61,20 +61,32 @@ namespace TwitchLeecher.Services.Services
                                 continue;
                             }
 
-                            await Respond(context, 200, SignedInPage, "text/html; charset=utf-8");
+                            bool subOnly = !query.ContainsKey("access_token");
+
+                            if (!await IsAccepted(query[subOnly ? "sub_token" : "access_token"], subOnly))
+                            {
+                                // keep listening, so the same link or script can be tried again
+                                await Respond(context, 200, Page("Sign-in failed", "Twitch could not confirm the sign-in. Please try again from Twitch Leecher."),
+                                    "text/html; charset=utf-8");
+                                continue;
+                            }
+
+                            try
+                            {
+                                // window.close() is usually blocked for tabs the app opened, so the page must read fine when it stays open
+                                await Respond(context, 200, Page("Signed in to Twitch Leecher", "You can close this tab<script>window.close()</script>"),
+                                    "text/html; charset=utf-8");
+                            }
+                            catch (Exception)
+                            {
+                                // the browser went away; the sign-in itself worked
+                            }
+
                             httpListener.Stop();
 
-                            if (query.ContainsKey("access_token"))
+                            if (!subOnly)
                             {
-                                if (await _authService.ValidateAuthentication(query["access_token"], false) == true)
-                                {
-                                    _eventAggregator.GetEvent<AuthResultEvent>().Publish(true);
-                                }
-                            }
-                            else
-                            {
-                                // Validates, stores the token and publishes SubOnlyAuthChangedEvent.
-                                await _authService.ValidateAuthentication(query["sub_token"], true);
+                                _eventAggregator.GetEvent<AuthResultEvent>().Publish(true);
                             }
 
                             return;
@@ -96,15 +108,28 @@ namespace TwitchLeecher.Services.Services
             }
         }
 
-        // window.close() is usually blocked for tabs the app opened, so the page must read fine when it stays open
-        private const string SignedInPage =
+        // Validates and stores the token; for sub-only it also publishes SubOnlyAuthChangedEvent.
+        private async Task<bool> IsAccepted(string token, bool subOnly)
+        {
+            try
+            {
+                // an empty token (the script ran while signed out of twitch.tv) must not wipe a saved one
+                return !string.IsNullOrWhiteSpace(token) &&
+                       await _authService.ValidateAuthentication(token, subOnly) == true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        private static string Page(string title, string text) =>
             "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Twitch Leecher</title>" +
             "<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;" +
             "font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#18181b;color:#efeff1}" +
             ".card{text-align:center;padding:40px 48px;border-radius:12px;background:#1f1f23;border-top:4px solid #9146FF}" +
             "h1{margin:0 0 8px;font-size:24px;color:#bf94ff}p{margin:0;color:#adadb8}</style></head>" +
-            "<body><div class=\"card\"><h1>Signed in to Twitch Leecher</h1><p>You can close this tab</p></div>" +
-            "<script>window.close()</script></body></html>";
+            "<body><div class=\"card\"><h1>" + title + "</h1><p>" + text + "</p></div></body></html>";
 
         private static async Task Respond(HttpListenerContext context, int statusCode, string body,
             string contentType = "text/plain; charset=utf-8")

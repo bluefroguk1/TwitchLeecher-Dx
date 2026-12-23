@@ -90,7 +90,7 @@ namespace TwitchLeecher.Gui.ViewModels
         }
 
         // Fallback for systems without a web view: the user's browser redirects to the localhost listener.
-        // Sub-only then stays a separate step on the sub-only screen.
+        // Sub-only is then a separate step: MainWindowVM opens its page after the sign-in.
         private async Task ConnectInBrowser()
         {
             string state = _authListener.StartListenForToken();
