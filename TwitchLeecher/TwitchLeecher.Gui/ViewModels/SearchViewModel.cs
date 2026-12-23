@@ -45,6 +45,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
         private readonly object _commandLockObject;
         private bool _isDropdownOpen;
+        private bool _checkingChannel;
 
         #endregion Fields
 
@@ -102,7 +103,7 @@ namespace TwitchLeecher.Gui.ViewModels
         // The results are shown in the right-hand pane next to the sidebar, so a search never leaves this page.
         public SearchResultViewModel Results { get; }
 
-        public bool IsSearching => _searchService.IsSearching;
+        public bool IsSearching => _checkingChannel || _searchService.IsSearching;
 
         public bool ShowResults => !IsSearching && _searchService.HasSearched && (_searchService.Videos?.Count ?? 0) > 0;
 
@@ -388,26 +389,66 @@ namespace TwitchLeecher.Gui.ViewModels
             FirePropertyChanged(nameof(ShowEmptyState));
         }
 
-        private void RunSearch()
+        private async void RunSearch()
         {
+            if (_checkingChannel)
+            {
+                return;
+            }
+
             try
             {
-                lock (_commandLockObject)
-                {
-                    _dialogService.SetBusy();
-                    // pasted names can carry whitespace/newlines that fail the channel lookup (#56)
-                    SearchParams.Channel = SearchParams.Channel?.Trim();
-                    Validate();
+                _dialogService.SetBusy();
+                // pasted names can carry whitespace/newlines that fail the channel lookup (#56)
+                SearchParams.Channel = SearchParams.Channel?.Trim();
+                Validate();
 
-                    if (!HasErrors)
-                    {
-                        _searchService.PerformSearch(SearchParams);
-                    }
+                if (!HasErrors && SearchParams.SearchType == SearchType.Channel)
+                {
+                    await CheckChannel(SearchParams.Channel);
+                }
+
+                if (!HasErrors)
+                {
+                    _searchService.PerformSearch(SearchParams);
                 }
             }
             catch (Exception ex)
             {
                 _dialogService.ShowAndLogException(ex);
+            }
+        }
+
+        // Asks Twitch in the background, with the loading cards showing meanwhile.
+        private async Task CheckChannel(string channel)
+        {
+            string error = null;
+            _checkingChannel = true;
+            RefreshPane();
+
+            try
+            {
+                if (!await Task.Run(() => _apiService.ChannelExists(channel)))
+                {
+                    error = "The specified channel does not exist on Twitch!";
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                error = ex.StatusCode == null
+                    ? "Couldn't reach Twitch. Check your internet connection and try again."
+                    : "Twitch answered with an error (" + (int)ex.StatusCode + "). Please try again later.";
+            }
+            finally
+            {
+                _checkingChannel = false;
+                RefreshPane();
+            }
+
+            if (error != null)
+            {
+                SearchParams.AddError(nameof(SearchParams.Channel), error);
+                AddError(nameof(SearchParams), "Invalid Search Parameters!");
             }
         }
 
@@ -435,18 +476,6 @@ namespace TwitchLeecher.Gui.ViewModels
             if (string.IsNullOrWhiteSpace(propertyName) || propertyName == currentProperty)
             {
                 SearchParams.Validate();
-
-                if (
-                    SearchParams.SearchType == SearchType.Channel
-                    && !string.IsNullOrWhiteSpace(SearchParams.Channel)
-                    && !_apiService.ChannelExists(SearchParams.Channel)
-                )
-                {
-                    SearchParams.AddError(
-                        nameof(SearchParams.Channel),
-                        "The specified channel does not exist on Twitch!"
-                    );
-                }
 
                 // The links box is bound to LinksText, so show the Urls/Ids errors there
                 string linksError = (

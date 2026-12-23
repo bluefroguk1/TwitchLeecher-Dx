@@ -35,6 +35,7 @@ namespace TwitchLeecher.Services.Interfaces
 
         List<TwitchChatMessage> GetChatMessages(string vodId, TimeSpan from, TimeSpan to, Action<TimeSpan> onPage);
 
+        // Throws HttpRequestException when Twitch could not be asked (offline, Twitch down).
         bool ChannelExists(string channel);
 
         // When the channel is streaming now: the UTC start of that stream; null when it is offline.
