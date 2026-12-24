@@ -1,3 +1,4 @@
+using System.Reflection;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
 
@@ -36,4 +37,19 @@ internal class TestFolders : IFolderService
     public string GetAppDataFolder() => _folder;
     public string GetTempFolder() => _folder;
     public string GetDownloadFolder() => _folder;
+}
+
+// answers only the calls a test expects; any other call returns nothing
+public class ApiStub : DispatchProxy
+{
+    private Func<string, object> _answer;
+
+    public static IApiService Create(Func<string, object> answer)
+    {
+        IApiService api = Create<IApiService, ApiStub>();
+        ((ApiStub)api)._answer = answer;
+        return api;
+    }
+
+    protected override object Invoke(MethodInfo method, object[] args) => _answer(method.Name);
 }
