@@ -39,7 +39,7 @@ That means no big temporary file and no waiting at the end.
 - Watch a search: new videos and clips are downloaded automatically
 - Run in the tray or start with Windows, so your downloads keep going
 - Save the chat next to your video, with emotes
-- Save the streamer's closed captions as subtitles, when the stream has them
+- Save the streamer's closed captions as subtitles: an `.srt` file next to your video, in step with the speech even when you download only part of a VOD. Most streams have no captions
 - Shrink videos after they download to save space
 - Downloaded videos have chapter support for each game played
 - Command-line tool (`tl`) for searching and downloading from a terminal or script
