@@ -242,7 +242,7 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="DownloadLog_Copy" xml:space="preserve"><value>Kopieren</value></data>
   <data name="DownloadLog_Back" xml:space="preserve"><value>Zurück</value></data>
   <data name="Main_GoToSearchTip" xml:space="preserve"><value>Zur Suche</value></data>
-  <data name="Main_TwitchLeecherGoToSearch" xml:space="preserve"><value>Twitch Leecher, zur Suche</value></data>
+  <data name="Main_TwitchLeecherGoToSearch" xml:space="preserve"><value>Twitch Leecher DX, zur Suche</value></data>
   <data name="Main_SearchForVideosTip" xml:space="preserve"><value>Nach Videos suchen</value></data>
   <data name="Main_Search" xml:space="preserve"><value>Suche</value></data>
   <data name="Main_ShowDownloadsTip" xml:space="preserve"><value>Downloads anzeigen</value></data>

@@ -242,7 +242,7 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="DownloadLog_Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="DownloadLog_Back" xml:space="preserve"><value>Back</value></data>
   <data name="Main_GoToSearchTip" xml:space="preserve"><value>Go to Search</value></data>
-  <data name="Main_TwitchLeecherGoToSearch" xml:space="preserve"><value>Twitch Leecher, go to Search</value></data>
+  <data name="Main_TwitchLeecherGoToSearch" xml:space="preserve"><value>Twitch Leecher DX, go to Search</value></data>
   <data name="Main_SearchForVideosTip" xml:space="preserve"><value>Search for videos</value></data>
   <data name="Main_Search" xml:space="preserve"><value>Search</value></data>
   <data name="Main_ShowDownloadsTip" xml:space="preserve"><value>Show downloads</value></data>
