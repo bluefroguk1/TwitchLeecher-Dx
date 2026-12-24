@@ -141,7 +141,7 @@ public class LanguageTests
     {
         IEnumerable<string> files = SourceFiles("Strings.*.resx").Select(f => Path.GetFileName(f).Split('.')[1]);
 
-        Assert.Equal(files.Append("en").Order(), Languages.Select(row => (string)row[0]).Order());
+        Assert.Equal(files.Append("en").Order(), ((IEnumerable<object[]>)Languages).Select(row => (string)row[0]).Order());
     }
 
     [Theory]
