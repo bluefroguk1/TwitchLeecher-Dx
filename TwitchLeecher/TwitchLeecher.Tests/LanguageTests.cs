@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using TwitchLeecher.Core.Enums;
 using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
@@ -61,6 +62,17 @@ public class LanguageTests
         {
             Directory.Delete(folders.GetAppDataFolder(), true);
         }
+    }
+
+    // these names are in the log files of earlier versions
+    [Theory]
+    [InlineData(VideoType.Broadcast, "shroud · Broadcasts")]
+    [InlineData(VideoType.Highlight, "shroud · Highlights")]
+    [InlineData(VideoType.Upload, "shroud · Uploads")]
+    [InlineData(VideoType.Clip, "shroud · Clips")]
+    public void WatchedSearch_LogName_MatchesSavedHistory(VideoType type, string name)
+    {
+        Assert.Equal(name, new WatchedSearch { Channel = "shroud", VideoType = type }.LogName);
     }
 
     private class TestFolders : IFolderService

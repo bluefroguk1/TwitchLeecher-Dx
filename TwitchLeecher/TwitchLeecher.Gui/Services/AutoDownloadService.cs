@@ -256,7 +256,7 @@ namespace TwitchLeecher.Gui.Services
                 }
                 catch (Exception ex)
                 {
-                    Log("ERROR", search.Label, "Check failed, retrying next time: " + ex.Message);
+                    Log("ERROR", search.LogName, "Check failed, retrying next time: " + ex.Message);
                 }
             }
         }
@@ -300,7 +300,7 @@ namespace TwitchLeecher.Gui.Services
             // read once: the user may edit the search on the UI thread while this runs
             string channel = search.Channel;
             string key = search.Key;
-            string label = search.Label;
+            string label = search.LogName;
             VideoType videoType = search.VideoType;
             int minViews = search.MinViews;
             bool startPaused = search.StartPaused;
