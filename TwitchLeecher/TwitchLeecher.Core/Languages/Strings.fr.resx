@@ -170,7 +170,7 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="DownloadDialog_To" xml:space="preserve"><value>à</value></data>
   <data name="DownloadDialog_To2" xml:space="preserve"><value>Jusqu'à</value></data>
   <data name="DownloadDialog_WholeVideo" xml:space="preserve"><value>Vidéo entière</value></data>
-  <data name="DownloadDialog_WhatDoesThisMean" xml:space="preserve"><value>Qu'est-ce que cela signifie ?</value></data>
+  <data name="DownloadDialog_WhatDoesThisMean" xml:space="preserve"><value>En savoir plus</value></data>
   <data name="DownloadDialog_TwitchSilencedThesePartsUsually" xml:space="preserve"><value>Twitch a coupé le son de ces parties, en général à cause de musique protégée par le droit d'auteur. Le téléchargement fonctionne, mais ces parties n'ont pas de son. Si la conversion échoue ou si le son est incorrect, désactivez la conversion dans les Paramètres et relancez le téléchargement.</value></data>
   <data name="DownloadDialog_SomePartsOfThisVideo" xml:space="preserve"><value>Twitch a coupé le son de certaines parties de cette vidéo.</value></data>
   <data name="DownloadDialog_ExtrasLabel" xml:space="preserve"><value>EXTRAS</value></data>
@@ -215,12 +215,12 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Enregistré dans {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Enregistré dans {0} avec des avertissements, voir le journal</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Échec</value></data>
-  <data name="Downloads_CountDownloading" xml:space="preserve"><value>{0} en cours</value></data>
-  <data name="Downloads_CountQueued" xml:space="preserve"><value>{0} en attente</value></data>
-  <data name="Downloads_CountPaused" xml:space="preserve"><value>{0} en pause</value></data>
-  <data name="Downloads_CountDone" xml:space="preserve"><value>{0} terminés</value></data>
-  <data name="Downloads_CountFailed" xml:space="preserve"><value>{0} en échec</value></data>
-  <data name="Downloads_CountCanceled" xml:space="preserve"><value>{0} annulés</value></data>
+  <data name="Downloads_CountDownloading" xml:space="preserve"><value>En cours : {0}</value></data>
+  <data name="Downloads_CountQueued" xml:space="preserve"><value>En attente : {0}</value></data>
+  <data name="Downloads_CountPaused" xml:space="preserve"><value>En pause : {0}</value></data>
+  <data name="Downloads_CountDone" xml:space="preserve"><value>Terminés : {0}</value></data>
+  <data name="Downloads_CountFailed" xml:space="preserve"><value>En échec : {0}</value></data>
+  <data name="Downloads_CountCanceled" xml:space="preserve"><value>Annulés : {0}</value></data>
   <data name="Downloads_None" xml:space="preserve"><value>Aucun téléchargement</value></data>
   <data name="Downloads_WatchedOff" xml:space="preserve"><value>Recherches suivies désactivées</value></data>
   <data name="Downloads_BytesOf" xml:space="preserve"><value>{0} sur {1}</value></data>
@@ -266,9 +266,9 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="MessageBox_Ok" xml:space="preserve"><value>OK</value></data>
   <data name="Results_FavouriteChannelTip" xml:space="preserve"><value>Chaîne favorite</value></data>
   <data name="Results_CheckThisSearchForNewTip" xml:space="preserve"><value>Vérifier si cette recherche a de nouvelles vidéos et les télécharger automatiquement</value></data>
-  <data name="Results_WatchThisSearch" xml:space="preserve"><value>Suivre cette recherche</value></data>
+  <data name="Results_WatchThisSearch" xml:space="preserve"><value>Suivre la recherche</value></data>
   <data name="Results_HideVideosAlreadySavedInTip" xml:space="preserve"><value>Masquer les vidéos déjà présentes dans votre dossier de téléchargement</value></data>
-  <data name="Results_HideDownloaded" xml:space="preserve"><value>Masquer les téléchargées</value></data>
+  <data name="Results_HideDownloaded" xml:space="preserve"><value>Cacher téléchargées</value></data>
   <data name="Results_Sort" xml:space="preserve"><value>Trier</value></data>
   <data name="Results_NewestFirst" xml:space="preserve"><value>Plus récentes</value></data>
   <data name="Results_OldestFirst" xml:space="preserve"><value>Plus anciennes</value></data>
@@ -293,9 +293,9 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="Results_Today" xml:space="preserve"><value>aujourd'hui</value></data>
   <data name="Results_Count_One" xml:space="preserve"><value>{0} résultat</value></data>
   <data name="Results_Count_Many" xml:space="preserve"><value>{0} résultats</value></data>
-  <data name="Results_Hidden" xml:space="preserve"><value>{0} ({1} masqués)</value></data>
+  <data name="Results_Hidden" xml:space="preserve"><value>{0} (masqués : {1})</value></data>
   <data name="Results_ShowMore" xml:space="preserve"><value>Afficher plus (encore {0})</value></data>
-  <data name="Results_Selected" xml:space="preserve"><value>{0} sélectionnées</value></data>
+  <data name="Results_Selected" xml:space="preserve"><value>{0} sélectionnée(s)</value></data>
   <data name="Results_PlusUnknown" xml:space="preserve"><value> + inconnu</value></data>
   <data name="Results_DownloadVideos_One" xml:space="preserve"><value>Télécharger {0} vidéo</value></data>
   <data name="Results_DownloadVideos_Many" xml:space="preserve"><value>Télécharger {0} vidéos</value></data>
@@ -368,7 +368,7 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="Watched_CheckNow" xml:space="preserve"><value>Vérifier</value></data>
   <data name="Watched_SearchesLabel" xml:space="preserve"><value>RECHERCHES</value></data>
   <data name="Watched_AddWatchedSearch" xml:space="preserve"><value>+ Ajouter une recherche suivie</value></data>
-  <data name="Watched_NoWatchedSearchesYetAdd" xml:space="preserve"><value>Aucune recherche suivie pour l'instant. Ajoutez-en une ici, ou recherchez une chaîne et cliquez sur Suivre cette recherche.</value></data>
+  <data name="Watched_NoWatchedSearchesYetAdd" xml:space="preserve"><value>Aucune recherche suivie pour l'instant. Ajoutez-en une ici, ou recherchez une chaîne et cliquez sur Suivre la recherche.</value></data>
   <data name="Watched_WhenFound" xml:space="preserve"><value>Si trouvé</value></data>
   <data name="Watched_DownloadNow" xml:space="preserve"><value>Télécharger</value></data>
   <data name="Watched_AddToQueuePaused" xml:space="preserve"><value>Ajouter en pause</value></data>

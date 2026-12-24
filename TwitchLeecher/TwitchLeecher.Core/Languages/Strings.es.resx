@@ -200,7 +200,7 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Downloads_OpenFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
   <data name="Downloads_Retry" xml:space="preserve"><value>Reintentar</value></data>
   <data name="Downloads_ViewLog" xml:space="preserve"><value>Ver registro</value></data>
-  <data name="Downloads_ChipWarnings" xml:space="preserve"><value>LISTO · AVISOS</value></data>
+  <data name="Downloads_ChipWarnings" xml:space="preserve"><value>TERMINADA · AVISOS</value></data>
   <data name="Downloads_ChipFailed" xml:space="preserve"><value>FALLIDA</value></data>
   <data name="Downloads_ChipScheduled" xml:space="preserve"><value>PROGRAMADA</value></data>
   <data name="Downloads_ChipWatched" xml:space="preserve"><value>SEGUIDA</value></data>
@@ -215,12 +215,12 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Guardado en {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Guardado en {0} con avisos; consulta el registro</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Error en la descarga</value></data>
-  <data name="Downloads_CountDownloading" xml:space="preserve"><value>{0} en curso</value></data>
-  <data name="Downloads_CountQueued" xml:space="preserve"><value>{0} en cola</value></data>
-  <data name="Downloads_CountPaused" xml:space="preserve"><value>{0} en pausa</value></data>
-  <data name="Downloads_CountDone" xml:space="preserve"><value>{0} terminadas</value></data>
-  <data name="Downloads_CountFailed" xml:space="preserve"><value>{0} fallidas</value></data>
-  <data name="Downloads_CountCanceled" xml:space="preserve"><value>{0} canceladas</value></data>
+  <data name="Downloads_CountDownloading" xml:space="preserve"><value>En curso: {0}</value></data>
+  <data name="Downloads_CountQueued" xml:space="preserve"><value>En cola: {0}</value></data>
+  <data name="Downloads_CountPaused" xml:space="preserve"><value>En pausa: {0}</value></data>
+  <data name="Downloads_CountDone" xml:space="preserve"><value>Terminadas: {0}</value></data>
+  <data name="Downloads_CountFailed" xml:space="preserve"><value>Fallidas: {0}</value></data>
+  <data name="Downloads_CountCanceled" xml:space="preserve"><value>Canceladas: {0}</value></data>
   <data name="Downloads_None" xml:space="preserve"><value>No hay descargas</value></data>
   <data name="Downloads_WatchedOff" xml:space="preserve"><value>Búsquedas seguidas desactivadas</value></data>
   <data name="Downloads_BytesOf" xml:space="preserve"><value>{0} de {1}</value></data>
@@ -293,9 +293,9 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Results_Today" xml:space="preserve"><value>hoy</value></data>
   <data name="Results_Count_One" xml:space="preserve"><value>{0} resultado</value></data>
   <data name="Results_Count_Many" xml:space="preserve"><value>{0} resultados</value></data>
-  <data name="Results_Hidden" xml:space="preserve"><value>{0} ({1} ocultos)</value></data>
+  <data name="Results_Hidden" xml:space="preserve"><value>{0} (ocultos: {1})</value></data>
   <data name="Results_ShowMore" xml:space="preserve"><value>Mostrar más (quedan {0})</value></data>
-  <data name="Results_Selected" xml:space="preserve"><value>{0} seleccionados</value></data>
+  <data name="Results_Selected" xml:space="preserve"><value>{0} seleccionado(s)</value></data>
   <data name="Results_PlusUnknown" xml:space="preserve"><value> + desconocido</value></data>
   <data name="Results_DownloadVideos_One" xml:space="preserve"><value>Descargar {0} vídeo</value></data>
   <data name="Results_DownloadVideos_Many" xml:space="preserve"><value>Descargar {0} vídeos</value></data>
@@ -327,10 +327,10 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Search_Last" xml:space="preserve"><value>Últimos</value></data>
   <data name="Search_NumberOfVideos" xml:space="preserve"><value>Número de vídeos</value></data>
   <data name="Search_Videos" xml:space="preserve"><value>vídeos</value></data>
-  <data name="Search_From" xml:space="preserve"><value>Desde</value></data>
+  <data name="Search_From" xml:space="preserve"><value>Del</value></data>
   <data name="Search_FromDate" xml:space="preserve"><value>Fecha inicial</value></data>
   <data name="Search_ChooseADate" xml:space="preserve"><value>Elige una fecha</value></data>
-  <data name="Search_To" xml:space="preserve"><value>Hasta</value></data>
+  <data name="Search_To" xml:space="preserve"><value>Al</value></data>
   <data name="Search_ToDate" xml:space="preserve"><value>Fecha final</value></data>
   <data name="Search_Search" xml:space="preserve"><value>Buscar</value></data>
   <data name="Search_OneLinkOrVideoID" xml:space="preserve"><value>Un enlace o ID de vídeo por línea</value></data>
@@ -378,7 +378,7 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Watched_Channel" xml:space="preserve"><value>Canal</value></data>
   <data name="Watched_ChannelName" xml:space="preserve"><value>nombre del canal</value></data>
   <data name="Watched_Type" xml:space="preserve"><value>Tipo</value></data>
-  <data name="Watched_MinimumViews" xml:space="preserve"><value>Mínimo de visualizaciones</value></data>
+  <data name="Watched_MinimumViews" xml:space="preserve"><value>Mínimo de vistas</value></data>
   <data name="Watched_Quality" xml:space="preserve"><value>Calidad</value></data>
   <data name="Watched_Done" xml:space="preserve"><value>Listo</value></data>
   <data name="Watched_RecentActivityLabel" xml:space="preserve"><value>ACTIVIDAD RECIENTE</value></data>
@@ -386,7 +386,7 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Watched_VideosThatAlreadyExistWhen" xml:space="preserve"><value>Los vídeos que ya existen en la primera comprobación de una búsqueda se marcan como vistos, no se descargan.</value></data>
   <data name="Watched_Count_One" xml:space="preserve"><value>{0} búsqueda seguida</value></data>
   <data name="Watched_Count_Many" xml:space="preserve"><value>{0} búsquedas seguidas</value></data>
-  <data name="Watched_MinViewsTag" xml:space="preserve"><value>≥ {0} visualizaciones</value></data>
+  <data name="Watched_MinViewsTag" xml:space="preserve"><value>≥ {0} vistas</value></data>
   <data name="Watched_StopQuestion" xml:space="preserve"><value>¿Dejar de seguir {0}?</value></data>
   <data name="Watched_CheckingNow" xml:space="preserve"><value>Comprobando…</value></data>
   <data name="Watched_NothingFoundYet" xml:space="preserve"><value>Aún no se ha encontrado nada</value></data>
@@ -469,9 +469,9 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Error_ChannelMissing" xml:space="preserve"><value>¡El canal indicado no existe en Twitch!</value></data>
   <data name="Error_TwitchUnreachable" xml:space="preserve"><value>No se pudo conectar con Twitch. Comprueba tu conexión a internet e inténtalo de nuevo.</value></data>
   <data name="Error_TwitchStatus" xml:space="preserve"><value>Twitch respondió con un error ({0}). Inténtalo de nuevo más tarde.</value></data>
-  <data name="Video_Views" xml:space="preserve"><value>{0} visualizaciones</value></data>
+  <data name="Video_Views" xml:space="preserve"><value>{0} vistas</value></data>
   <data name="Video_ClipBy" xml:space="preserve"><value>Clip de {0}</value></data>
-  <data name="Video_MutedParts" xml:space="preserve"><value>partes silenciadas</value></data>
+  <data name="Video_MutedParts" xml:space="preserve"><value>con silencios</value></data>
   <data name="Quality_Source" xml:space="preserve"><value>Original</value></data>
   <data name="Quality_SourceLong" xml:space="preserve"><value>Calidad original</value></data>
   <data name="Quality_AudioOnly" xml:space="preserve"><value>Solo audio</value></data>

@@ -215,12 +215,12 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Salvo em {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Salvo em {0} com avisos, veja o log</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Falhou</value></data>
-  <data name="Downloads_CountDownloading" xml:space="preserve"><value>{0} baixando</value></data>
-  <data name="Downloads_CountQueued" xml:space="preserve"><value>{0} na fila</value></data>
-  <data name="Downloads_CountPaused" xml:space="preserve"><value>{0} em pausa</value></data>
-  <data name="Downloads_CountDone" xml:space="preserve"><value>{0} concluídos</value></data>
-  <data name="Downloads_CountFailed" xml:space="preserve"><value>{0} com falha</value></data>
-  <data name="Downloads_CountCanceled" xml:space="preserve"><value>{0} cancelados</value></data>
+  <data name="Downloads_CountDownloading" xml:space="preserve"><value>Baixando: {0}</value></data>
+  <data name="Downloads_CountQueued" xml:space="preserve"><value>Na fila: {0}</value></data>
+  <data name="Downloads_CountPaused" xml:space="preserve"><value>Em pausa: {0}</value></data>
+  <data name="Downloads_CountDone" xml:space="preserve"><value>Concluídos: {0}</value></data>
+  <data name="Downloads_CountFailed" xml:space="preserve"><value>Com falha: {0}</value></data>
+  <data name="Downloads_CountCanceled" xml:space="preserve"><value>Cancelados: {0}</value></data>
   <data name="Downloads_None" xml:space="preserve"><value>Nenhum download</value></data>
   <data name="Downloads_WatchedOff" xml:space="preserve"><value>Buscas monitoradas desativadas</value></data>
   <data name="Downloads_BytesOf" xml:space="preserve"><value>{0} de {1}</value></data>
@@ -293,9 +293,9 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Results_Today" xml:space="preserve"><value>hoje</value></data>
   <data name="Results_Count_One" xml:space="preserve"><value>{0} resultado</value></data>
   <data name="Results_Count_Many" xml:space="preserve"><value>{0} resultados</value></data>
-  <data name="Results_Hidden" xml:space="preserve"><value>{0} ({1} ocultos)</value></data>
+  <data name="Results_Hidden" xml:space="preserve"><value>{0} (ocultos: {1})</value></data>
   <data name="Results_ShowMore" xml:space="preserve"><value>Mostrar mais (restam {0})</value></data>
-  <data name="Results_Selected" xml:space="preserve"><value>{0} selecionados</value></data>
+  <data name="Results_Selected" xml:space="preserve"><value>{0} selecionado(s)</value></data>
   <data name="Results_PlusUnknown" xml:space="preserve"><value> + desconhecido</value></data>
   <data name="Results_DownloadVideos_One" xml:space="preserve"><value>Baixar {0} vídeo</value></data>
   <data name="Results_DownloadVideos_Many" xml:space="preserve"><value>Baixar {0} vídeos</value></data>
@@ -378,7 +378,7 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Watched_Channel" xml:space="preserve"><value>Canal</value></data>
   <data name="Watched_ChannelName" xml:space="preserve"><value>nome do canal</value></data>
   <data name="Watched_Type" xml:space="preserve"><value>Tipo</value></data>
-  <data name="Watched_MinimumViews" xml:space="preserve"><value>Mínimo de visualizações</value></data>
+  <data name="Watched_MinimumViews" xml:space="preserve"><value>Mínimo de views</value></data>
   <data name="Watched_Quality" xml:space="preserve"><value>Qualidade</value></data>
   <data name="Watched_Done" xml:space="preserve"><value>Concluir</value></data>
   <data name="Watched_RecentActivityLabel" xml:space="preserve"><value>ATIVIDADE RECENTE</value></data>
@@ -386,7 +386,7 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Watched_VideosThatAlreadyExistWhen" xml:space="preserve"><value>Vídeos que já existem na primeira verificação de uma busca são marcados como vistos, não baixados.</value></data>
   <data name="Watched_Count_One" xml:space="preserve"><value>{0} busca monitorada</value></data>
   <data name="Watched_Count_Many" xml:space="preserve"><value>{0} buscas monitoradas</value></data>
-  <data name="Watched_MinViewsTag" xml:space="preserve"><value>≥ {0} visualizações</value></data>
+  <data name="Watched_MinViewsTag" xml:space="preserve"><value>≥ {0} views</value></data>
   <data name="Watched_StopQuestion" xml:space="preserve"><value>Parar de monitorar {0}?</value></data>
   <data name="Watched_CheckingNow" xml:space="preserve"><value>Verificando…</value></data>
   <data name="Watched_NothingFoundYet" xml:space="preserve"><value>Nada encontrado ainda</value></data>
@@ -469,9 +469,9 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Error_ChannelMissing" xml:space="preserve"><value>O canal informado não existe na Twitch!</value></data>
   <data name="Error_TwitchUnreachable" xml:space="preserve"><value>Não foi possível acessar a Twitch. Verifique sua conexão com a internet e tente novamente.</value></data>
   <data name="Error_TwitchStatus" xml:space="preserve"><value>A Twitch respondeu com um erro ({0}). Tente novamente mais tarde.</value></data>
-  <data name="Video_Views" xml:space="preserve"><value>{0} visualizações</value></data>
+  <data name="Video_Views" xml:space="preserve"><value>{0} views</value></data>
   <data name="Video_ClipBy" xml:space="preserve"><value>Clipe de {0}</value></data>
-  <data name="Video_MutedParts" xml:space="preserve"><value>partes silenciadas</value></data>
+  <data name="Video_MutedParts" xml:space="preserve"><value>partes mudas</value></data>
   <data name="Quality_Source" xml:space="preserve"><value>Original</value></data>
   <data name="Quality_SourceLong" xml:space="preserve"><value>Qualidade original</value></data>
   <data name="Quality_AudioOnly" xml:space="preserve"><value>Só áudio</value></data>
