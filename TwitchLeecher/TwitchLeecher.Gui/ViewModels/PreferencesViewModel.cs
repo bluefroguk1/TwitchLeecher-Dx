@@ -4,10 +4,12 @@ using System.Linq;
 using System.Reflection;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows.Input;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.Input;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
@@ -172,6 +174,13 @@ namespace TwitchLeecher.Gui.ViewModels
         }
 
         public IEnumerable<string> AvailableThemes => _preferencesService.AvailableThemes;
+
+        // code and name; each language is named in itself, so you can find yours whatever the app is set to
+        public IEnumerable<KeyValuePair<string, string>> AvailableLanguages =>
+            _preferencesService.AvailableLanguages
+                .Select(code => KeyValuePair.Create(code, new CultureInfo(code).NativeName))
+                .Prepend(KeyValuePair.Create(string.Empty, Strings.Settings_LanguageSystem))
+                .ToList();
 
         public ICommand AddFavouriteChannelCommand
         {
