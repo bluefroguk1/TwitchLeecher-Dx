@@ -13,6 +13,9 @@ namespace TwitchLeecher.Services.Services
     {
         private const int TS_PACKET = 188;
 
+        // The times in the stream are this much later than in the video, so that they are never below zero.
+        public const int OFFSET_SECONDS = 60;
+
         // A cue is at most two lines, and its words don't take longer than this to say.
         private const int MAX_LINE_CHARS = 42;
         private const int MAX_CUE_SECONDS = 6;
@@ -41,7 +44,7 @@ namespace TwitchLeecher.Services.Services
             void WriteFrame()
             {
                 (long pts, string pairs) = frames.Dequeue();
-                long frame = Math.Max(0, pts) * 30 / 90000;
+                long frame = Math.Max(0, pts - OFFSET_SECONDS * 90000) * 30 / 90000;
                 scc.Write(string.Format(CultureInfo.InvariantCulture, "\n{0:00}:{1:00}:{2:00}:{3:00}\t{4}\n",
                     frame / 108000, frame / 1800 % 60, frame / 30 % 60, frame % 30, pairs));
                 any = true;
@@ -227,8 +230,8 @@ namespace TwitchLeecher.Services.Services
         }
 
         // Live captions show the whole caption screen again for every new word. This puts the words into one text, each once,
-        // and cuts that into normal subtitles. Returns null when there is no text.
-        public static string Tidy(string srt)
+        // and cuts that into normal subtitles that end with the video. Returns null when there is no text.
+        public static string Tidy(string srt, TimeSpan length)
         {
             List<Word> words = new List<Word>();
             string[] shown = Array.Empty<string>();
@@ -267,7 +270,8 @@ namespace TwitchLeecher.Services.Services
                 shownSince = start;
             }
 
-            return words.Count == 0 ? null : WriteCues(words);
+            words.RemoveAll(w => w.Start >= length);
+            return words.Count == 0 ? null : WriteCues(words, length);
         }
 
         private static IEnumerable<(TimeSpan Start, TimeSpan End, string Text)> ParseCues(string srt)
@@ -389,7 +393,7 @@ namespace TwitchLeecher.Services.Services
         private static bool Same(Word word, string text) =>
             string.Equals(word.Text, text, StringComparison.OrdinalIgnoreCase);
 
-        private static string WriteCues(List<Word> words)
+        private static string WriteCues(List<Word> words, TimeSpan length)
         {
             List<List<Word>> cues = new List<List<Word>>();
 
@@ -424,6 +428,7 @@ namespace TwitchLeecher.Services.Services
                     end = Min(end, cues[i + 1][0].Start);
                 }
 
+                end = Min(end, length);
                 srt.Append(i + 1).Append('\n').Append(Time(start)).Append(" --> ").Append(Time(end)).Append('\n')
                     .Append(Wrap(cues[i])).Append("\n\n");
             }

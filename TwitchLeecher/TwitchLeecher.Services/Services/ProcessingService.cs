@@ -198,7 +198,7 @@ namespace TwitchLeecher.Services.Services
         }
 
         public bool SaveSubtitles(Action<string> log, string videoFile, string codecs, string srtFile, string tempDir,
-            CancellationToken cancellationToken)
+            TimeSpan length, CancellationToken cancellationToken)
         {
             bool hevc = codecs != null && (codecs.Contains("hvc1") || codecs.Contains("hev1"));
 
@@ -211,9 +211,11 @@ namespace TwitchLeecher.Services.Services
             string sccFile = Path.Combine(tempDir, "captions.scc");
             bool found = false;
 
-            // only the part of the picture data that can hold captions; the times count from the start of the file
+            // only the part of the picture data that can hold captions. The times count from the start of the file;
+            // the offset keeps ffmpeg from moving them when a cropped file has pictures from before its start
             ReadFfmpeg(log, new[] { "-i", videoFile, "-map", "0:v:0", "-c", "copy", "-bsf:v",
-                "filter_units=pass_types=" + (hevc ? "39" : "6"), "-muxdelay", "0", "-muxpreload", "0", "-f", "mpegts", "-" },
+                "filter_units=pass_types=" + (hevc ? "39" : "6"), "-muxdelay", "0", "-muxpreload", "0",
+                "-output_ts_offset", Captions.OFFSET_SECONDS.ToString(CultureInfo.InvariantCulture), "-f", "mpegts", "-" },
                 output =>
                 {
                     using (StreamWriter scc = new StreamWriter(sccFile))
@@ -231,7 +233,7 @@ namespace TwitchLeecher.Services.Services
             ReadFfmpeg(log, new[] { "-i", sccFile, "-f", "srt", "-" },
                 output => srt = new StreamReader(output, Encoding.UTF8).ReadToEnd(), cancellationToken);
 
-            string subtitles = Captions.Tidy(srt);
+            string subtitles = Captions.Tidy(srt, length);
 
             if (subtitles == null)
             {
