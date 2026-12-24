@@ -115,6 +115,7 @@ namespace TwitchLeecher.Core.Models
 
         private string _miscExternalPlayer;
         private string _theme;
+        private string _language = string.Empty;
         private int _maxConnectionCount;
 
         #endregion Fields
@@ -181,6 +182,13 @@ namespace TwitchLeecher.Core.Models
         {
             get { return _theme; }
             set { SetProperty(ref _theme, value); }
+        }
+
+        /// <summary>Language code of the app's texts, e.g. "de"; empty follows the system.</summary>
+        public string Language
+        {
+            get { return _language; }
+            set { SetProperty(ref _language, value); }
         }
 
         public RangeObservableCollection<string> SearchFavouriteChannels
@@ -625,6 +633,7 @@ namespace TwitchLeecher.Core.Models
                 DownloadCompressLevel = DownloadCompressLevel,
                 DownloadCompressEncoder = DownloadCompressEncoder,
                 Theme = Theme,
+                Language = Language,
                 MaxConnectionCount = MaxConnectionCount
             };
 

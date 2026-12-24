@@ -6,6 +6,7 @@
              xmlns:views="clr-namespace:TwitchLeecher.Gui.Views"
              xmlns:avalonia="using:TwitchLeecher.Gui.Controls"
              xmlns:enums="clr-namespace:TwitchLeecher.Core.Enums;assembly=TwitchLeecher.Core"
+             xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
              x:DataType="viewModels:PreferencesViewModel">
     <UserControl.Resources>
         <converters:VideoTypeToBooleanConverter x:Key="videoTypeToBooleanConverter" />
@@ -186,6 +187,19 @@
                             <ComboBox Width="220" HorizontalAlignment="Left" VerticalAlignment="Center"
                                       ItemsSource="{Binding AvailableThemes}"
                                       SelectedValue="{Binding CurrentPreferences.Theme}" />
+                        </StackPanel>
+
+                        <StackPanel Classes="field">
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_Language}" VerticalAlignment="Center" />
+                                <ComboBox Width="220" VerticalAlignment="Center"
+                                          AutomationProperties.Name="{x:Static lang:Strings.Settings_Language}"
+                                          ItemsSource="{Binding AvailableLanguages}"
+                                          DisplayMemberBinding="{Binding Value}"
+                                          SelectedValueBinding="{Binding Key}"
+                                          SelectedValue="{Binding CurrentPreferences.Language}" />
+                            </StackPanel>
+                            <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_LanguageHint}" />
                         </StackPanel>
 
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppCheckForUpdates}">

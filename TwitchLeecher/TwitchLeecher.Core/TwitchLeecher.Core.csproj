@@ -16,6 +16,17 @@
       <Link>GlobalAssemblyInfo.cs</Link>
     </Compile>
   </ItemGroup>
+  <!-- The app's texts: Strings.resx is English, Strings.<language>.resx a translation. The build generates the
+       Strings class from Strings.resx, so there is no designer file to keep in step. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Languages\Strings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>TwitchLeecher.Core.Languages</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />

@@ -62,23 +62,51 @@ jobs:
 
       # Start the published app and check it is still running after 20 seconds: catches start-up crashes
       # (a missing dependency, or code a trimmed/native build can't run). Linux runs it on a virtual display.
+      # It starts in German, to check the native build finds its translations: Windows reads the text of the
+      # window, and both leave a screenshot in the build's artifacts.
       - name: Start-up check (Windows)
         if: runner.os == 'Windows'
         run: |
+          $config = "$env:APPDATA/Twitch Leecher DX"
+          New-Item -ItemType Directory -Force $config, screenshots | Out-Null
+          Set-Content "$config/config.xml" '<Preferences Version="4.0.0"><Application><Language>de</Language></Application></Preferences>'
           $p = Start-Process -FilePath publish/TwitchLeecher.exe -PassThru
           Start-Sleep -Seconds 20
           if ($p.HasExited) { throw "TwitchLeecher exited during start-up (exit code $($p.ExitCode))" }
+
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
+          $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          $bitmap = [System.Drawing.Bitmap]::new($screen.Width, $screen.Height)
+          [System.Drawing.Graphics]::FromImage($bitmap).CopyFromScreen($screen.Location, [System.Drawing.Point]::Empty, $screen.Size)
+          $bitmap.Save("$PWD/screenshots/german-windows.png")
+
+          $ofApp = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty, $p.Id)
+          $names = @([System.Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $ofApp) |
+            ForEach-Object { $_.FindAll('Subtree', [System.Windows.Automation.Condition]::TrueCondition) } |
+            ForEach-Object { $_.Current.Name } | Where-Object { $_ })
           Stop-Process -Id $p.Id -Force
+          if ($names -notcontains 'Mit Twitch verbinden') { throw "The sign-in page is not in German. Texts found: $($names -join ' | ')" }
 
       - name: Start-up check (Linux)
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get install -y -qq xvfb > /dev/null
-          xvfb-run -a ./publish/TwitchLeecher > startup.log 2>&1 &
-          pid=$!
-          sleep 20
-          if ! kill -0 $pid 2>/dev/null; then cat startup.log; echo "TwitchLeecher exited during start-up"; exit 1; fi
-          kill $pid
+          sudo apt-get install -y -qq xvfb imagemagick > /dev/null
+          mkdir -p screenshots "$HOME/.config/Twitch Leecher DX"
+          echo '<Preferences Version="4.0.0"><Application><Language>de</Language></Application></Preferences>' > "$HOME/.config/Twitch Leecher DX/config.xml"
+          xvfb-run -a -s "-screen 0 1280x800x24" bash -c '
+            ./publish/TwitchLeecher > startup.log 2>&1 &
+            pid=$!
+            sleep 20
+            if ! kill -0 $pid 2>/dev/null; then cat startup.log; echo "TwitchLeecher exited during start-up"; exit 1; fi
+            import -window root screenshots/german-linux.png
+            kill $pid'
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: screenshots-${{ matrix.rid }}
+          path: screenshots/
+          retention-days: 14
 
       # The command-line tool: publish it next to the app and check it starts and parses arguments.
       - name: Command-line tool
