@@ -3,6 +3,7 @@ using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Platform;
 
 namespace TwitchLeecher.Gui.Views;
 
@@ -28,6 +29,11 @@ public partial class WhatsNewWindow : Window
         // placed by hand: with SizeToContent the built-in CenterOwner works from the size before layout
         Opened += (_, _) =>
         {
+            if (Screens.ScreenFromWindow(Owner as Window ?? this) is Screen screen)
+            {
+                MaxHeight = screen.WorkingArea.Height / screen.Scaling;
+            }
+
             CenterOnOwner();
 
             // the main window may still be settling when the card opens (restored from the tray, first layout), and the
@@ -67,9 +73,15 @@ public partial class WhatsNewWindow : Window
         double width = ClientSize.Width * RenderScaling;
         double height = ClientSize.Height * RenderScaling;
 
-        Position = new PixelPoint(
-            (int)(ownerTopLeft.X + (ownerWidth - width) / 2),
-            (int)(ownerTopLeft.Y + (ownerHeight - height) / 2));
+        double top = ownerTopLeft.Y + (ownerHeight - height) / 2;
+
+        // the title and "Got it" stay on the screen, also when the owner is near its edge
+        if (Screens.ScreenFromWindow(owner) is Screen screen)
+        {
+            top = Math.Max(screen.WorkingArea.Y, Math.Min(top, screen.WorkingArea.Bottom - height));
+        }
+
+        Position = new PixelPoint((int)(ownerTopLeft.X + (ownerWidth - width) / 2), (int)top);
     }
 
     // lastRun is the version that last saved the runtime data. A fresh install has none, so it reads as the
