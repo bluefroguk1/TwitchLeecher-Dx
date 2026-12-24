@@ -97,7 +97,7 @@ dotnet publish TwitchLeecher/TwitchLeecher/TwitchLeecher.csproj -c Release -r wi
 ## Translations
 The texts are in [`TwitchLeecher/TwitchLeecher.Core/Languages`](TwitchLeecher/TwitchLeecher.Core/Languages): English in `Strings.resx`, and one `Strings.<code>.resx` each for German (`de`), Spanish (`es`), French (`fr`) and Brazilian Portuguese (`pt-BR`). The translations are experimental: please open an issue if something doesn't look right.
 
-To add a language, copy `Strings.resx` to e.g. `Strings.it.resx`, translate the values (keep `{0}` and the other placeholders), and add the code (`it`) to `AvailableLanguages` in `PreferencesService.cs`. The tests check that no text or placeholder is missing. Download logs and the command-line tool are always in English.
+To add a language, copy `Strings.resx` to e.g. `Strings.it.resx`, translate the values (keep `{0}` and the other placeholders), and add the code (`it`) to `AvailableLanguages` in `PreferencesService.cs`. The tests check that no text or placeholder is missing. The What's new window, download logs and the command-line tool are always in English.
 
 ## Support & Issues
 

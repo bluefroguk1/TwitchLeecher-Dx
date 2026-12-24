@@ -421,27 +421,6 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Watched_LogStillLive" xml:space="preserve"><value>{0} (still live, retry next check)</value></data>
   <data name="Watched_LogStartsAt" xml:space="preserve"><value>{0} (starts at {1})</value></data>
   <data name="Watched_LogSeenUnreadable" xml:space="preserve"><value>Could not read {0}, starting fresh: {1}</value></data>
-  <data name="WhatsNew_WhatsNew" xml:space="preserve"><value>What's new</value></data>
-  <data name="WhatsNew_NewDesignAndNewFeatures" xml:space="preserve"><value>New design and new features.</value></data>
-  <data name="WhatsNew_AFreshNewLook" xml:space="preserve"><value>A fresh new look</value></data>
-  <data name="WhatsNew_SearchDownloadsAndSettingsHave" xml:space="preserve"><value>Search, downloads and settings have been redesigned.</value></data>
-  <data name="WhatsNew_YourFavouriteStreamers" xml:space="preserve"><value>Your favourite streamers</value></data>
-  <data name="WhatsNew_PressTheStarNextTo" xml:space="preserve"><value>Press the star next to a streamer's name to add them to your favourites.</value></data>
-  <data name="WhatsNew_WatchedSearches" xml:space="preserve"><value>Watched searches</value></data>
-  <data name="WhatsNew_ClickWatchThisSearchAnd" xml:space="preserve"><value>Click “Watch this search” and new videos download automatically as they appear. You can also set the times it downloads in Settings.</value></data>
-  <data name="WhatsNew_RunsInTheBackground" xml:space="preserve"><value>Runs in the background</value></data>
-  <data name="WhatsNew_StartTwitchLeecherWhenYour" xml:space="preserve"><value>Start Twitch Leecher when your computer starts and keep it in the tray, so your watched searches keep downloading.</value></data>
-  <data name="WhatsNew_ClipsToo" xml:space="preserve"><value>Clips too</value></data>
-  <data name="WhatsNew_FindAndDownloadClipsNot" xml:space="preserve"><value>Find and download clips, not just full videos.</value></data>
-  <data name="WhatsNew_SaveTheChat" xml:space="preserve"><value>Save the chat</value></data>
-  <data name="WhatsNew_KeepTheChatEmotesIncluded" xml:space="preserve"><value>Keep the chat, emotes included, next to your video.</value></data>
-  <data name="WhatsNew_SmallerFiles" xml:space="preserve"><value>Smaller files</value></data>
-  <data name="WhatsNew_ShrinkVideosAfterTheyDownload" xml:space="preserve"><value>Shrink videos after they download to save space.</value></data>
-  <data name="WhatsNew_LotsOfFixesAndMore" xml:space="preserve"><value>Lots of fixes and more</value></data>
-  <data name="WhatsNew_BugFixesSeveralDownloadsAt" xml:space="preserve"><value>Bug fixes, several downloads at once, and a command-line tool.</value></data>
-  <data name="WhatsNew_FullReleaseNotes" xml:space="preserve"><value>Full release notes</value></data>
-  <data name="WhatsNew_GotIt" xml:space="preserve"><value>Got it</value></data>
-  <data name="WhatsNew_Heading" xml:space="preserve"><value>What's new in {0}</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
   <data name="Tray_Downloading_One" xml:space="preserve"><value>Downloading</value></data>

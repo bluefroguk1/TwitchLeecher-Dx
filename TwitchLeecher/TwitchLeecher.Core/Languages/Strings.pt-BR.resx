@@ -421,27 +421,6 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Watched_LogStillLive" xml:space="preserve"><value>{0} (ainda ao vivo, nova tentativa na próxima verificação)</value></data>
   <data name="Watched_LogStartsAt" xml:space="preserve"><value>{0} (começa às {1})</value></data>
   <data name="Watched_LogSeenUnreadable" xml:space="preserve"><value>Não foi possível ler {0}, começando do zero: {1}</value></data>
-  <data name="WhatsNew_WhatsNew" xml:space="preserve"><value>Novidades</value></data>
-  <data name="WhatsNew_NewDesignAndNewFeatures" xml:space="preserve"><value>Novo design e novos recursos.</value></data>
-  <data name="WhatsNew_AFreshNewLook" xml:space="preserve"><value>Um visual renovado</value></data>
-  <data name="WhatsNew_SearchDownloadsAndSettingsHave" xml:space="preserve"><value>Busca, downloads e configurações foram redesenhados.</value></data>
-  <data name="WhatsNew_YourFavouriteStreamers" xml:space="preserve"><value>Seus streamers favoritos</value></data>
-  <data name="WhatsNew_PressTheStarNextTo" xml:space="preserve"><value>Clique na estrela ao lado do nome de um streamer para adicioná-lo aos favoritos.</value></data>
-  <data name="WhatsNew_WatchedSearches" xml:space="preserve"><value>Buscas monitoradas</value></data>
-  <data name="WhatsNew_ClickWatchThisSearchAnd" xml:space="preserve"><value>Clique em “Monitorar esta busca” e os vídeos novos serão baixados automaticamente assim que aparecerem. Você também pode definir o horário dos downloads nas Configurações.</value></data>
-  <data name="WhatsNew_RunsInTheBackground" xml:space="preserve"><value>Funciona em segundo plano</value></data>
-  <data name="WhatsNew_StartTwitchLeecherWhenYour" xml:space="preserve"><value>Abra o Twitch Leecher ao ligar o computador e deixe-o na bandeja, para que suas buscas monitoradas continuem baixando.</value></data>
-  <data name="WhatsNew_ClipsToo" xml:space="preserve"><value>Clipes também</value></data>
-  <data name="WhatsNew_FindAndDownloadClipsNot" xml:space="preserve"><value>Encontre e baixe clipes, não só vídeos completos.</value></data>
-  <data name="WhatsNew_SaveTheChat" xml:space="preserve"><value>Salve o chat</value></data>
-  <data name="WhatsNew_KeepTheChatEmotesIncluded" xml:space="preserve"><value>Guarde o chat junto ao vídeo, com os emotes incluídos.</value></data>
-  <data name="WhatsNew_SmallerFiles" xml:space="preserve"><value>Arquivos menores</value></data>
-  <data name="WhatsNew_ShrinkVideosAfterTheyDownload" xml:space="preserve"><value>Reduza os vídeos após o download para economizar espaço.</value></data>
-  <data name="WhatsNew_LotsOfFixesAndMore" xml:space="preserve"><value>Muitas correções e mais</value></data>
-  <data name="WhatsNew_BugFixesSeveralDownloadsAt" xml:space="preserve"><value>Correções de erros, vários downloads ao mesmo tempo e uma ferramenta de linha de comando.</value></data>
-  <data name="WhatsNew_FullReleaseNotes" xml:space="preserve"><value>Notas completas da versão</value></data>
-  <data name="WhatsNew_GotIt" xml:space="preserve"><value>Entendi</value></data>
-  <data name="WhatsNew_Heading" xml:space="preserve"><value>Novidades da versão {0}</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Abrir</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Sair</value></data>
   <data name="Tray_Downloading_One" xml:space="preserve"><value>Baixando</value></data>

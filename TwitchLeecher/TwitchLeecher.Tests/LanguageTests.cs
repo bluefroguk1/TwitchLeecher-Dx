@@ -96,6 +96,7 @@ public class LanguageTests
         string[] names = ["Text", "Content", "Header", "Watermark", "ToolTip.Tip", "Title", "AutomationProperties.Name", "OnContent", "OffContent"];
 
         string[] found = SourceFiles("*.axaml").Where(f => f.Contains("Views"))
+            .Where(f => Path.GetFileName(f) != "WhatsNewWindow.axaml") // the release news is only in English
             .SelectMany(f => XDocument.Load(f).Descendants().Attributes()
                 .Where(a => names.Contains(a.Name.LocalName) && a.Name.Namespace == XNamespace.None)
                 .Where(a => Regex.IsMatch(a.Value, "[A-Za-z]{2}") && !a.Value.StartsWith('{') && !a.Value.StartsWith("https://"))
