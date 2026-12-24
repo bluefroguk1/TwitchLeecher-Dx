@@ -18,7 +18,7 @@ namespace TwitchLeecher.Services.Interfaces
         string CompressVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, string file, TimeSpan length, Core.Enums.CompressionLevel level, Core.Enums.CompressionEncoder encoder, CancellationToken cancellationToken);
 
         // Writes the closed captions inside a video to an .srt file. Returns false if the video has none.
-        bool SaveSubtitles(Action<string> log, string videoFile, string codecs, string srtFile, string tempDir, CancellationToken cancellationToken);
+        bool SaveSubtitles(Action<string> log, string videoFile, string codecs, string srtFile, string tempDir, TimeSpan length, CancellationToken cancellationToken);
 
         IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, TwitchPlaylist vodPlaylist, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, bool keepParts = false);
     }

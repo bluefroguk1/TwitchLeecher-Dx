@@ -1054,7 +1054,7 @@ namespace TwitchLeecher.Services.Services
             try
             {
                 if (_processingService.SaveSubtitles(log, outputFile, downloadParams.SelectedQuality.Codecs, srtFile, tempDir,
-                        cancellationToken))
+                        downloadParams.CroppedLength, cancellationToken))
                 {
                     log(Environment.NewLine + "Subtitles saved.");
                 }
