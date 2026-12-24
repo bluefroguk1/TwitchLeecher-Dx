@@ -11,7 +11,7 @@
         Foreground="{DynamicResource TextPrimaryBrush}">
     <StackPanel Margin="24" Spacing="16" MaxWidth="420">
         <TextBlock Text="Minimise to the system tray instead?" FontWeight="SemiBold" TextWrapping="Wrap" />
-        <TextBlock Text="The window leaves the taskbar and stays in the tray. Click the tray icon to bring it back. You can change this later in Settings."
+        <TextBlock Text="Click the tray icon to bring the window back. You can change this in Settings."
                    Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
         <CheckBox x:Name="DontAskAgain" Content="Don't ask again" IsChecked="True" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">

@@ -384,7 +384,7 @@ namespace TwitchLeecher.Gui.Services
                 }
                 else if (startPaused)
                 {
-                    Log("PAUSED", label, $"{video.Title} (waiting for you in Downloads)");
+                    Log("PAUSED", label, video.Title);
                 }
                 else
                 {
