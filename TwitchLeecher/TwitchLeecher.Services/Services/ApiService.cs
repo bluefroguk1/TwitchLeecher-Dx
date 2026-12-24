@@ -125,6 +125,31 @@ namespace TwitchLeecher.Services.Services
             return wc;
         }
 
+        // Twitch sometimes answers the first request after a start with status 200 and an empty "data" object, without
+        // an error. The same request works a moment later. (A video that doesn't exist gives a field with null.)
+        private static string QueryGql(HttpRequestClient wc, string request)
+        {
+            const int maxTries = 4;
+
+            for (int attempt = 1; ; attempt++)
+            {
+                string reply = wc.UploadString(GQL_URL, request);
+
+                if (attempt == maxTries || !IsEmptyGqlReply(reply))
+                {
+                    return reply;
+                }
+
+                Thread.Sleep(500 * attempt);
+            }
+        }
+
+        private static bool IsEmptyGqlReply(string reply)
+        {
+            JsonObject json = JsonNodeExtensions.ParseObject(reply);
+            return json["data"] is JsonObject { Count: 0 } && json["errors"] is null;
+        }
+
         private void SetNextRequestTime(HttpRequestClient wc)
         {
             string remainingStr = wc.GetResponseHeader("Ratelimit-Remaining");
@@ -793,7 +818,7 @@ namespace TwitchLeecher.Services.Services
                 string request = "{\"operationName\":\"VideoAccessToken_Clip\",\"variables\":{\"slug\":\"" + slug +
                                  "\"},\"extensions\":{\"persistedQuery\":{\"version\":1,\"sha256Hash\":\"36b89d2507fce29e5ca551df756d27c1cfe079e2609642b4390aa4c35796eb11\"}}}";
 
-                JsonNode clipJson = JsonNodeExtensions.ParseObject(webClient.UploadString(GQL_URL, request)).SelectToken("$.data.clip");
+                JsonNode clipJson = JsonNodeExtensions.ParseObject(QueryGql(webClient, request)).SelectToken("$.data.clip");
 
                 if (clipJson == null || !clipJson.HasValues())
                 {
@@ -966,7 +991,7 @@ namespace TwitchLeecher.Services.Services
             using (HttpRequestClient webClient = CreateGqlWebClient())
             {
                 var gqlPlaybackAccessToken = CreateGqlPlaybackAccessToken(id);
-                string accessTokenStr = webClient.UploadString(GQL_URL, gqlPlaybackAccessToken);
+                string accessTokenStr = QueryGql(webClient, gqlPlaybackAccessToken);
 
                 JsonObject accessTokenJson = JsonNodeExtensions.ParseObject(accessTokenStr);
 
@@ -1160,7 +1185,7 @@ namespace TwitchLeecher.Services.Services
             using (HttpRequestClient webClient = CreateGqlWebClient())
             {
                 string request = "{\"query\":\"query{video(id:\\\"" + vodId + "\\\"){seekPreviewsURL}}\"}";
-                infoUrl = JsonNodeExtensions.ParseObject(webClient.UploadString(GQL_URL, request))
+                infoUrl = JsonNodeExtensions.ParseObject(QueryGql(webClient, request))
                     .SelectToken("$.data.video.seekPreviewsURL")?.Value<string>();
             }
 
@@ -1218,7 +1243,7 @@ namespace TwitchLeecher.Services.Services
                     }
                 }.ToJsonString();
 
-                JsonArray edges = JsonNodeExtensions.ParseObject(webClient.UploadString(GQL_URL, request))
+                JsonArray edges = JsonNodeExtensions.ParseObject(QueryGql(webClient, request))
                     .SelectToken("$.data.video.moments.edges") as JsonArray;
 
                 foreach (JsonNode edge in edges ?? new JsonArray())
@@ -1367,7 +1392,7 @@ namespace TwitchLeecher.Services.Services
                     using (HttpRequestClient client = CreateGqlWebClient())
                     {
                         string request = new JsonObject { ["query"] = query }.ToJsonString();
-                        read(JsonNodeExtensions.ParseObject(client.UploadString(GQL_URL, request))["data"]);
+                        read(JsonNodeExtensions.ParseObject(QueryGql(client, request))["data"]);
                     }
                 }
                 catch (Exception)
@@ -1568,7 +1593,7 @@ namespace TwitchLeecher.Services.Services
             {
                 try
                 {
-                    JsonObject reply = JsonNodeExtensions.ParseObject(webClient.UploadString(GQL_URL, request));
+                    JsonObject reply = JsonNodeExtensions.ParseObject(QueryGql(webClient, request));
                     JsonNode comments = reply.SelectToken("$.data.video.comments");
 
                     if (comments is not JsonObject && reply["errors"] is JsonArray { Count: > 0 } errors)
