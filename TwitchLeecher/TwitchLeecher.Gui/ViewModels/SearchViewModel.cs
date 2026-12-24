@@ -278,6 +278,7 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 VideoType.Highlight => "Highlights",
                 VideoType.Upload => "Uploads",
+                VideoType.Clip => "Clips",
                 _ => "Broadcasts"
             };
 

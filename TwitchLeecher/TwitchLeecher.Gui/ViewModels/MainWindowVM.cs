@@ -113,6 +113,7 @@ namespace TwitchLeecher.Gui.ViewModels
             _eventAggregator.GetEvent<VideosCountChangedEvent>().Subscribe(VideosCountChanged);
             _eventAggregator.GetEvent<DownloadsCountChangedEvent>().Subscribe(DownloadsCountChanged);
             _eventAggregator.GetEvent<ShowViewEvent>().Subscribe(ShowView);
+            _eventAggregator.GetEvent<LogEvent>().Subscribe(SetNotification);
 
             _showDonationButton = _preferencesService.CurrentPreferences.AppShowDonationButton;
         }
