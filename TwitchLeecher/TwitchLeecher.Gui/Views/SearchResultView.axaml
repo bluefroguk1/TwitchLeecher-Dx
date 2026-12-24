@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="TwitchLeecher.Gui.Views.SearchResultView"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
              xmlns:viewModels="clr-namespace:TwitchLeecher.Gui.ViewModels"
              xmlns:avalonia="using:TwitchLeecher.Gui.Controls"
              x:DataType="viewModels:SearchResultViewModel"
@@ -206,8 +207,8 @@
                         <Button Classes="star" Classes.fav="{Binding IsFavourite}"
                                 IsVisible="{Binding IsChannelSearch}"
                                 Command="{Binding ToggleFavouriteCommand}"
-                                ToolTip.Tip="Favourite channel"
-                                AutomationProperties.Name="Favourite channel">
+                                ToolTip.Tip="{x:Static lang:Strings.Results_FavouriteChannelTip}"
+                                AutomationProperties.Name="{x:Static lang:Strings.Results_FavouriteChannelTip}">
                             <Panel>
                                 <avalonia:Icon Value="fa-regular fa-star" IsVisible="{Binding !IsFavourite}" />
                                 <avalonia:Icon Value="fa-solid fa-star" IsVisible="{Binding IsFavourite}" />
@@ -222,39 +223,39 @@
                     <Button Classes="outline" Height="30" Padding="10,0" Margin="0,0,12,0"
                             VerticalAlignment="Center" IsVisible="{Binding IsChannelSearch}"
                             Command="{Binding WatchSearchCommand}"
-                            ToolTip.Tip="Check this search for new videos and download them automatically"
-                            AutomationProperties.Name="Watch this search">
+                            ToolTip.Tip="{x:Static lang:Strings.Results_CheckThisSearchForNewTip}"
+                            AutomationProperties.Name="{x:Static lang:Strings.Results_WatchThisSearch}">
                         <StackPanel Orientation="Horizontal" Spacing="0">
                             <avalonia:Icon Value="fa-solid fa-eye" />
-                            <TextBlock Classes="collapsible" Text="Watch this search" VerticalAlignment="Center" />
+                            <TextBlock Classes="collapsible" Text="{x:Static lang:Strings.Results_WatchThisSearch}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,12,0" VerticalAlignment="Center"
-                                ToolTip.Tip="Hide videos already saved in your download folder">
-                        <TextBlock Classes="collapsible" Text="Hide downloaded" FontSize="13" VerticalAlignment="Center"
+                                ToolTip.Tip="{x:Static lang:Strings.Results_HideVideosAlreadySavedInTip}">
+                        <TextBlock Classes="collapsible" Text="{x:Static lang:Strings.Results_HideDownloaded}" FontSize="13" VerticalAlignment="Center"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                         <ToggleSwitch IsChecked="{Binding HideDownloaded}" VerticalAlignment="Center" Margin="0,0,-4,0"
-                                      AutomationProperties.Name="Hide downloaded" />
+                                      AutomationProperties.Name="{x:Static lang:Strings.Results_HideDownloaded}" />
                     </StackPanel>
                     <ComboBox Classes="sort" Height="30" FontSize="13" Margin="0,0,10,0"
                               VerticalAlignment="Center" Background="{DynamicResource InputBackgroundBrush}" BorderBrush="{DynamicResource InputBorderBrush}" CornerRadius="6"
-                              SelectedIndex="{Binding SortIndex}" AutomationProperties.Name="Sort">
-                        <ComboBoxItem Content="Newest first" />
-                        <ComboBoxItem Content="Oldest first" />
-                        <ComboBoxItem Content="Longest" />
-                        <ComboBoxItem Content="Most viewed" />
+                              SelectedIndex="{Binding SortIndex}" AutomationProperties.Name="{x:Static lang:Strings.Results_Sort}">
+                        <ComboBoxItem Content="{x:Static lang:Strings.Results_NewestFirst}" />
+                        <ComboBoxItem Content="{x:Static lang:Strings.Results_OldestFirst}" />
+                        <ComboBoxItem Content="{x:Static lang:Strings.Results_Longest}" />
+                        <ComboBoxItem Content="{x:Static lang:Strings.Results_MostViewed}" />
                     </ComboBox>
                     <Border BorderBrush="{DynamicResource ControlBorderBrush}" BorderThickness="1" CornerRadius="6"
                             ClipToBounds="True" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
                             <Button Classes="toggle" Classes.active="{Binding !IsListView}"
-                                    Command="{Binding ShowGridCommand}" ToolTip.Tip="Grid view"
-                                    AutomationProperties.Name="Grid view">
+                                    Command="{Binding ShowGridCommand}" ToolTip.Tip="{x:Static lang:Strings.Results_GridViewTip}"
+                                    AutomationProperties.Name="{x:Static lang:Strings.Results_GridViewTip}">
                                 <avalonia:Icon Value="fa-solid fa-table-cells-large" />
                             </Button>
                             <Button Classes="toggle" Classes.active="{Binding IsListView}"
-                                    Command="{Binding ShowListCommand}" ToolTip.Tip="List view"
-                                    AutomationProperties.Name="List view">
+                                    Command="{Binding ShowListCommand}" ToolTip.Tip="{x:Static lang:Strings.Results_ListViewTip}"
+                                    AutomationProperties.Name="{x:Static lang:Strings.Results_ListViewTip}">
                                 <avalonia:Icon Value="fa-solid fa-bars" />
                             </Button>
                         </StackPanel>
@@ -274,7 +275,7 @@
                         <TextBlock Text="{Binding DownloadSelectedLabel}" />
                     </StackPanel>
                 </Button>
-                <CheckBox Content="Select all" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,12,0"
+                <CheckBox Content="{x:Static lang:Strings.Results_SelectAll}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,12,0"
                           IsChecked="{Binding AllSelected}" />
                 <TextBlock Classes="muted" FontSize="13" VerticalAlignment="Center"
                            Text="{Binding SelectionSummary}" />
@@ -299,7 +300,7 @@
                                                 CornerRadius="0" Cursor="Hand"
                                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                                 Command="{Binding $parent[UserControl].((viewModels:SearchResultViewModel)DataContext).ViewCommand}"
-                                                CommandParameter="{Binding Id}" ToolTip.Tip="Watch on Twitch">
+                                                CommandParameter="{Binding Id}" ToolTip.Tip="{x:Static lang:Strings.Results_WatchOnTwitchTip}">
                                             <Grid>
                                                 <Image Source="{Binding Thumbnail^}" Stretch="UniformToFill" />
                                                 <Border Classes="playOverlay" Background="#66000000" IsHitTestVisible="False">
@@ -317,26 +318,26 @@
                                                 HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6">
                                             <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding !Live}"
                                                       MinWidth="0" MinHeight="0" Padding="0" Margin="0"
-                                                      ToolTip.Tip="Select for download"
-                                                      AutomationProperties.Name="Select video" />
+                                                      ToolTip.Tip="{x:Static lang:Strings.Results_SelectForDownloadTip}"
+                                                      AutomationProperties.Name="{x:Static lang:Strings.Results_SelectVideo}" />
                                         </Border>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                                     VerticalAlignment="Top" Margin="0,6,6,0">
                                             <Border Classes="badge" Background="{DynamicResource ErrorBrush}" IsVisible="{Binding Live}">
-                                                <TextBlock Text="LIVE" />
+                                                <TextBlock Text="{x:Static lang:Strings.Results_LiveLabel}" />
                                             </Border>
                                             <Border Classes="badge accent" Background="{DynamicResource AccentBrush}" IsVisible="{Binding IsClip}">
-                                                <TextBlock Text="CLIP" />
+                                                <TextBlock Text="{x:Static lang:Strings.Results_ClipLabel}" />
                                             </Border>
                                             <Border Classes="badge" Background="{DynamicResource WarningBrush}" IsVisible="{Binding IsLocked}"
-                                                    ToolTip.Tip="Twitch holds back some qualities of this video for your login">
-                                                <TextBlock Text="SUB ONLY" />
+                                                    ToolTip.Tip="{x:Static lang:Strings.Results_TwitchHoldsBackSomeQualitiesTip}">
+                                                <TextBlock Text="{x:Static lang:Strings.Results_SubOnlyLabel}" />
                                             </Border>
                                             <Border Classes="badge" Background="{DynamicResource WarningBrush}" IsVisible="{Binding IsQueued}">
-                                                <TextBlock Text="QUEUED" />
+                                                <TextBlock Text="{x:Static lang:Strings.Results_QueuedLabel}" />
                                             </Border>
                                             <Border Classes="badge" Background="{DynamicResource SuccessBrush}" IsVisible="{Binding IsDownloaded}">
-                                                <TextBlock Text="DOWNLOADED" />
+                                                <TextBlock Text="{x:Static lang:Strings.Results_DownloadedLabel}" />
                                             </Border>
                                         </StackPanel>
                                         <Border Background="#BF000000" CornerRadius="4" Padding="6,1"
@@ -359,7 +360,7 @@
                                                 CommandParameter="{Binding Id}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <avalonia:Icon Value="fa-solid fa-download" />
-                                                <TextBlock Text="Download" />
+                                                <TextBlock Text="{x:Static lang:Strings.Results_Download}" />
                                             </StackPanel>
                                         </Button>
                                     </StackPanel>
@@ -378,8 +379,8 @@
                                 <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
                                     <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}"
                                               IsEnabled="{Binding !Live}" MinWidth="0" Margin="0,0,8,0"
-                                              ToolTip.Tip="Select for download"
-                                              AutomationProperties.Name="Select video" />
+                                              ToolTip.Tip="{x:Static lang:Strings.Results_SelectForDownloadTip}"
+                                              AutomationProperties.Name="{x:Static lang:Strings.Results_SelectVideo}" />
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
                                                 VerticalAlignment="Center" ClipToBounds="True">
                                         <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
@@ -391,20 +392,20 @@
                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
                                                 Margin="8,0">
                                         <Border Classes="badge" Background="{DynamicResource ErrorBrush}" IsVisible="{Binding Live}">
-                                            <TextBlock Text="LIVE" />
+                                            <TextBlock Text="{x:Static lang:Strings.Results_LiveLabel}" />
                                         </Border>
                                         <Border Classes="badge accent" Background="{DynamicResource AccentBrush}" IsVisible="{Binding IsClip}">
-                                            <TextBlock Text="CLIP" />
+                                            <TextBlock Text="{x:Static lang:Strings.Results_ClipLabel}" />
                                         </Border>
                                         <Border Classes="badge" Background="{DynamicResource WarningBrush}" IsVisible="{Binding IsLocked}"
-                                                ToolTip.Tip="Twitch holds back some qualities of this video for your login">
-                                            <TextBlock Text="SUB ONLY" />
+                                                ToolTip.Tip="{x:Static lang:Strings.Results_TwitchHoldsBackSomeQualitiesTip}">
+                                            <TextBlock Text="{x:Static lang:Strings.Results_SubOnlyLabel}" />
                                         </Border>
                                         <Border Classes="badge" Background="{DynamicResource WarningBrush}" IsVisible="{Binding IsQueued}">
-                                            <TextBlock Text="QUEUED" />
+                                            <TextBlock Text="{x:Static lang:Strings.Results_QueuedLabel}" />
                                         </Border>
                                         <Border Classes="badge" Background="{DynamicResource SuccessBrush}" IsVisible="{Binding IsDownloaded}">
-                                            <TextBlock Text="DOWNLOADED" />
+                                            <TextBlock Text="{x:Static lang:Strings.Results_DownloadedLabel}" />
                                         </Border>
                                     </StackPanel>
                                     <TextBlock Grid.Column="3" Classes="muted" FontSize="12" Text="{Binding LengthStr}"
@@ -412,8 +413,8 @@
                                     <Button Grid.Column="4" Classes="outline" Height="28" Padding="8,0"
                                             IsEnabled="{Binding !Live}"
                                             Command="{Binding $parent[UserControl].((viewModels:SearchResultViewModel)DataContext).DownloadCommand}"
-                                            CommandParameter="{Binding Id}" ToolTip.Tip="Download"
-                                            AutomationProperties.Name="Download">
+                                            CommandParameter="{Binding Id}" ToolTip.Tip="{x:Static lang:Strings.Results_Download}"
+                                            AutomationProperties.Name="{x:Static lang:Strings.Results_Download}">
                                         <avalonia:Icon Value="fa-solid fa-download" />
                                     </Button>
                                 </Grid>

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Shared.Helpers;
 using TwitchLeecher.Shared.IO;
 using TwitchLeecher.Shared.Notification;
@@ -16,12 +17,12 @@ namespace TwitchLeecher.Core.Models
 
         public static List<DefaultQuality> DefaultQualities = new List<DefaultQuality>()
         {
-            new DefaultQuality(DefaultQuality.SOURCE_RES, "Source"),
-            new DefaultQuality(720, "720p"),
-            new DefaultQuality(480, "480p"),
-            new DefaultQuality(360, "360p"),
-            new DefaultQuality(160, "160p"),
-            new DefaultQuality(DefaultQuality.AUDIO_ONLY_RES, "Audio Only")
+            new DefaultQuality(DefaultQuality.SOURCE_RES, () => Strings.Quality_Source),
+            new DefaultQuality(720, () => "720p"),
+            new DefaultQuality(480, () => "480p"),
+            new DefaultQuality(360, () => "360p"),
+            new DefaultQuality(160, () => "160p"),
+            new DefaultQuality(DefaultQuality.AUDIO_ONLY_RES, () => Strings.Quality_AudioOnly)
         };
 
         #endregion Static Fields
@@ -115,6 +116,7 @@ namespace TwitchLeecher.Core.Models
 
         private string _miscExternalPlayer;
         private string _theme;
+        private string _language = "en";
         private int _maxConnectionCount;
 
         #endregion Fields
@@ -181,6 +183,13 @@ namespace TwitchLeecher.Core.Models
         {
             get { return _theme; }
             set { SetProperty(ref _theme, value); }
+        }
+
+        /// <summary>Language code of the app's texts, e.g. "de"; empty follows the system.</summary>
+        public string Language
+        {
+            get { return _language; }
+            set { SetProperty(ref _language, value); }
         }
 
         public RangeObservableCollection<string> SearchFavouriteChannels
@@ -469,17 +478,17 @@ namespace TwitchLeecher.Core.Models
                 {
                     if (string.IsNullOrWhiteSpace(_miscExternalPlayer))
                     {
-                        AddError(currentProperty, "Please specify an external player!");
+                        AddError(currentProperty, Strings.Error_ExternalPlayer);
                     }
                     // skip executability check for linux: no built-in functionality to check permissions
                     else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows) 
                              && !_miscExternalPlayer.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
                     {
-                        AddError(currentProperty, "File must be an executable!");
+                        AddError(currentProperty, Strings.Error_NotExecutable);
                     }
                     else if (!File.Exists(_miscExternalPlayer))
                     {
-                        AddError(currentProperty, "The specified file does not exist!");
+                        AddError(currentProperty, Strings.Error_FileMissing);
                     }
                 }
             }
@@ -491,7 +500,7 @@ namespace TwitchLeecher.Core.Models
                 if (_searchOnStartup && !_searchDefaultFavourites && string.IsNullOrWhiteSpace(_searchChannelName))
                 {
                     AddError(currentProperty,
-                        "If 'Search on Startup' is enabled, you need to specify a default channel name!");
+                        Strings.Error_StartupChannel);
                 }
             }
 
@@ -502,7 +511,7 @@ namespace TwitchLeecher.Core.Models
                 if (_searchLoadLimitType == LoadLimitType.Timespan &&
                     (_searchLoadLastDays < 1 || _searchLoadLastDays > 999))
                 {
-                    AddError(currentProperty, "Value has to be between 1 and 999!");
+                    AddError(currentProperty, Strings.Error_Between1And999);
                 }
             }
 
@@ -513,7 +522,7 @@ namespace TwitchLeecher.Core.Models
                 if (_searchLoadLimitType == LoadLimitType.LastVods &&
                     (_searchLoadLastVods < 1 || _searchLoadLastVods > 999))
                 {
-                    AddError(currentProperty, "Value has to be between 1 and 999!");
+                    AddError(currentProperty, Strings.Error_Between1And999);
                 }
             }
 
@@ -523,7 +532,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (_autoDownloadInterval < 5 || _autoDownloadInterval > 1440)
                 {
-                    AddError(currentProperty, "Value has to be between 5 and 1440!");
+                    AddError(currentProperty, Strings.Error_Between5And1440);
                 }
             }
 
@@ -533,7 +542,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (_autoDownloadClipMinViews < 0)
                 {
-                    AddError(currentProperty, "Value cannot be negative!");
+                    AddError(currentProperty, Strings.Error_Negative);
                 }
             }
 
@@ -543,13 +552,13 @@ namespace TwitchLeecher.Core.Models
             {
                 if (string.IsNullOrWhiteSpace(DownloadTempFolder))
                 {
-                    AddError(currentProperty, "Please specify a temporary download folder!");
+                    AddError(currentProperty, Strings.Error_TempFolder);
                 }
 
                 // Assume max length of .ts filename in playlist is '99999999.ts' => 11 characters
                 if (DownloadTempFolder.Length + 11 > 250)
                 {
-                    AddError(currentProperty, "The length of this folder path must be shorter than 239 characters!");
+                    AddError(currentProperty, Strings.Error_TempFolderLength);
                 }
             }
 
@@ -559,7 +568,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (string.IsNullOrWhiteSpace(_downloadFolder))
                 {
-                    AddError(currentProperty, "Please specify a default download folder!");
+                    AddError(currentProperty, Strings.Error_DownloadFolder);
                 }
             }
 
@@ -569,11 +578,11 @@ namespace TwitchLeecher.Core.Models
             {
                 if (string.IsNullOrWhiteSpace(_downloadFileName))
                 {
-                    AddError(currentProperty, "Please specify a default download filename!");
+                    AddError(currentProperty, Strings.Error_DownloadFilename);
                 }
                 else if (FileSystem.FilenameContainsInvalidChars(_downloadFileName))
                 {
-                    AddError(currentProperty, $"Filename contains invalid characters ({FileSystem.InvalidFilenameChars}.)!");
+                    AddError(currentProperty, string.Format(Strings.Error_FilenameChars, FileSystem.InvalidFilenameChars));
                 }
             }
         }
@@ -625,6 +634,7 @@ namespace TwitchLeecher.Core.Models
                 DownloadCompressLevel = DownloadCompressLevel,
                 DownloadCompressEncoder = DownloadCompressEncoder,
                 Theme = Theme,
+                Language = Language,
                 MaxConnectionCount = MaxConnectionCount
             };
 

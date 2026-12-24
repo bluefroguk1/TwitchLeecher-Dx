@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Auth_Title" xml:space="preserve"><value>Se connecter à Twitch</value></data>
+  <data name="Auth_Text" xml:space="preserve"><value>Connectez votre compte Twitch pour rechercher et télécharger des vidéos. Aucune donnée personnelle n'est collectée ni partagée.</value></data>
+  <data name="Auth_Connect" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Auth_LoginError" xml:space="preserve"><value>Erreur de connexion</value></data>
+  <data name="Auth_NotValidated" xml:space="preserve"><value>Twitch n'a pas pu valider la connexion. Veuillez réessayer.</value></data>
+  <data name="Auth_SubOnlyNotEnabled" xml:space="preserve"><value>Vous êtes connecté, mais les téléchargements réservés aux abonnés n'ont pas pu être activés. Pour réessayer, déconnectez-vous puis reconnectez-vous.</value></data>
+  <data name="Auth_SubOnly" xml:space="preserve"><value>Réservé aux abonnés</value></data>
+  <data name="Auth_NoBrowser" xml:space="preserve"><value>Twitch Leecher n'a pas pu ouvrir de navigateur web pour la connexion.</value></data>
+  <data name="Auth_InstallWebView" xml:space="preserve"><value>Installez libwebkit2gtk-4.1 pour vous connecter dans l'application, ou xdg-utils pour vous connecter avec votre navigateur.</value></data>
+  <data name="Auth_SignIn" xml:space="preserve"><value>Connexion</value></data>
+  <data name="Auth_EnablingSubOnly" xml:space="preserve"><value>Activation des téléchargements réservés aux abonnés...</value></data>
+  <data name="Auth_EnablingSubOnlySignIn" xml:space="preserve"><value>Activation des téléchargements réservés aux abonnés... (connectez-vous à Twitch ici si on vous le demande)</value></data>
+  <data name="Auth_LinkExpired" xml:space="preserve"><value>Ce lien de connexion a expiré. Veuillez recommencer la connexion depuis Twitch Leecher.</value></data>
+  <data name="Auth_Failed" xml:space="preserve"><value>Échec de la connexion</value></data>
+  <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch n'a pas pu confirmer la connexion. Veuillez réessayer depuis Twitch Leecher.</value></data>
+  <data name="Auth_SignedIn" xml:space="preserve"><value>Connecté à Twitch Leecher</value></data>
+  <data name="Auth_CloseTab" xml:space="preserve"><value>Vous pouvez fermer cet onglet</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>LANGUE (EXPÉRIMENTAL)</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du système</value></data>
+  <data name="Settings_LanguageExperimental" xml:space="preserve"><value>Merci d'ouvrir un ticket sur GitHub si quelque chose ne va pas</value></data>
+  <data name="Settings_LanguageHint" xml:space="preserve"><value>Change au redémarrage de Twitch Leecher</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Général</value></data>
+  <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>COMPTE TWITCH</value></data>
+  <data name="Settings_LogOut" xml:space="preserve"><value>Se déconnecter</value></data>
+  <data name="Settings_LogOutOfTwitch" xml:space="preserve"><value>Se déconnecter de Twitch</value></data>
+  <data name="Settings_ThemeLabel" xml:space="preserve"><value>THÈME</value></data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Rechercher les mises à jour</value></data>
+  <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Me prévenir quand une nouvelle version de Twitch Leecher est disponible</value></data>
+  <data name="Settings_ShowTheDonationButton" xml:space="preserve"><value>Afficher le bouton de don</value></data>
+  <data name="Settings_TheButtonInTheTitle" xml:space="preserve"><value>Le bouton $ dans la barre de titre</value></data>
+  <data name="Settings_MinimiseToTheSystemTray" xml:space="preserve"><value>Réduire dans la zone de notification</value></data>
+  <data name="Settings_ClickTheTrayIconTo" xml:space="preserve"><value>Cliquez sur l'icône de la zone de notification pour rouvrir la fenêtre</value></data>
+  <data name="Settings_StartTwitchLeecherWhenI" xml:space="preserve"><value>Lancer Twitch Leecher à l'ouverture de ma session</value></data>
+  <data name="Settings_KeepsWatchedSearchesRunning" xml:space="preserve"><value>Les recherches suivies restent actives</value></data>
+  <data name="Settings_StartMinimisedToTheTray" xml:space="preserve"><value>Démarrer réduit dans la zone de notification</value></data>
+  <data name="Settings_OpensHiddenClickTheTray" xml:space="preserve"><value>Démarre masqué ; cliquez sur l'icône de la zone de notification pour afficher la fenêtre</value></data>
+  <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Lire les vidéos dans un lecteur externe</value></data>
+  <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Par exemple VLC, au lieu de les ouvrir dans le navigateur</value></data>
+  <data name="Settings_VideoPlayerLabel" xml:space="preserve"><value>LECTEUR VIDÉO</value></data>
+  <data name="Settings_Browse" xml:space="preserve"><value>Parcourir</value></data>
+  <data name="Settings_ClearTip" xml:space="preserve"><value>Effacer</value></data>
+  <data name="Settings_ResetAllSettingsToDefaults" xml:space="preserve"><value>Réinitialiser tous les paramètres…</value></data>
+  <data name="Settings_Search" xml:space="preserve"><value>Recherche</value></data>
+  <data name="Settings_DefaultChannelLabel" xml:space="preserve"><value>CHAÎNE PAR DÉFAUT</value></data>
+  <data name="Settings_ChannelName" xml:space="preserve"><value>Nom de la chaîne</value></data>
+  <data name="Settings_DefaultChannel" xml:space="preserve"><value>Chaîne par défaut</value></data>
+  <data name="Settings_PreFilledOnTheSearch" xml:space="preserve"><value>Prérempli sur la page Rechercher et utilisé par la recherche au démarrage. Ajoutez ou retirez des favoris avec l'étoile de la page des résultats.</value></data>
+  <data name="Settings_VideoTypeLabel" xml:space="preserve"><value>TYPE DE VIDÉO</value></data>
+  <data name="Settings_Broadcast" xml:space="preserve"><value>Diffusion</value></data>
+  <data name="Settings_Highlight" xml:space="preserve"><value>Temps fort</value></data>
+  <data name="Settings_Upload" xml:space="preserve"><value>Import</value></data>
+  <data name="Settings_LoadLabel" xml:space="preserve"><value>CHARGER</value></data>
+  <data name="Settings_Last" xml:space="preserve"><value>Les</value></data>
+  <data name="Settings_Days" xml:space="preserve"><value>derniers jours</value></data>
+  <data name="Settings_Videos" xml:space="preserve"><value>dernières vidéos</value></data>
+  <data name="Settings_OnlyToday" xml:space="preserve"><value>Aujourd'hui seulement</value></data>
+  <data name="Settings_SearchWhenTheAppStarts" xml:space="preserve"><value>Rechercher au démarrage de l'application</value></data>
+  <data name="Settings_UsesTheSettingsAbove" xml:space="preserve"><value>Utilise les paramètres ci-dessus</value></data>
+  <data name="Settings_SearchAllFavouriteChannelsBy" xml:space="preserve"><value>Rechercher dans toutes les chaînes favorites par défaut</value></data>
+  <data name="Settings_TheSearchPageOpensOn" xml:space="preserve"><value>La page Rechercher s'ouvre sur Favoris, et la recherche au démarrage liste les vidéos de toutes ces chaînes</value></data>
+  <data name="Settings_Download" xml:space="preserve"><value>Téléchargement</value></data>
+  <data name="Settings_DownloadScheduleLabel" xml:space="preserve"><value>HORAIRES DE TÉLÉCHARGEMENT</value></data>
+  <data name="Settings_OnlyDownloadWatchedSearchResults" xml:space="preserve"><value>Ne télécharger les résultats des recherches suivies et les téléchargements en pause que pendant une plage horaire</value></data>
+  <data name="Settings_From" xml:space="preserve"><value>De</value></data>
+  <data name="Settings_ScheduleStart" xml:space="preserve"><value>Début de la plage horaire</value></data>
+  <data name="Settings_To" xml:space="preserve"><value>à</value></data>
+  <data name="Settings_ScheduleEnd" xml:space="preserve"><value>Fin de la plage horaire</value></data>
+  <data name="Settings_AlsoStartDownloadsIPaused" xml:space="preserve"><value>Lancer aussi les téléchargements que j'ai mis en pause</value></data>
+  <data name="Settings_PauseThemAgainWhenThe" xml:space="preserve"><value>Les remettre en pause à la fin de la plage horaire</value></data>
+  <data name="Settings_TheyResumeNextTime" xml:space="preserve"><value>Ils reprennent la fois suivante</value></data>
+  <data name="Settings_DownloadFolderLabel" xml:space="preserve"><value>DOSSIER DE TÉLÉCHARGEMENT</value></data>
+  <data name="Settings_PutChannelsInTheirOwn" xml:space="preserve"><value>Placer chaque chaîne dans son propre sous-dossier</value></data>
+  <data name="Settings_FileNameLabel" xml:space="preserve"><value>NOM DU FICHIER</value></data>
+  <data name="Settings_Channel" xml:space="preserve"><value>+ Chaîne</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>+ Titre</value></data>
+  <data name="Settings_Date" xml:space="preserve"><value>+ Date</value></data>
+  <data name="Settings_Quality" xml:space="preserve"><value>+ Qualité</value></data>
+  <data name="Settings_VideoID" xml:space="preserve"><value>+ ID de la vidéo</value></data>
+  <data name="Settings_CropStart" xml:space="preserve"><value>+ Début de la découpe</value></data>
+  <data name="Settings_AllWildcards" xml:space="preserve"><value>Toutes les variables…</value></data>
+  <data name="Settings_ClickOneToInsertIt" xml:space="preserve"><value>Cliquez sur une variable pour l'insérer au niveau du curseur.</value></data>
+  <data name="Settings_VideoID2" xml:space="preserve"><value>ID de la vidéo</value></data>
+  <data name="Settings_VideoTitle" xml:space="preserve"><value>Titre de la vidéo</value></data>
+  <data name="Settings_Resolution" xml:space="preserve"><value>Résolution</value></data>
+  <data name="Settings_Year" xml:space="preserve"><value>Année</value></data>
+  <data name="Settings_Month" xml:space="preserve"><value>Mois</value></data>
+  <data name="Settings_Day" xml:space="preserve"><value>Jour</value></data>
+  <data name="Settings_Hour0023" xml:space="preserve"><value>Heure (00-23)</value></data>
+  <data name="Settings_Hour0112" xml:space="preserve"><value>Heure (01-12)</value></data>
+  <data name="Settings_Minutes" xml:space="preserve"><value>Minutes</value></data>
+  <data name="Settings_Seconds" xml:space="preserve"><value>Secondes</value></data>
+  <data name="Settings_AmPmLabel" xml:space="preserve"><value>AM/PM</value></data>
+  <data name="Settings_CropStartHHmmss" xml:space="preserve"><value>Début de la découpe (HHmmss)</value></data>
+  <data name="Settings_CropEndHHmmss" xml:space="preserve"><value>Fin de la découpe (HHmmss)</value></data>
+  <data name="Settings_Preview" xml:space="preserve"><value>Aperçu : </value></data>
+  <data name="Settings_DefaultQualityLabel" xml:space="preserve"><value>QUALITÉ PAR DÉFAUT</value></data>
+  <data name="Settings_IfAVideoDoesntHave" xml:space="preserve"><value>Si une vidéo ne la propose pas, la qualité juste en dessous est choisie (ou juste au-dessus s'il n'y en a pas)</value></data>
+  <data name="Settings_QuickDownload" xml:space="preserve"><value>Téléchargement rapide</value></data>
+  <data name="Settings_SkipTheDownloadDialogAnd" xml:space="preserve"><value>Passer la fenêtre de téléchargement et utiliser ces réglages</value></data>
+  <data name="Settings_CompressVideosAfterDownload" xml:space="preserve"><value>Compresser les vidéos après le téléchargement</value></data>
+  <data name="Settings_ReEncodesEachFinishedVideo" xml:space="preserve"><value>Réencode chaque vidéo terminée en un fichier plus petit ; cela prend du temps</value></data>
+  <data name="Settings_Compression" xml:space="preserve"><value>Compression</value></data>
+  <data name="Settings_CompressionLevel" xml:space="preserve"><value>Niveau de compression</value></data>
+  <data name="Settings_LightH264PlaysEverywhere" xml:space="preserve"><value>Légère : H.264, lisible partout</value></data>
+  <data name="Settings_BalancedH265AboutHalf" xml:space="preserve"><value>Équilibrée : H.265, environ deux fois plus petit</value></data>
+  <data name="Settings_StrongH265SmallestSome" xml:space="preserve"><value>Forte : H.265, taille minimale, légère perte de qualité</value></data>
+  <data name="Settings_Encoder" xml:space="preserve"><value>Encodeur</value></data>
+  <data name="Settings_CompressionEncoder" xml:space="preserve"><value>Encodeur de compression</value></data>
+  <data name="Settings_AutoGraphicsCardIfAvailable" xml:space="preserve"><value>Auto : carte graphique si disponible</value></data>
+  <data name="Settings_CPUSmallestFilesSlower" xml:space="preserve"><value>Processeur : fichiers plus petits, plus lent</value></data>
+  <data name="Settings_GraphicsCardFastestFilesA" xml:space="preserve"><value>Carte graphique : le plus rapide, fichiers un peu plus gros</value></data>
+  <data name="Settings_RemoveFinishedDownloadsFromThe" xml:space="preserve"><value>Retirer de la file les téléchargements terminés</value></data>
+  <data name="Settings_KeepTheOriginalStreamFile" xml:space="preserve"><value>Conserver le fichier d'origine du stream</value></data>
+  <data name="Settings_SkipsConversionToMp4Cropping" xml:space="preserve"><value>Pas de conversion en mp4 ; la découpe n'est pas disponible</value></data>
+  <data name="Settings_KeepTheUnconvertedVideoIf" xml:space="preserve"><value>Conserver la vidéo non convertie si la conversion échoue</value></data>
+  <data name="Settings_SavedAsATsFile" xml:space="preserve"><value>Enregistrée en fichier .ts dans le dossier de téléchargement</value></data>
+  <data name="Settings_SavedChatsLabel" xml:space="preserve"><value>CHATS ENREGISTRÉS</value></data>
+  <data name="Settings_TextChatShowTheTime" xml:space="preserve"><value>Chat en texte : afficher l'heure d'envoi de chaque message</value></data>
+  <data name="Settings_DateAndTimeOfDay" xml:space="preserve"><value>Date et heure réelles, au lieu du temps écoulé dans la vidéo</value></data>
+  <data name="Settings_IncludeBadges" xml:space="preserve"><value>Inclure les badges</value></data>
+  <data name="Settings_SubscriberModeratorVIPAndOther" xml:space="preserve"><value>Badges d'abonné, de modérateur, VIP et autres à côté des pseudos (chat en page web et JSON)</value></data>
+  <data name="Settings_HighResolutionEmotes" xml:space="preserve"><value>Emotes en haute résolution</value></data>
+  <data name="Settings_SharperEmotesAndBadgesWhen" xml:space="preserve"><value>Emotes et badges plus nets en zoomant ; les fichiers de chat avec emotes intégrés sont plus gros</value></data>
+  <data name="Settings_TemporaryFolderLabel" xml:space="preserve"><value>DOSSIER TEMPORAIRE</value></data>
+  <data name="Settings_HoldsTheVideoPartsWhile" xml:space="preserve"><value>Contient les morceaux de vidéo pendant le téléchargement. Doit être accessible en écriture.</value></data>
+  <data name="Settings_MaxConnectionsLabel" xml:space="preserve"><value>CONNEXIONS MAXIMALES</value></data>
+  <data name="Settings_MoreCanBeFasterBut" xml:space="preserve"><value>Plus de connexions peut être plus rapide, mais peut planter sur certains réseaux.
+Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, c'est déconseillé.</value></data>
+  <data name="Settings_MaxDownloadSpeedMbSLabel" xml:space="preserve"><value>VITESSE MAXIMALE DE TÉLÉCHARGEMENT (MO/S)</value></data>
+  <data name="Settings_ForAllDownloadsTogether0" xml:space="preserve"><value>Pour tous les téléchargements réunis. 0 = aucune limite.</value></data>
+  <data name="Settings_WatchedSearches" xml:space="preserve"><value>Recherches suivies</value></data>
+  <data name="Settings_YouHaveUnsavedChanges" xml:space="preserve"><value>Modifications non enregistrées</value></data>
+  <data name="Settings_ResetToDefaults" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="Settings_Undo" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Settings_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Settings_SignedInAs" xml:space="preserve"><value>Connecté en tant que {0}</value></data>
+  <data name="Settings_SignedIn" xml:space="preserve"><value>Connecté</value></data>
+  <data name="Settings_Executables" xml:space="preserve"><value>Exécutables</value></data>
+  <data name="Settings_UndoQuestion" xml:space="preserve"><value>Annuler les modifications en cours et recharger les derniers paramètres enregistrés ?</value></data>
+  <data name="Settings_DefaultsQuestion" xml:space="preserve"><value>Charger les paramètres par défaut ?</value></data>
+  <data name="Settings_Defaults" xml:space="preserve"><value>Valeurs par défaut</value></data>
+  <data name="Settings_Invalid" xml:space="preserve"><value>Paramètres non valides !</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Common_LanguageCode" xml:space="preserve"><value>fr</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Erreur</value></data>
+  <data name="Common_Download" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="Common_NewSearch" xml:space="preserve"><value>Nouvelle recherche</value></data>
+  <data name="DownloadDialog_Download" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="DownloadDialog_QualityLabel" xml:space="preserve"><value>QUALITÉ</value></data>
+  <data name="DownloadDialog_Quality" xml:space="preserve"><value>Qualité</value></data>
+  <data name="DownloadDialog_SaveToLabel" xml:space="preserve"><value>ENREGISTRER DANS</value></data>
+  <data name="DownloadDialog_Change" xml:space="preserve"><value>Modifier</value></data>
+  <data name="DownloadDialog_SaveTo" xml:space="preserve"><value>Enregistrer dans</value></data>
+  <data name="DownloadDialog_FileNameLabel" xml:space="preserve"><value>NOM DU FICHIER</value></data>
+  <data name="DownloadDialog_ResetToTheFileNameTip" xml:space="preserve"><value>Revenir au modèle de nom de fichier des Paramètres</value></data>
+  <data name="DownloadDialog_ResetFileNameToTemplate" xml:space="preserve"><value>Revenir au modèle de nom de fichier</value></data>
+  <data name="DownloadDialog_FileName" xml:space="preserve"><value>Nom du fichier</value></data>
+  <data name="DownloadDialog_PartToDownloadLabel" xml:space="preserve"><value>PARTIE À TÉLÉCHARGER</value></data>
+  <data name="DownloadDialog_StartLabel" xml:space="preserve"><value>DÉBUT</value></data>
+  <data name="DownloadDialog_EndLabel" xml:space="preserve"><value>FIN</value></data>
+  <data name="DownloadDialog_PartToDownload" xml:space="preserve"><value>Partie à télécharger</value></data>
+  <data name="DownloadDialog_EstimatedSizeBasedOnTheTip" xml:space="preserve"><value>Taille estimée d'après le débit annoncé de la qualité. Le fichier réel peut différer.</value></data>
+  <data name="DownloadDialog_From" xml:space="preserve"><value>De</value></data>
+  <data name="DownloadDialog_To" xml:space="preserve"><value>à</value></data>
+  <data name="DownloadDialog_To2" xml:space="preserve"><value>Jusqu'à</value></data>
+  <data name="DownloadDialog_WholeVideo" xml:space="preserve"><value>Vidéo entière</value></data>
+  <data name="DownloadDialog_WhatDoesThisMean" xml:space="preserve"><value>En savoir plus</value></data>
+  <data name="DownloadDialog_TwitchSilencedThesePartsUsually" xml:space="preserve"><value>Twitch a coupé le son de ces parties, en général à cause de musique protégée par le droit d'auteur. Le téléchargement fonctionne, mais ces parties n'ont pas de son. Si la conversion échoue ou si le son est incorrect, désactivez la conversion dans les Paramètres et relancez le téléchargement.</value></data>
+  <data name="DownloadDialog_SomePartsOfThisVideo" xml:space="preserve"><value>Twitch a coupé le son de certaines parties de cette vidéo.</value></data>
+  <data name="DownloadDialog_ExtrasLabel" xml:space="preserve"><value>EXTRAS</value></data>
+  <data name="DownloadDialog_SaveChat" xml:space="preserve"><value>Enregistrer le chat</value></data>
+  <data name="DownloadDialog_SavesTheChatNextToTip" xml:space="preserve"><value>Enregistre le chat à côté de la vidéo, pour la partie que vous téléchargez.</value></data>
+  <data name="DownloadDialog_ChatFormat" xml:space="preserve"><value>Format du chat</value></data>
+  <data name="DownloadDialog_TextTimestampedLinesHTMLNamesTip" xml:space="preserve"><value>Texte : lignes horodatées. HTML : pseudos aux couleurs du chat, avec emotes. Le HTML hors ligne intègre aussi les images des emotes.</value></data>
+  <data name="DownloadDialog_AsText" xml:space="preserve"><value>en texte</value></data>
+  <data name="DownloadDialog_AsHTMLWithEmotes" xml:space="preserve"><value>en HTML avec emotes</value></data>
+  <data name="DownloadDialog_AsHTMLWorksOffline" xml:space="preserve"><value>en HTML (utilisable hors ligne)</value></data>
+  <data name="DownloadDialog_AsJSONForOtherTools" xml:space="preserve"><value>en JSON (pour d'autres outils)</value></data>
+  <data name="DownloadDialog_SaveSubtitles" xml:space="preserve"><value>Enregistrer les sous-titres</value></data>
+  <data name="DownloadDialog_SavesTheStreamersClosedCaptionsTip" xml:space="preserve"><value>Enregistre les sous-titres du streamer dans un fichier .srt à côté de la vidéo. La plupart des streams n'en ont pas ; le téléchargement se termine alors avec une remarque.</value></data>
+  <data name="DownloadDialog_SaveVideoDetails" xml:space="preserve"><value>Enregistrer les détails de la vidéo</value></data>
+  <data name="DownloadDialog_SavesTitleChannelIdLinkTip" xml:space="preserve"><value>Enregistre le titre, la chaîne, l'ID, le lien, la date, la durée et la qualité dans un petit fichier à côté de la vidéo.</value></data>
+  <data name="DownloadDialog_CompressAfterDownload" xml:space="preserve"><value>Compresser après le téléchargement</value></data>
+  <data name="DownloadDialog_ReEncodesTheFinishedVideoTip" xml:space="preserve"><value>Réencode la vidéo terminée pour la rendre plus petite (cela prend du temps). Le niveau se règle dans Paramètres &gt; Téléchargement.</value></data>
+  <data name="DownloadDialog_FileExists" xml:space="preserve"><value>Le fichier existe déjà. Voulez-vous le remplacer ?</value></data>
+  <data name="Downloads_WatchedSearchesQueueNewVideosTip" xml:space="preserve"><value>Les recherches suivies ajoutent les nouvelles vidéos à la file tant que l'application est ouverte</value></data>
+  <data name="Downloads_ClearFinished" xml:space="preserve"><value>Retirer les terminés</value></data>
+  <data name="Downloads_NoDownloadsYetPickA" xml:space="preserve"><value>Aucun téléchargement pour l'instant. Choisissez une vidéo dans Rechercher pour l'ajouter ici.</value></data>
+  <data name="Downloads_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Downloads_MoveUp" xml:space="preserve"><value>Monter</value></data>
+  <data name="Downloads_Resume" xml:space="preserve"><value>Reprendre</value></data>
+  <data name="Downloads_Remove" xml:space="preserve"><value>Retirer</value></data>
+  <data name="Downloads_Play" xml:space="preserve"><value>Lire</value></data>
+  <data name="Downloads_OpenFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="Downloads_Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="Downloads_ViewLog" xml:space="preserve"><value>Voir le journal</value></data>
+  <data name="Downloads_ChipWarnings" xml:space="preserve"><value>TERMINÉ · AVERTISSEMENTS</value></data>
+  <data name="Downloads_ChipFailed" xml:space="preserve"><value>ÉCHEC</value></data>
+  <data name="Downloads_ChipScheduled" xml:space="preserve"><value>PLANIFIÉ</value></data>
+  <data name="Downloads_ChipWatched" xml:space="preserve"><value>SUIVI</value></data>
+  <data name="Downloads_Cancelling" xml:space="preserve"><value>Annulation</value></data>
+  <data name="Downloads_Pausing" xml:space="preserve"><value>Mise en pause</value></data>
+  <data name="Downloads_TimeLeft" xml:space="preserve"><value>reste {0}</value></data>
+  <data name="Downloads_AboutTimeLeft" xml:space="preserve"><value>reste environ {0}</value></data>
+  <data name="Downloads_UnderAMinute" xml:space="preserve"><value>moins d'une minute</value></data>
+  <data name="Downloads_WaitsForSchedule" xml:space="preserve"><value>En attente de la plage horaire de téléchargement</value></data>
+  <data name="Downloads_PausedAt" xml:space="preserve"><value>En pause à {0} %</value></data>
+  <data name="Downloads_ReasonPausedAt" xml:space="preserve"><value>{0} · en pause à {1} %</value></data>
+  <data name="Downloads_SavedTo" xml:space="preserve"><value>Enregistré dans {0}</value></data>
+  <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Enregistré dans {0} avec des avertissements, voir le journal</value></data>
+  <data name="Downloads_Failed" xml:space="preserve"><value>Échec</value></data>
+  <data name="Downloads_CountDownloading" xml:space="preserve"><value>En cours : {0}</value></data>
+  <data name="Downloads_CountQueued" xml:space="preserve"><value>En attente : {0}</value></data>
+  <data name="Downloads_CountPaused" xml:space="preserve"><value>En pause : {0}</value></data>
+  <data name="Downloads_CountDone" xml:space="preserve"><value>Terminés : {0}</value></data>
+  <data name="Downloads_CountFailed" xml:space="preserve"><value>En échec : {0}</value></data>
+  <data name="Downloads_CountCanceled" xml:space="preserve"><value>Annulés : {0}</value></data>
+  <data name="Downloads_None" xml:space="preserve"><value>Aucun téléchargement</value></data>
+  <data name="Downloads_WatchedOff" xml:space="preserve"><value>Recherches suivies désactivées</value></data>
+  <data name="Downloads_BytesOf" xml:space="preserve"><value>{0} sur {1}</value></data>
+  <data name="Downloads_PauseAll" xml:space="preserve"><value>Tout mettre en pause</value></data>
+  <data name="Downloads_ResumeAll" xml:space="preserve"><value>Tout reprendre</value></data>
+  <data name="Downloads_FileNotFound" xml:space="preserve"><value>Le fichier téléchargé est introuvable :</value></data>
+  <data name="Downloads_NoPlayer" xml:space="preserve"><value>Aucun programme n'est configuré pour ouvrir les vidéos.</value></data>
+  <data name="Downloads_InstallPlayer" xml:space="preserve"><value>Installez xdg-utils ou choisissez un lecteur vidéo dans les Paramètres.</value></data>
+  <data name="Downloads_NoFileManager" xml:space="preserve"><value>Aucun gestionnaire de fichiers n'a pu être ouvert. Le dossier est :</value></data>
+  <data name="Info_Developers" xml:space="preserve"><value>Développeurs</value></data>
+  <data name="Info_SupportIssues" xml:space="preserve"><value>Aide et problèmes</value></data>
+  <data name="Info_SourceCodeDocumentation" xml:space="preserve"><value>Code source et documentation</value></data>
+  <data name="Info_CommandLineTool" xml:space="preserve"><value>Outil en ligne de commande</value></data>
+  <data name="Info_SearchAndDownloadFromA" xml:space="preserve"><value>Recherchez et téléchargez depuis un terminal avec tl, situé à côté de Twitch Leecher. Il utilise vos paramètres et votre connexion.</value></data>
+  <data name="Info_RunTlHelpForEverything" xml:space="preserve"><value>Lancez tl --help pour voir tout ce qu'il sait faire.</value></data>
+  <data name="Info_Donate" xml:space="preserve"><value>Faire un don</value></data>
+  <data name="Info_HelpMeOutWithA" xml:space="preserve"><value>Si vous aimez le programme, offrez-moi une bière :)</value></data>
+  <data name="DownloadLog_DownloadLog" xml:space="preserve"><value>Journal de téléchargement</value></data>
+  <data name="DownloadLog_Copy" xml:space="preserve"><value>Copier</value></data>
+  <data name="DownloadLog_Back" xml:space="preserve"><value>Retour</value></data>
+  <data name="Main_GoToSearchTip" xml:space="preserve"><value>Aller à Rechercher</value></data>
+  <data name="Main_TwitchLeecherGoToSearch" xml:space="preserve"><value>Twitch Leecher DX, aller à Rechercher</value></data>
+  <data name="Main_SearchForVideosTip" xml:space="preserve"><value>Rechercher des vidéos</value></data>
+  <data name="Main_Search" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="Main_ShowDownloadsTip" xml:space="preserve"><value>Afficher les téléchargements</value></data>
+  <data name="Main_Downloads" xml:space="preserve"><value>Téléchargements</value></data>
+  <data name="Main_DonateTip" xml:space="preserve"><value>Faire un don</value></data>
+  <data name="Main_SettingsTip" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Main_InfoTip" xml:space="preserve"><value>Infos</value></data>
+  <data name="Main_DownloadsCount" xml:space="preserve"><value>Téléchargements ({0})</value></data>
+  <data name="Main_LogOutQuestion" xml:space="preserve"><value>Voulez-vous vraiment vous déconnecter ?</value></data>
+  <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>La déconnexion annule aussi tous les téléchargements en cours, en attente ou en pause.</value></data>
+  <data name="Main_LogOut" xml:space="preserve"><value>Déconnexion</value></data>
+  <data name="Main_SignInStopped" xml:space="preserve"><value>Votre connexion à Twitch ne fonctionne plus. Se déconnecter maintenant et se reconnecter ?</value></data>
+  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Les téléchargements réservés aux abonnés ne fonctionnent plus. Se déconnecter maintenant et se reconnecter pour les réactiver ?</value></data>
+  <data name="Main_TwitchSignIn" xml:space="preserve"><value>Connexion à Twitch</value></data>
+  <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch n'a pas pu valider le jeton d'accès enregistré. Veuillez vous reconnecter !</value></data>
+  <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Des téléchargements sont encore en cours. Fermer Twitch Leecher quand même ?</value></data>
+  <data name="Main_PausedNextTime" xml:space="preserve"><value>Ils seront en pause la prochaine fois.</value></data>
+  <data name="Main_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="MessageBox_Yes" xml:space="preserve"><value>Oui</value></data>
+  <data name="MessageBox_No" xml:space="preserve"><value>Non</value></data>
+  <data name="MessageBox_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Results_FavouriteChannelTip" xml:space="preserve"><value>Chaîne favorite</value></data>
+  <data name="Results_CheckThisSearchForNewTip" xml:space="preserve"><value>Vérifier si cette recherche a de nouvelles vidéos et les télécharger automatiquement</value></data>
+  <data name="Results_WatchThisSearch" xml:space="preserve"><value>Suivre la recherche</value></data>
+  <data name="Results_HideVideosAlreadySavedInTip" xml:space="preserve"><value>Masquer les vidéos déjà présentes dans votre dossier de téléchargement</value></data>
+  <data name="Results_HideDownloaded" xml:space="preserve"><value>Cacher téléchargées</value></data>
+  <data name="Results_Sort" xml:space="preserve"><value>Trier</value></data>
+  <data name="Results_NewestFirst" xml:space="preserve"><value>Plus récentes</value></data>
+  <data name="Results_OldestFirst" xml:space="preserve"><value>Plus anciennes</value></data>
+  <data name="Results_Longest" xml:space="preserve"><value>Plus longues</value></data>
+  <data name="Results_MostViewed" xml:space="preserve"><value>Plus vues</value></data>
+  <data name="Results_GridViewTip" xml:space="preserve"><value>Affichage en grille</value></data>
+  <data name="Results_ListViewTip" xml:space="preserve"><value>Affichage en liste</value></data>
+  <data name="Results_SelectAll" xml:space="preserve"><value>Tout sélectionner</value></data>
+  <data name="Results_WatchOnTwitchTip" xml:space="preserve"><value>Regarder sur Twitch</value></data>
+  <data name="Results_SelectForDownloadTip" xml:space="preserve"><value>Sélectionner pour le téléchargement</value></data>
+  <data name="Results_SelectVideo" xml:space="preserve"><value>Sélectionner la vidéo</value></data>
+  <data name="Results_LiveLabel" xml:space="preserve"><value>EN DIRECT</value></data>
+  <data name="Results_ClipLabel" xml:space="preserve"><value>CLIP</value></data>
+  <data name="Results_TwitchHoldsBackSomeQualitiesTip" xml:space="preserve"><value>Twitch ne propose pas certaines qualités de cette vidéo avec votre compte</value></data>
+  <data name="Results_SubOnlyLabel" xml:space="preserve"><value>ABONNÉS</value></data>
+  <data name="Results_QueuedLabel" xml:space="preserve"><value>EN ATTENTE</value></data>
+  <data name="Results_DownloadedLabel" xml:space="preserve"><value>TÉLÉCHARGÉE</value></data>
+  <data name="Results_Download" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="Results_VideoUrls" xml:space="preserve"><value>URL de vidéos</value></data>
+  <data name="Results_VideoIds" xml:space="preserve"><value>ID de vidéos</value></data>
+  <data name="Results_LastCount" xml:space="preserve"><value>{0} dernières</value></data>
+  <data name="Results_Today" xml:space="preserve"><value>aujourd'hui</value></data>
+  <data name="Results_Count_One" xml:space="preserve"><value>{0} résultat</value></data>
+  <data name="Results_Count_Many" xml:space="preserve"><value>{0} résultats</value></data>
+  <data name="Results_Hidden" xml:space="preserve"><value>{0} (masqués : {1})</value></data>
+  <data name="Results_ShowMore" xml:space="preserve"><value>Afficher plus (encore {0})</value></data>
+  <data name="Results_Selected" xml:space="preserve"><value>{0} sélectionnée(s)</value></data>
+  <data name="Results_PlusUnknown" xml:space="preserve"><value> + inconnu</value></data>
+  <data name="Results_DownloadVideos_One" xml:space="preserve"><value>Télécharger {0} vidéo</value></data>
+  <data name="Results_DownloadVideos_Many" xml:space="preserve"><value>Télécharger {0} vidéos</value></data>
+  <data name="Results_AddedAndSkipped" xml:space="preserve"><value>{0} téléchargement(s) ajouté(s). Ignorées (toujours cochées) :</value></data>
+  <data name="Results_DownloadSelected" xml:space="preserve"><value>Télécharger la sélection</value></data>
+  <data name="Results_NewSearch" xml:space="preserve"><value>Nouvelle recherche</value></data>
+  <data name="Search_Channel" xml:space="preserve"><value>Chaîne</value></data>
+  <data name="Search_SearchAChannel" xml:space="preserve"><value>Rechercher une chaîne</value></data>
+  <data name="Search_LinksIDs" xml:space="preserve"><value>Liens / ID</value></data>
+  <data name="Search_SearchLinksOrVideoIDs" xml:space="preserve"><value>Rechercher des liens ou des ID de vidéos</value></data>
+  <data name="Search_ChannelLabel" xml:space="preserve"><value>CHAÎNE</value></data>
+  <data name="Search_ChannelName" xml:space="preserve"><value>Nom de la chaîne</value></data>
+  <data name="Search_FavouritesLabel" xml:space="preserve"><value>FAVORIS</value></data>
+  <data name="Search_SearchThisChannelTip" xml:space="preserve"><value>Rechercher dans cette chaîne</value></data>
+  <data name="Search_AllFavourites" xml:space="preserve"><value>★ Tous les favoris</value></data>
+  <data name="Search_SearchEveryFavouriteChannelAtTip" xml:space="preserve"><value>Rechercher dans toutes les chaînes favorites à la fois</value></data>
+  <data name="Search_LinksVideoIdsLabel" xml:space="preserve"><value>LIENS / ID DE VIDÉOS</value></data>
+  <data name="Search_LinksOrVideoIDsOne" xml:space="preserve"><value>Liens ou ID de vidéos, un par ligne</value></data>
+  <data name="Search_TypeLabel" xml:space="preserve"><value>TYPE</value></data>
+  <data name="Search_ShowLabel" xml:space="preserve"><value>AFFICHER</value></data>
+  <data name="Search_Today" xml:space="preserve"><value>Auj.</value></data>
+  <data name="Search_7Days" xml:space="preserve"><value>7 jours</value></data>
+  <data name="Search_Last7Days" xml:space="preserve"><value>7 derniers jours</value></data>
+  <data name="Search_30Days" xml:space="preserve"><value>30 jours</value></data>
+  <data name="Search_Last30Days" xml:space="preserve"><value>30 derniers jours</value></data>
+  <data name="Search_Custom" xml:space="preserve"><value>Dates</value></data>
+  <data name="Search_CustomDateRange" xml:space="preserve"><value>Période personnalisée</value></data>
+  <data name="Search_LastNVideos" xml:space="preserve"><value>N dernières vidéos</value></data>
+  <data name="Search_Last" xml:space="preserve"><value>Les</value></data>
+  <data name="Search_NumberOfVideos" xml:space="preserve"><value>Nombre de vidéos</value></data>
+  <data name="Search_Videos" xml:space="preserve"><value>dernières vidéos</value></data>
+  <data name="Search_From" xml:space="preserve"><value>Du</value></data>
+  <data name="Search_FromDate" xml:space="preserve"><value>Date de début</value></data>
+  <data name="Search_ChooseADate" xml:space="preserve"><value>Choisir une date</value></data>
+  <data name="Search_To" xml:space="preserve"><value>Au</value></data>
+  <data name="Search_ToDate" xml:space="preserve"><value>Date de fin</value></data>
+  <data name="Search_Search" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="Search_OneLinkOrVideoID" xml:space="preserve"><value>Un lien ou un ID de vidéo par ligne</value></data>
+  <data name="Search_RecentSearchesLabel" xml:space="preserve"><value>RECHERCHES RÉCENTES</value></data>
+  <data name="Search_RunThisSearchAgainTip" xml:space="preserve"><value>Relancer cette recherche</value></data>
+  <data name="Search_SearchingTwitch" xml:space="preserve"><value>Recherche sur Twitch…</value></data>
+  <data name="Search_NoVideosFound" xml:space="preserve"><value>Aucune vidéo trouvée</value></data>
+  <data name="Search_TryADifferentChannelVideo" xml:space="preserve"><value>Essayez une autre chaîne, un autre type de vidéo ou une autre période.</value></data>
+  <data name="Search_TheBroadcastDownloader" xml:space="preserve"><value>Le téléchargeur de diffusions</value></data>
+  <data name="Search_Favourites" xml:space="preserve"><value>Favoris</value></data>
+  <data name="Search_LinkCount" xml:space="preserve"><value>{0} lien(s)</value></data>
+  <data name="Search_IdCount" xml:space="preserve"><value>{0} ID</value></data>
+  <data name="VideoType_Broadcasts" xml:space="preserve"><value>Diffusions</value></data>
+  <data name="VideoType_Highlights" xml:space="preserve"><value>Temps forts</value></data>
+  <data name="VideoType_Uploads" xml:space="preserve"><value>Imports</value></data>
+  <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
+  <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Téléchargements réservés aux abonnés</value></data>
+  <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>Vous êtes connecté. Pour télécharger aussi les vidéos réservées aux abonnés, ouvrez twitch.tv dans votre navigateur en étant connecté, ouvrez la console du navigateur (en général Ctrl + Maj + J) et collez ce script :</value></data>
+  <data name="SubOnly_ThisStoresATokenThat" xml:space="preserve"><value>Cela enregistre sur cet ordinateur un jeton qui donne un accès complet à votre compte Twitch.</value></data>
+  <data name="SubOnly_DontNeedItPickSearch" xml:space="preserve"><value>Pas besoin ? Choisissez Rechercher en haut. Pour l'activer plus tard, déconnectez-vous puis reconnectez-vous.</value></data>
+  <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Réduire plutôt dans la zone de notification ?</value></data>
+  <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Cliquez sur l'icône de la zone de notification pour rouvrir la fenêtre. Vous pouvez changer cela dans les Paramètres.</value></data>
+  <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Ne plus demander</value></data>
+  <data name="TrayPrompt_NoKeepItOnThe" xml:space="preserve"><value>Non, garder dans la barre des tâches</value></data>
+  <data name="TrayPrompt_YesUseTheTray" xml:space="preserve"><value>Oui, réduire</value></data>
+  <data name="SignIn_SignInToTwitch" xml:space="preserve"><value>Se connecter à Twitch</value></data>
+  <data name="Update_UpdateAvailable" xml:space="preserve"><value>Mise à jour disponible</value></data>
+  <data name="Update_Released" xml:space="preserve"><value>Twitch Leecher {0} est sorti le {1:d}</value></data>
+  <data name="Watched_WatchedSearches" xml:space="preserve"><value>Recherches suivies</value></data>
+  <data name="Watched_CheckWatchedSearchesForNew" xml:space="preserve"><value>Vérifier les nouvelles vidéos des recherches suivies</value></data>
+  <data name="Watched_ChecksOnlyRunWhileTwitch" xml:space="preserve"><value>La vérification n'a lieu que lorsque Twitch Leecher est ouvert</value></data>
+  <data name="Watched_On" xml:space="preserve"><value>Activé</value></data>
+  <data name="Watched_Off" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Watched_Every" xml:space="preserve"><value>Toutes les</value></data>
+  <data name="Watched_CheckNow" xml:space="preserve"><value>Vérifier</value></data>
+  <data name="Watched_SearchesLabel" xml:space="preserve"><value>RECHERCHES</value></data>
+  <data name="Watched_AddWatchedSearch" xml:space="preserve"><value>+ Ajouter une recherche suivie</value></data>
+  <data name="Watched_NoWatchedSearchesYetAdd" xml:space="preserve"><value>Aucune recherche suivie pour l'instant. Ajoutez-en une ici, ou recherchez une chaîne et cliquez sur Suivre la recherche.</value></data>
+  <data name="Watched_WhenFound" xml:space="preserve"><value>Si trouvé</value></data>
+  <data name="Watched_DownloadNow" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="Watched_AddToQueuePaused" xml:space="preserve"><value>Ajouter en pause</value></data>
+  <data name="Watched_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Watched_Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Watched_RemoveWatchedSearchTip" xml:space="preserve"><value>Retirer la recherche suivie</value></data>
+  <data name="Watched_Channel" xml:space="preserve"><value>Chaîne</value></data>
+  <data name="Watched_ChannelName" xml:space="preserve"><value>nom de la chaîne</value></data>
+  <data name="Watched_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Watched_MinimumViews" xml:space="preserve"><value>Vues minimum</value></data>
+  <data name="Watched_Quality" xml:space="preserve"><value>Qualité</value></data>
+  <data name="Watched_Done" xml:space="preserve"><value>Terminé</value></data>
+  <data name="Watched_RecentActivityLabel" xml:space="preserve"><value>ACTIVITÉ RÉCENTE</value></data>
+  <data name="Watched_NothingYetActivityShowsHere" xml:space="preserve"><value>Rien pour l'instant. L'activité s'affichera ici après la première vérification.</value></data>
+  <data name="Watched_VideosThatAlreadyExistWhen" xml:space="preserve"><value>Les vidéos qui existent déjà lors de la première vérification sont marquées comme vues, pas téléchargées.</value></data>
+  <data name="Watched_Count_One" xml:space="preserve"><value>{0} recherche suivie</value></data>
+  <data name="Watched_Count_Many" xml:space="preserve"><value>{0} recherches suivies</value></data>
+  <data name="Watched_MinViewsTag" xml:space="preserve"><value>≥ {0} vues</value></data>
+  <data name="Watched_StopQuestion" xml:space="preserve"><value>Ne plus suivre {0} ?</value></data>
+  <data name="Watched_CheckingNow" xml:space="preserve"><value>Vérification…</value></data>
+  <data name="Watched_NothingFoundYet" xml:space="preserve"><value>Rien trouvé pour l'instant</value></data>
+  <data name="Watched_LastCheck" xml:space="preserve"><value>Dernière vérification : {0}</value></data>
+  <data name="Watched_NotCheckedYet" xml:space="preserve"><value>Pas encore vérifié</value></data>
+  <data name="Watched_SwitchedOff" xml:space="preserve"><value>désactivé</value></data>
+  <data name="Watched_NextUnderAMinute" xml:space="preserve"><value>prochaine dans moins d'une minute</value></data>
+  <data name="Watched_NextIn" xml:space="preserve"><value>prochaine dans {0}</value></data>
+  <data name="Watched_JustNow" xml:space="preserve"><value>à l'instant</value></data>
+  <data name="Watched_Ago" xml:space="preserve"><value>il y a {0}</value></data>
+  <data name="Watched_Hours_One" xml:space="preserve"><value>{0} heure</value></data>
+  <data name="Watched_Hours_Many" xml:space="preserve"><value>{0} heures</value></data>
+  <data name="Watched_LastStarted" xml:space="preserve"><value>Dernier lancé</value></data>
+  <data name="Watched_LastPaused" xml:space="preserve"><value>Dernier ajouté, en pause</value></data>
+  <data name="Watched_LastScheduled" xml:space="preserve"><value>Dernier planifié</value></data>
+  <data name="Watched_StillLive" xml:space="preserve"><value>Encore en direct</value></data>
+  <data name="Watched_Skipped" xml:space="preserve"><value>Ignorée</value></data>
+  <data name="Watched_FirstCheck" xml:space="preserve"><value>Première vérification</value></data>
+  <data name="Watched_CheckFailed" xml:space="preserve"><value>Échec de la vérification</value></data>
+  <data name="Watched_KindStarted" xml:space="preserve"><value>LANCÉ</value></data>
+  <data name="Watched_KindPaused" xml:space="preserve"><value>EN PAUSE</value></data>
+  <data name="Watched_KindScheduled" xml:space="preserve"><value>PLANIFIÉ</value></data>
+  <data name="Watched_KindWaiting" xml:space="preserve"><value>EN ATTENTE</value></data>
+  <data name="Watched_KindSkipped" xml:space="preserve"><value>IGNORÉ</value></data>
+  <data name="Watched_KindFirstRun" xml:space="preserve"><value>1RE FOIS</value></data>
+  <data name="Watched_KindError" xml:space="preserve"><value>ERREUR</value></data>
+  <data name="Watched_AllSearches" xml:space="preserve"><value>Toutes les recherches</value></data>
+  <data name="Watched_LogCheckFailed" xml:space="preserve"><value>Échec de la vérification, nouvel essai la prochaine fois : {0}</value></data>
+  <data name="Watched_LogLiveUnknown" xml:space="preserve"><value>Impossible de vérifier si la chaîne est en direct, la VOD la plus récente est mise de côté : {0}</value></data>
+  <data name="Watched_LogFirstRun" xml:space="preserve"><value>{0} vidéos existantes marquées comme vues, non téléchargées</value></data>
+  <data name="Watched_LogFirstRunLive" xml:space="preserve"><value>{0} vidéos existantes marquées comme vues, non téléchargées ; le direct en cours sera téléchargé quand il sera terminé</value></data>
+  <data name="Watched_LogStillLive" xml:space="preserve"><value>{0} (encore en direct, nouvel essai à la prochaine vérification)</value></data>
+  <data name="Watched_LogStartsAt" xml:space="preserve"><value>{0} (commence à {1})</value></data>
+  <data name="Watched_LogSeenUnreadable" xml:space="preserve"><value>Impossible de lire {0}, on repart de zéro : {1}</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="Tray_Downloading_One" xml:space="preserve"><value>Téléchargement en cours</value></data>
+  <data name="Tray_Downloading_Many" xml:space="preserve"><value>{0} téléchargements en cours</value></data>
+  <data name="Tray_PercentDone" xml:space="preserve"><value>{0} % terminé</value></data>
+  <data name="Tray_Paused_One" xml:space="preserve"><value>{0} téléchargement en pause</value></data>
+  <data name="Tray_Paused_Many" xml:space="preserve"><value>{0} téléchargements en pause</value></data>
+  <data name="Dialog_NoBrowser" xml:space="preserve"><value>Aucun navigateur web n'a pu être ouvert. Installez xdg-utils ou ouvrez ce lien vous-même :</value></data>
+  <data name="Dialog_OpenLink" xml:space="preserve"><value>Ouvrir le lien</value></data>
+  <data name="Dialog_SomethingWentWrong" xml:space="preserve"><value>Un problème est survenu : {0}</value></data>
+  <data name="Dialog_DetailsAreIn" xml:space="preserve"><value>Les détails se trouvent dans {0}</value></data>
+  <data name="Error_ExternalPlayer" xml:space="preserve"><value>Veuillez indiquer un lecteur externe !</value></data>
+  <data name="Error_NotExecutable" xml:space="preserve"><value>Le fichier doit être un exécutable !</value></data>
+  <data name="Error_FileMissing" xml:space="preserve"><value>Le fichier indiqué n'existe pas !</value></data>
+  <data name="Error_StartupChannel" xml:space="preserve"><value>Pour rechercher au démarrage de l'application, vous devez indiquer une chaîne par défaut !</value></data>
+  <data name="Error_Between1And999" xml:space="preserve"><value>La valeur doit être comprise entre 1 et 999 !</value></data>
+  <data name="Error_Between5And1440" xml:space="preserve"><value>La valeur doit être comprise entre 5 et 1440 !</value></data>
+  <data name="Error_Negative" xml:space="preserve"><value>La valeur ne peut pas être négative !</value></data>
+  <data name="Error_TempFolder" xml:space="preserve"><value>Veuillez indiquer un dossier temporaire de téléchargement !</value></data>
+  <data name="Error_TempFolderLength" xml:space="preserve"><value>Le chemin de ce dossier doit faire moins de 239 caractères !</value></data>
+  <data name="Error_DownloadFolder" xml:space="preserve"><value>Veuillez indiquer un dossier de téléchargement par défaut !</value></data>
+  <data name="Error_DownloadFilename" xml:space="preserve"><value>Veuillez indiquer un nom de fichier par défaut !</value></data>
+  <data name="Error_FilenameChars" xml:space="preserve"><value>Le nom du fichier contient des caractères non valides ({0}.) !</value></data>
+  <data name="Error_FilenameInvalid" xml:space="preserve"><value>Le nom du fichier contient des caractères non valides !</value></data>
+  <data name="Error_Quality" xml:space="preserve"><value>Veuillez choisir une qualité !</value></data>
+  <data name="Error_Folder" xml:space="preserve"><value>Veuillez indiquer un dossier !</value></data>
+  <data name="Error_Filename" xml:space="preserve"><value>Veuillez indiquer un nom de fichier !</value></data>
+  <data name="Error_FilenameFormat" xml:space="preserve"><value>Le nom du fichier doit se terminer par l'un des formats pris en charge : {0}</value></data>
+  <data name="Error_FilenameLength" xml:space="preserve"><value>Le nom complet (dossier + nom du fichier) doit faire moins de 250 caractères !</value></data>
+  <data name="Error_FilenameUsed" xml:space="preserve"><value>Une autre vidéo est déjà en cours de téléchargement dans ce fichier !</value></data>
+  <data name="Error_CropBetween" xml:space="preserve"><value>Veuillez saisir une valeur entre « {0} » et « {1} » !</value></data>
+  <data name="Error_CropLength" xml:space="preserve"><value>La vidéo découpée doit durer au moins 5 s !</value></data>
+  <data name="Error_CropOrder" xml:space="preserve"><value>La fin doit être après le début !</value></data>
+  <data name="Error_DownloadParameters" xml:space="preserve"><value>Paramètres de téléchargement non valides !</value></data>
+  <data name="Error_TimeFormat" xml:space="preserve"><value>Utilisez HH:MM:SS</value></data>
+  <data name="Error_VideoLength" xml:space="preserve"><value>La vidéo ne dure que {0}</value></data>
+  <data name="Error_ChannelName" xml:space="preserve"><value>Veuillez indiquer un nom de chaîne !</value></data>
+  <data name="Error_Date" xml:space="preserve"><value>Veuillez indiquer une date !</value></data>
+  <data name="Error_DateAfter" xml:space="preserve"><value>La date doit être postérieure au « {0} » !</value></data>
+  <data name="Error_DateFuture" xml:space="preserve"><value>La date ne peut pas être postérieure à aujourd'hui !</value></data>
+  <data name="Error_Urls" xml:space="preserve"><value>Veuillez indiquer une ou plusieurs URL de vidéos Twitch !</value></data>
+  <data name="Error_UrlsInvalid" xml:space="preserve"><value>Une ou plusieurs URL ne sont pas valides !</value></data>
+  <data name="Error_Ids" xml:space="preserve"><value>Veuillez indiquer un ou plusieurs ID de vidéos Twitch !</value></data>
+  <data name="Error_IdsInvalid" xml:space="preserve"><value>Un ou plusieurs ID ne sont pas valides !</value></data>
+  <data name="Error_SearchParameters" xml:space="preserve"><value>Paramètres de recherche non valides !</value></data>
+  <data name="Error_ChannelMissing" xml:space="preserve"><value>La chaîne indiquée n'existe pas sur Twitch !</value></data>
+  <data name="Error_TwitchUnreachable" xml:space="preserve"><value>Impossible de joindre Twitch. Vérifiez votre connexion internet et réessayez.</value></data>
+  <data name="Error_TwitchStatus" xml:space="preserve"><value>Twitch a renvoyé une erreur ({0}). Veuillez réessayer plus tard.</value></data>
+  <data name="Video_Views" xml:space="preserve"><value>{0} vues</value></data>
+  <data name="Video_ClipBy" xml:space="preserve"><value>Clip de {0}</value></data>
+  <data name="Video_MutedParts" xml:space="preserve"><value>parties sans son</value></data>
+  <data name="Quality_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Quality_SourceLong" xml:space="preserve"><value>Qualité source</value></data>
+  <data name="Quality_AudioOnly" xml:space="preserve"><value>Audio seul</value></data>
+  <data name="Quality_Default" xml:space="preserve"><value>Qualité par défaut</value></data>
+  <data name="State_Queued" xml:space="preserve"><value>En attente</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>En pause</value></data>
+  <data name="State_Downloading" xml:space="preserve"><value>En cours</value></data>
+  <data name="State_CompletedWithWarning" xml:space="preserve"><value>Terminé avec des avertissements</value></data>
+  <data name="State_Canceled" xml:space="preserve"><value>Annulé</value></data>
+  <data name="State_Error" xml:space="preserve"><value>Erreur</value></data>
+  <data name="State_Done" xml:space="preserve"><value>Terminé</value></data>
+  <data name="Status_Initializing" xml:space="preserve"><value>Initialisation</value></data>
+  <data name="Status_WaitingForVideo" xml:space="preserve"><value>En attente de la vidéo précédente</value></data>
+  <data name="Status_Downloading" xml:space="preserve"><value>Téléchargement</value></data>
+  <data name="Status_SavingChat" xml:space="preserve"><value>Enregistrement du chat</value></data>
+  <data name="Status_SavingSubtitles" xml:space="preserve"><value>Enregistrement des sous-titres</value></data>
+  <data name="Status_WaitingForSpace" xml:space="preserve"><value>En attente d'espace disque</value></data>
+  <data name="Status_Merging" xml:space="preserve"><value>Fusion des fichiers</value></data>
+  <data name="Status_Compressing" xml:space="preserve"><value>Compression</value></data>
+  <data name="Status_Converting" xml:space="preserve"><value>Conversion de la vidéo</value></data>
+  <data name="Failure_VodAccess" xml:space="preserve"><value>Impossible d'accéder à la VOD</value></data>
+  <data name="Failure_TempFolder" xml:space="preserve"><value>Impossible de créer le dossier temporaire</value></data>
+  <data name="Failure_Playlist" xml:space="preserve"><value>Impossible de charger la playlist</value></data>
+  <data name="Failure_DiskSpace" xml:space="preserve"><value>Espace disque insuffisant</value></data>
+  <data name="Failure_Network" xml:space="preserve"><value>Erreur réseau</value></data>
+  <data name="Failure_OutputFolder" xml:space="preserve"><value>Impossible de créer le dossier de destination</value></data>
+  <data name="Failure_Conversion" xml:space="preserve"><value>Échec de la conversion</value></data>
+  <data name="Failure_ConversionKeptTs" xml:space="preserve"><value>Échec de la conversion ; .ts conservé</value></data>
+  <data name="Failure_Joining" xml:space="preserve"><value>Échec de l'assemblage des morceaux</value></data>
+  <data name="Failure_Finishing" xml:space="preserve"><value>Impossible de terminer la vidéo</value></data>
+  <data name="Failure_Start" xml:space="preserve"><value>Impossible de lancer le téléchargement</value></data>
+  <data name="Failure_Disk" xml:space="preserve"><value>Erreur de disque : {0}</value></data>
+  <data name="Failure_WithNetwork" xml:space="preserve"><value>{0} (erreur réseau)</value></data>
+  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Cette vidéo est réservée aux abonnés.</value></data>
+  <data name="NotQueued_Settings" xml:space="preserve"><value>Paramètres de téléchargement non valides, vérifiez Paramètres &gt; Téléchargement</value></data>
+  <data name="NotQueued_InQueue" xml:space="preserve"><value>Déjà dans la file de téléchargement</value></data>
+  <data name="NotQueued_FileExists" xml:space="preserve"><value>Le fichier existe déjà</value></data>
+</root>

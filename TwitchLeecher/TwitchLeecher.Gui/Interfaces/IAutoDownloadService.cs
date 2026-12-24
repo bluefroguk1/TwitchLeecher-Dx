@@ -1,15 +1,48 @@
 using System.Collections.ObjectModel;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 
 namespace TwitchLeecher.Gui.Interfaces
 {
-    // One line of the watched searches log. Kind: STARTED, PAUSED, WAITING, SKIPPED, FIRST RUN or ERROR.
+    // One line of the watched searches log. Kind: STARTED, PAUSED, SCHEDULED, WAITING, SKIPPED, FIRST RUN or ERROR.
     public record WatchedActivity(DateTime Time, string Kind, string Search, string Message)
     {
         public string TimeText => Time.Date == DateTime.Today ? Time.ToString("HH:mm") : Time.ToString("d MMM");
 
-        public string Text => Search + " · " + Message;
+        public const string ALL_SEARCHES = "All searches";
+
+        public string Text => SearchText + " · " + Message;
+
+        // the log has the English name, see WatchedSearch.LogName
+        private string SearchText
+        {
+            get
+            {
+                if (Search == ALL_SEARCHES)
+                {
+                    return Strings.Watched_AllSearches;
+                }
+
+                string[] parts = Search.Split(" · ");
+
+                return parts.Length == 2 && Enum.TryParse(parts[1].TrimEnd('s'), out VideoType type)
+                    ? parts[0] + " · " + type.GetText()
+                    : Search;
+            }
+        }
+
+        public string KindText => Kind switch
+        {
+            "STARTED" => Strings.Watched_KindStarted,
+            "PAUSED" => Strings.Watched_KindPaused,
+            "SCHEDULED" => Strings.Watched_KindScheduled,
+            "WAITING" => Strings.Watched_KindWaiting,
+            "SKIPPED" => Strings.Watched_KindSkipped,
+            "FIRST RUN" => Strings.Watched_KindFirstRun,
+            "ERROR" => Strings.Watched_KindError,
+            _ => Kind
+        };
 
         public bool IsSuccess => Kind == "STARTED";
 

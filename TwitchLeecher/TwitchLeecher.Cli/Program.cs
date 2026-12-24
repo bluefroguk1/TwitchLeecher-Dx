@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
 using TwitchLeecher.Services.Modules;
@@ -48,6 +49,9 @@ public static class Program
 
     public static int Main(string[] args)
     {
+        // the output stays English: scripts read it
+        Strings.Culture = CultureInfo.InvariantCulture;
+
         if (args.Length == 0 || args[0] is "-h" or "--help" or "help")
         {
             Console.WriteLine(HELP);
@@ -345,7 +349,7 @@ public static class Program
                 }
 
                 // paused = interrupted by a network or disk error
-                Console.WriteLine(state == DownloadState.Paused ? download.FailureReason : state.GetDescription());
+                Console.WriteLine(state == DownloadState.Paused ? download.FailureReason : state.GetText());
 
                 if (state == DownloadState.CompletedWithWarning && download.Log.Contains(TwitchVideoDownload.NO_CAPTIONS))
                 {

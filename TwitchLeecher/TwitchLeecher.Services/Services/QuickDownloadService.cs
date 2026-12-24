@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Services.Services
 {
@@ -52,7 +53,7 @@ namespace TwitchLeecher.Services.Services
 
                 if (!vodAuthInfo.Privileged && vodAuthInfo.SubOnly)
                 {
-                    problem = "This video is for subscribers only.";
+                    problem = Strings.NotQueued_SubOnly;
                     return null;
                 }
 
@@ -85,17 +86,17 @@ namespace TwitchLeecher.Services.Services
 
             if (downloadParams.HasErrors)
             {
-                return "Invalid download settings, check Settings > Download";
+                return Strings.NotQueued_Settings;
             }
 
             if (_downloadService.IsFileNameUsed(downloadParams.FullPath))
             {
-                return "Already in the download queue";
+                return Strings.NotQueued_InQueue;
             }
 
             if (File.Exists(downloadParams.FullPath))
             {
-                return "File already exists";
+                return Strings.NotQueued_FileExists;
             }
 
             _downloadService.Enqueue(downloadParams, startPaused);

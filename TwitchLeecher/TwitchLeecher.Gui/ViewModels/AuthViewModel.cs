@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Windows.Input;
 using TwitchLeecher.Core.Constants;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
 using TwitchLeecher.Services.Interfaces;
@@ -68,8 +69,8 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (await _authService.ValidateAuthentication(result.AccessToken, false) != true)
                 {
-                    await _dialogService.ShowMessageBox("Twitch could not validate the sign-in. Please try again.",
-                        "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    await _dialogService.ShowMessageBox(Strings.Auth_NotValidated,
+                        Strings.Auth_LoginError, MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -77,8 +78,8 @@ namespace TwitchLeecher.Gui.ViewModels
                 if (result.SubOnlyToken == null || await _authService.ValidateAuthentication(result.SubOnlyToken, true) != true)
                 {
                     await _dialogService.ShowMessageBox(
-                        "You are signed in, but sub-only downloads could not be enabled. To try again, log out and sign in again.",
-                        "Sub-only", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        Strings.Auth_SubOnlyNotEnabled,
+                        Strings.Auth_SubOnly, MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
 
                 _eventAggregator.GetEvent<AuthResultEvent>().Publish(true);
@@ -106,9 +107,9 @@ namespace TwitchLeecher.Gui.ViewModels
             catch (Win32Exception) when (!OperatingSystem.IsWindows())
             {
                 // .NET opens links with xdg-open; when it's missing it tries to run the link itself
-                await _dialogService.ShowMessageBox("Twitch Leecher couldn't open a web browser to sign in." + Environment.NewLine +
-                    "Install libwebkit2gtk-4.1 to sign in inside the app, or xdg-utils to sign in with your browser.",
-                    "Sign in", MessageBoxButton.OK, MessageBoxImage.Warning);
+                await _dialogService.ShowMessageBox(Strings.Auth_NoBrowser + Environment.NewLine +
+                    Strings.Auth_InstallWebView,
+                    Strings.Auth_SignIn, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

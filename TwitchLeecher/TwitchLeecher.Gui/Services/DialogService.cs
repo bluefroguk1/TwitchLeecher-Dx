@@ -14,6 +14,7 @@ using TwitchLeecher.Gui.Views;
 using TwitchLeecher.Services.Interfaces;
 using TwitchLeecher.Shared.Extensions;
 using TwitchLeecher.Shared.Reflection;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Gui.Services
 {
@@ -85,8 +86,8 @@ namespace TwitchLeecher.Gui.Services
             catch (Win32Exception) when (!OperatingSystem.IsWindows())
             {
                 // .NET opens links with xdg-open; when it's missing it tries to run the link itself
-                _ = ShowMessageBox("No web browser could be opened. Install xdg-utils, or open this link yourself:" + Environment.NewLine + url,
-                    "Open link", MessageBoxButton.OK, MessageBoxImage.Warning);
+                _ = ShowMessageBox(Strings.Dialog_NoBrowser + Environment.NewLine + url,
+                    Strings.Dialog_OpenLink, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
@@ -111,8 +112,8 @@ namespace TwitchLeecher.Gui.Services
 
                 try
                 {
-                    await ShowMessageBox("Something went wrong: " + ex.GetBaseException().Message +
-                        (logFile == null ? "" : Environment.NewLine + Environment.NewLine + "Details are in " + logFile), "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    await ShowMessageBox(string.Format(Strings.Dialog_SomethingWentWrong, ex.GetBaseException().Message) +
+                        (logFile == null ? "" : Environment.NewLine + Environment.NewLine + string.Format(Strings.Dialog_DetailsAreIn, logFile)), Strings.Common_Error, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 catch (Exception boxError)
                 {

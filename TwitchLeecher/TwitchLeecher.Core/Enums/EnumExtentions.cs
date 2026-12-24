@@ -1,37 +1,27 @@
-﻿using System;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
+﻿using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Core.Enums
 {
     public static class EnumExtentions
     {
-        public static string GetDescription<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] T>(this T enumerationValue)
-            where T : struct
+        public static string GetText(this DownloadState state) => state switch
         {
-            Type type = typeof(T);
-            if (!type.IsEnum)
-            {
-                throw new ArgumentException("EnumerationValue must be of Enum type", "enumerationValue");
-            }
+            DownloadState.Queued => Strings.State_Queued,
+            DownloadState.Paused => Strings.State_Paused,
+            DownloadState.Downloading => Strings.State_Downloading,
+            DownloadState.CompletedWithWarning => Strings.State_CompletedWithWarning,
+            DownloadState.Canceled => Strings.State_Canceled,
+            DownloadState.Error => Strings.State_Error,
+            DownloadState.Done => Strings.State_Done,
+            _ => state.ToString()
+        };
 
-            //Tries to find a DescriptionAttribute for a potential friendly name
-            //for the enum
-            FieldInfo field = type.GetField(enumerationValue.ToString());
-            if (field != null)
-            {
-                object[] attrs = field.GetCustomAttributes(typeof(DescriptionAttribute), false);
-
-                if (attrs != null && attrs.Length > 0)
-                {
-                    //Pull out the description value
-                    return ((DescriptionAttribute)attrs[0]).Description;
-                }
-            }
-
-            //If we have no description attribute, just return the ToString of the enum
-            return enumerationValue.ToString();
-        }
+        public static string GetText(this VideoType type) => type switch
+        {
+            VideoType.Highlight => Strings.VideoType_Highlights,
+            VideoType.Upload => Strings.VideoType_Uploads,
+            VideoType.Clip => Strings.VideoType_Clips,
+            _ => Strings.VideoType_Broadcasts
+        };
     }
 }

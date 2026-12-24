@@ -11,8 +11,8 @@
                       Clicked="TrayIcon_OnClicked">
                 <TrayIcon.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="Open" Click="TrayOpen_OnClick" />
-                        <NativeMenuItem Header="Exit" Click="TrayExit_OnClick" />
+                        <NativeMenuItem Click="TrayOpen_OnClick" />
+                        <NativeMenuItem Click="TrayExit_OnClick" />
                     </NativeMenu>
                 </TrayIcon.Menu>
             </TrayIcon>

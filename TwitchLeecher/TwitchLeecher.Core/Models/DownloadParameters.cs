@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Shared.Extensions;
 using TwitchLeecher.Shared.IO;
 using TwitchLeecher.Shared.Notification;
@@ -293,7 +294,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (EstimatedSizeBytes <= 0)
                 {
-                    return "unknown";
+                    return null;
                 }
 
                 double bytes = EstimatedSizeBytes;
@@ -332,7 +333,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (_selectedQuality == null)
                 {
-                    AddError(currentProperty, "Please select a quality!");
+                    AddError(currentProperty, Strings.Error_Quality);
                 }
             }
 
@@ -342,7 +343,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (string.IsNullOrWhiteSpace(_folder))
                 {
-                    AddError(currentProperty, "Please specify a folder!");
+                    AddError(currentProperty, Strings.Error_Folder);
                 }
             }
 
@@ -352,19 +353,19 @@ namespace TwitchLeecher.Core.Models
             {
                 if (string.IsNullOrWhiteSpace(_filename))
                 {
-                    AddError(currentProperty, "Please specify a filename!");
+                    AddError(currentProperty, Strings.Error_Filename);
                 }
                 else if (_disableConversion && !SupportedNoConversionFormats.Contains(Path.GetExtension(_filename)))
                 {
-                    AddError(currentProperty, $"Filename must end with one of the supported formats: {string.Join(", ", SupportedNoConversionFormats)}");
+                    AddError(currentProperty, string.Format(Strings.Error_FilenameFormat, string.Join(", ", SupportedNoConversionFormats)));
                 }
                 else if (!_disableConversion && !SupportedConversionFormats.Contains(Path.GetExtension(_filename)))
                 {
-                    AddError(currentProperty, $"Filename must end with one of the supported formats: {string.Join(", ", SupportedConversionFormats)}");
+                    AddError(currentProperty, string.Format(Strings.Error_FilenameFormat, string.Join(", ", SupportedConversionFormats)));
                 }
                 else if (FileSystem.FilenameContainsInvalidChars(_filename))
                 {
-                    AddError(currentProperty, "Filename contains invalid characters!");
+                    AddError(currentProperty, Strings.Error_FilenameInvalid);
                 }
             }
 
@@ -378,11 +379,11 @@ namespace TwitchLeecher.Core.Models
 
                     if (_cropStartTime < TimeSpan.Zero || _cropStartTime > videoLength)
                     {
-                        AddError(currentProperty, "Please enter a value between '" + TimeSpan.Zero.ToString() + "' and '" + videoLength.ToDaylessString() + "'!");
+                        AddError(currentProperty, string.Format(Strings.Error_CropBetween, TimeSpan.Zero, videoLength.ToDaylessString()));
                     }
                     else if (CroppedLength.TotalSeconds < 5)
                     {
-                        AddError(currentProperty, "The cropped video has to be at least 5s long!");
+                        AddError(currentProperty, Strings.Error_CropLength);
                     }
                 }
             }
@@ -397,15 +398,15 @@ namespace TwitchLeecher.Core.Models
 
                     if (_cropEndTime < TimeSpan.Zero || _cropEndTime > videoLength)
                     {
-                        AddError(currentProperty, "Please enter a value between '" + TimeSpan.Zero.ToString() + "' and '" + videoLength.ToDaylessString() + "'!");
+                        AddError(currentProperty, string.Format(Strings.Error_CropBetween, TimeSpan.Zero, videoLength.ToDaylessString()));
                     }
                     else if (_cropStart && (_cropEndTime <= _cropStartTime))
                     {
-                        AddError(currentProperty, "End time has to be greater than start time!");
+                        AddError(currentProperty, Strings.Error_CropOrder);
                     }
                     else if (CroppedLength.TotalSeconds < 5)
                     {
-                        AddError(currentProperty, "The cropped video has to be at least 5s long!");
+                        AddError(currentProperty, Strings.Error_CropLength);
                     }
                 }
             }

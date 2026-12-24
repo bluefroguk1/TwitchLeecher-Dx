@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Avalonia.Threading;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Services.Interfaces;
@@ -230,7 +231,7 @@ namespace TwitchLeecher.Gui.Services
                 }
                 catch (Exception ex)
                 {
-                    Log("ERROR", "All searches", "Check failed, retrying next time: " + ex.Message);
+                    Log("ERROR", WatchedActivity.ALL_SEARCHES, string.Format(Strings.Watched_LogCheckFailed, ex.Message));
                     _logService.LogException(ex);
                 }
 
@@ -256,7 +257,7 @@ namespace TwitchLeecher.Gui.Services
                 }
                 catch (Exception ex)
                 {
-                    Log("ERROR", search.Label, "Check failed, retrying next time: " + ex.Message);
+                    Log("ERROR", search.LogName, string.Format(Strings.Watched_LogCheckFailed, ex.Message));
                 }
             }
         }
@@ -281,7 +282,7 @@ namespace TwitchLeecher.Gui.Services
             catch (Exception ex)
             {
                 TwitchVideo newest = videos.OrderByDescending(v => v.RecordedDate).FirstOrDefault();
-                Log("ERROR", label, "Could not check whether the channel is live, holding back the newest VOD: " + ex.Message);
+                Log("ERROR", label, string.Format(Strings.Watched_LogLiveUnknown, ex.Message));
                 return v => v.Live || (newest != null && v.Id == newest.Id);
             }
 
@@ -300,7 +301,7 @@ namespace TwitchLeecher.Gui.Services
             // read once: the user may edit the search on the UI thread while this runs
             string channel = search.Channel;
             string key = search.Key;
-            string label = search.Label;
+            string label = search.LogName;
             VideoType videoType = search.VideoType;
             int minViews = search.MinViews;
             bool startPaused = search.StartPaused;
@@ -330,8 +331,7 @@ namespace TwitchLeecher.Gui.Services
                 _seen[key] = new HashSet<string>(finished.Select(v => v.Id));
                 SaveSeen();
                 bool liveNow = finished.Count < videos.Count;
-                Log("FIRST RUN", label, $"{finished.Count} existing videos marked as seen, not downloaded" +
-                                        (liveNow ? "; the current live stream will download when it ends" : ""));
+                Log("FIRST RUN", label, string.Format(liveNow ? Strings.Watched_LogFirstRunLive : Strings.Watched_LogFirstRun, finished.Count));
                 return;
             }
 
@@ -342,7 +342,7 @@ namespace TwitchLeecher.Gui.Services
                 {
                     if (!isClip && _waitingLogged.Add(video.Id))
                     {
-                        Log("WAITING", label, $"{video.Title} (still live, retry next check)");
+                        Log("WAITING", label, string.Format(Strings.Watched_LogStillLive, video.Title));
                     }
 
                     continue;
@@ -380,7 +380,7 @@ namespace TwitchLeecher.Gui.Services
                 if (holdForSchedule)
                 {
                     Log("SCHEDULED", label,
-                        $"{video.Title} (starts at {DownloadSchedule.Describe(_preferencesService.CurrentPreferences).Substring(0, 5)})");
+                        string.Format(Strings.Watched_LogStartsAt, video.Title, DownloadSchedule.Describe(_preferencesService.CurrentPreferences).Substring(0, 5)));
                 }
                 else if (startPaused)
                 {
@@ -543,7 +543,7 @@ namespace TwitchLeecher.Gui.Services
             catch (Exception ex)
             {
                 // starting empty is safe: every search counts as new, so its videos are marked seen, not downloaded again
-                Log("ERROR", "All searches", "Could not read " + SEEN_FILE + ", starting fresh: " + ex.Message);
+                Log("ERROR", WatchedActivity.ALL_SEARCHES, string.Format(Strings.Watched_LogSeenUnreadable, SEEN_FILE, ex.Message));
             }
 
             return new Dictionary<string, HashSet<string>>();
@@ -561,6 +561,7 @@ namespace TwitchLeecher.Gui.Services
         }
 
         // One tab-separated line per event; ReadActivity parses it back for the Recent activity list.
+        // kind and search are always English, so they are still recognised after a change of language; the message is shown as it is.
         private void Log(string kind, string search, string message)
         {
             try

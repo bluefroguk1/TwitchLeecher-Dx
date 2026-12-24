@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using Avalonia;
@@ -10,6 +11,7 @@ using Avalonia.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using TwitchLeecher.Core.Constants;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Gui.Modules;
 using TwitchLeecher.Gui.ViewModels;
 using TwitchLeecher.Gui.Views;
@@ -98,6 +100,18 @@ public partial class App : Application
         var themeService = _services.GetRequiredService<IThemeService>();
         themeService.StyleChanged += (sender, args) => { SetTheme(themeService.GetTheme()); };
         var preferencesService = _services.GetRequiredService<IPreferencesService>();
+
+        // before the first window: pages read their texts once, when they are built. Dates and numbers keep the system's format.
+        if (!string.IsNullOrEmpty(preferencesService.CurrentPreferences.Language))
+        {
+            Strings.Culture = new CultureInfo(preferencesService.CurrentPreferences.Language);
+        }
+
+        // here and not in App.axaml, which is loaded before the language is known
+        IList<NativeMenuItemBase> trayMenu = TrayIcon.GetIcons(this)[0].Menu.Items;
+        ((NativeMenuItem)trayMenu[0]).Header = Strings.Tray_Open;
+        ((NativeMenuItem)trayMenu[1]).Header = Strings.Tray_Exit;
+
         SetTheme(string.IsNullOrEmpty(preferencesService.CurrentPreferences.Theme)
             ? "New"
             : preferencesService.CurrentPreferences.Theme);
@@ -164,15 +178,16 @@ public partial class App : Application
             if (active.Count > 0)
             {
                 double done = active.Average(d => d.Progress);
-                detail = (active.Count == 1 ? "Downloading" : active.Count + " downloading") + " · " + done.ToString("0") + "% done";
+                detail = string.Format(active.Count == 1 ? Strings.Tray_Downloading_One : Strings.Tray_Downloading_Many, active.Count) + " · " +
+                         string.Format(Strings.Tray_PercentDone, done.ToString("0"));
             }
             else if (paused > 0)
             {
-                detail = paused + (paused == 1 ? " paused download" : " paused downloads");
+                detail = string.Format(paused == 1 ? Strings.Tray_Paused_One : Strings.Tray_Paused_Many, paused);
             }
             else if (searches > 0)
             {
-                detail = searches + (searches == 1 ? " watched search" : " watched searches");
+                detail = string.Format(searches == 1 ? Strings.Watched_Count_One : Strings.Watched_Count_Many, searches);
             }
             else
             {

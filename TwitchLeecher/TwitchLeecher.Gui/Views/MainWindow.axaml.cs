@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using TwitchLeecher.Core.Constants;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
@@ -187,9 +188,9 @@ namespace TwitchLeecher.Gui.Views
             try
             {
                 _exitConfirmed = await _dialogService.ShowMessageBox(
-                    "Downloads are still running. Close Twitch Leecher anyway?" + Environment.NewLine + Environment.NewLine +
-                    "They will be paused next time.",
-                    "Close", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
+                    Strings.Main_CloseWhileDownloading + Environment.NewLine + Environment.NewLine +
+                    Strings.Main_PausedNextTime,
+                    Strings.Main_Close, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
                 return _exitConfirmed;
             }

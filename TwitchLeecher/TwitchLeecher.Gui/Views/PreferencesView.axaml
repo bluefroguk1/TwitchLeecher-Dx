@@ -6,6 +6,7 @@
              xmlns:views="clr-namespace:TwitchLeecher.Gui.Views"
              xmlns:avalonia="using:TwitchLeecher.Gui.Controls"
              xmlns:enums="clr-namespace:TwitchLeecher.Core.Enums;assembly=TwitchLeecher.Core"
+             xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
              x:DataType="viewModels:PreferencesViewModel">
     <UserControl.Resources>
         <converters:VideoTypeToBooleanConverter x:Key="videoTypeToBooleanConverter" />
@@ -152,10 +153,10 @@
                 </ItemsPanelTemplate>
             </TabControl.ItemsPanel>
 
-            <TabItem Header="General">
+            <TabItem Header="{x:Static lang:Strings.Settings_General}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Classes="section">
-                        <TextBlock Classes="h1" Text="General" />
+                        <TextBlock Classes="h1" Text="{x:Static lang:Strings.Settings_General}" />
 
                         <!-- logging out lives here (not in the top bar) -->
                         <StackPanel Classes="field">
@@ -163,7 +164,7 @@
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <avalonia:Icon Value="fa-brands fa-twitch" Width="14" Height="14" VerticalAlignment="Center"
                                                Foreground="#9146FF" />
-                                <TextBlock Classes="label" Text="TWITCH ACCOUNT" VerticalAlignment="Center" />
+                                <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_TwitchAccountLabel}" VerticalAlignment="Center" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <Border Width="32" Height="32" CornerRadius="16" ClipToBounds="True" VerticalAlignment="Center"
@@ -173,50 +174,64 @@
                                            Stretch="UniformToFill" />
                                 </Border>
                                 <TextBlock VerticalAlignment="Center"
-                                           Text="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).UserName, StringFormat='Signed in as {0}', FallbackValue='Signed in'}" />
-                                <Button Classes="outline" Content="Log out"
+                                           Text="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).UserName, StringFormat={x:Static lang:Strings.Settings_SignedInAs}, FallbackValue={x:Static lang:Strings.Settings_SignedIn}}" />
+                                <Button Classes="outline" Content="{x:Static lang:Strings.Settings_LogOut}"
                                         Command="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).RevokeCommand}"
-                                        AutomationProperties.Name="Log out of Twitch" />
+                                        AutomationProperties.Name="{x:Static lang:Strings.Settings_LogOutOfTwitch}" />
                             </StackPanel>
                         </StackPanel>
 
                         <!-- label and drop-down on one line -->
                         <StackPanel Classes="field" Orientation="Horizontal" Spacing="16">
-                            <TextBlock Classes="label" Text="THEME" VerticalAlignment="Center" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_ThemeLabel}" VerticalAlignment="Center" />
                             <ComboBox Width="220" HorizontalAlignment="Left" VerticalAlignment="Center"
                                       ItemsSource="{Binding AvailableThemes}"
                                       SelectedValue="{Binding CurrentPreferences.Theme}" />
                         </StackPanel>
 
+                        <StackPanel Classes="field">
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_Language}" VerticalAlignment="Center" />
+                                <ComboBox Width="220" VerticalAlignment="Center"
+                                          AutomationProperties.Name="{x:Static lang:Strings.Settings_Language}"
+                                          ItemsSource="{Binding AvailableLanguages}"
+                                          DisplayMemberBinding="{Binding Value}"
+                                          SelectedValueBinding="{Binding Key}"
+                                          SelectedValue="{Binding CurrentPreferences.Language}" />
+                            </StackPanel>
+                            <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_LanguageHint}" />
+                            <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_LanguageExperimental}" />
+                        </StackPanel>
+
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppCheckForUpdates}">
                             <StackPanel>
-                                <TextBlock Text="Check for updates" />
-                                <TextBlock Classes="sub" Text="Tell me when a new version of Twitch Leecher is out" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_CheckForUpdates}" />
+                                <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_TellMeWhenANew}" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppShowDonationButton}">
                             <StackPanel>
-                                <TextBlock Text="Show the donation button" />
-                                <TextBlock Classes="sub" Text="The $ button in the title bar" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_ShowTheDonationButton}" />
+                                <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_TheButtonInTheTitle}" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppMinimiseToTray}">
                             <StackPanel>
-                                <TextBlock Text="Minimise to the system tray" />
-                                <TextBlock Classes="sub" Text="Click the tray icon to bring the window back" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_MinimiseToTheSystemTray}" />
+                                <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_ClickTheTrayIconTo}" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppStartWithOs}">
                             <StackPanel>
-                                <TextBlock Text="Start Twitch Leecher when I sign in" />
-                                <TextBlock Classes="sub" Text="Keeps watched searches running" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_StartTwitchLeecherWhenI}" />
+                                <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_KeepsWatchedSearchesRunning}" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppStartMinimised}"
                                   IsEnabled="{Binding CurrentPreferences.AppStartWithOs}" Margin="24,0,0,0">
                             <StackPanel>
-                                <TextBlock Text="Start minimised to the tray" />
-                                <TextBlock Classes="sub" Text="Opens hidden; click the tray icon to show the window" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_StartMinimisedToTheTray}" />
+                                <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_OpensHiddenClickTheTray}" />
                             </StackPanel>
                         </CheckBox>
 
@@ -224,17 +239,17 @@
                         <StackPanel Classes="field">
                             <CheckBox IsChecked="{Binding CurrentPreferences.MiscUseExternalPlayer}">
                                 <StackPanel>
-                                    <TextBlock Text="Play videos in an external player" />
-                                    <TextBlock Classes="sub" Text="For example VLC, instead of opening them in the browser" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_PlayVideosInAnExternal}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_ForExampleVLCInsteadOf}" />
                                 </StackPanel>
                             </CheckBox>
-                            <TextBlock Classes="label" Text="VIDEO PLAYER" Margin="0,6,0,0" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_VideoPlayerLabel}" Margin="0,6,0,0" />
                             <Grid ColumnDefinitions="*,6,Auto,6,Auto">
                                 <TextBox Grid.Column="0" IsReadOnly="True"
                                          Text="{Binding CurrentPreferences.MiscExternalPlayer, Mode=OneWay}" />
-                                <Button Grid.Column="2" Classes="outline" Content="Browse"
+                                <Button Grid.Column="2" Classes="outline" Content="{x:Static lang:Strings.Settings_Browse}"
                                         Command="{Binding ChooseExternalPlayerCommand}" />
-                                <Button Grid.Column="4" Classes="outline" ToolTip.Tip="Clear"
+                                <Button Grid.Column="4" Classes="outline" ToolTip.Tip="{x:Static lang:Strings.Settings_ClearTip}"
                                         Command="{Binding ClearExternalPlayerCommand}">
                                     <avalonia:Icon Value="fa-solid fa-eraser" Width="14" Height="14" />
                                 </Button>
@@ -242,92 +257,92 @@
                         </StackPanel>
 
                         <!-- the save bar only shows once something changed, so reset needs a way in from a clean state -->
-                        <Button Classes="link" Content="Reset all settings to defaults…" FontSize="13"
+                        <Button Classes="link" Content="{x:Static lang:Strings.Settings_ResetAllSettingsToDefaults}" FontSize="13"
                                 Command="{Binding DefaultsCommand}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Search">
+            <TabItem Header="{x:Static lang:Strings.Settings_Search}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Classes="section">
-                        <TextBlock Classes="h1" Text="Search" />
+                        <TextBlock Classes="h1" Text="{x:Static lang:Strings.Settings_Search}" />
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="DEFAULT CHANNEL" />
-                            <TextBox Text="{Binding CurrentPreferences.SearchChannelName}" Watermark="Channel name"
-                                     AutomationProperties.Name="Default channel" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_DefaultChannelLabel}" />
+                            <TextBox Text="{Binding CurrentPreferences.SearchChannelName}" Watermark="{x:Static lang:Strings.Settings_ChannelName}"
+                                     AutomationProperties.Name="{x:Static lang:Strings.Settings_DefaultChannel}" />
                             <TextBlock Classes="sub"
-                                       Text="Pre-filled on the Search page and used by Search on start. Add or remove favourites with the star on the results page." />
+                                       Text="{x:Static lang:Strings.Settings_PreFilledOnTheSearch}" />
                         </StackPanel>
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="VIDEO TYPE" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_VideoTypeLabel}" />
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <RadioButton GroupName="VideoType" Content="Broadcast"
+                                <RadioButton GroupName="VideoType" Content="{x:Static lang:Strings.Settings_Broadcast}"
                                              IsChecked="{Binding CurrentPreferences.SearchVideoType, Converter={StaticResource videoTypeToBooleanConverter}, ConverterParameter={x:Static enums:VideoType.Broadcast}}" />
-                                <RadioButton GroupName="VideoType" Content="Highlight"
+                                <RadioButton GroupName="VideoType" Content="{x:Static lang:Strings.Settings_Highlight}"
                                              IsChecked="{Binding CurrentPreferences.SearchVideoType, Converter={StaticResource videoTypeToBooleanConverter}, ConverterParameter={x:Static enums:VideoType.Highlight}}" />
-                                <RadioButton GroupName="VideoType" Content="Upload"
+                                <RadioButton GroupName="VideoType" Content="{x:Static lang:Strings.Settings_Upload}"
                                              IsChecked="{Binding CurrentPreferences.SearchVideoType, Converter={StaticResource videoTypeToBooleanConverter}, ConverterParameter={x:Static enums:VideoType.Upload}}" />
                             </StackPanel>
                         </StackPanel>
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="LOAD" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_LoadLabel}" />
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <RadioButton GroupName="LoadLimit" Content="Last" VerticalAlignment="Center"
+                                <RadioButton GroupName="LoadLimit" Content="{x:Static lang:Strings.Settings_Last}" VerticalAlignment="Center"
                                              IsChecked="{Binding CurrentPreferences.SearchLoadLimitType, Converter={StaticResource loadLimitToBooleanConverter}, ConverterParameter={x:Static enums:LoadLimitType.Timespan}}" />
                                 <NumericUpDown Minimum="1" Maximum="999" Width="110" VerticalAlignment="Center"
                                                IsEnabled="{Binding CurrentPreferences.SearchLoadLimitType, Converter={StaticResource loadLimitToBooleanConverter}, ConverterParameter={x:Static enums:LoadLimitType.Timespan}}"
                                                Value="{Binding CurrentPreferences.SearchLoadLastDays}" />
-                                <TextBlock Text="days" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_Days}" VerticalAlignment="Center" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <RadioButton GroupName="LoadLimit" Content="Last" VerticalAlignment="Center"
+                                <RadioButton GroupName="LoadLimit" Content="{x:Static lang:Strings.Settings_Last}" VerticalAlignment="Center"
                                              IsChecked="{Binding CurrentPreferences.SearchLoadLimitType, Converter={StaticResource loadLimitToBooleanConverter}, ConverterParameter={x:Static enums:LoadLimitType.LastVods}}" />
                                 <NumericUpDown Minimum="1" Maximum="999" Width="110" VerticalAlignment="Center"
                                                IsEnabled="{Binding CurrentPreferences.SearchLoadLimitType, Converter={StaticResource loadLimitToBooleanConverter}, ConverterParameter={x:Static enums:LoadLimitType.LastVods}}"
                                                Value="{Binding CurrentPreferences.SearchLoadLastVods}" />
-                                <TextBlock Text="videos" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_Videos}" VerticalAlignment="Center" />
                             </StackPanel>
-                            <RadioButton GroupName="LoadLimit" Content="Only today"
+                            <RadioButton GroupName="LoadLimit" Content="{x:Static lang:Strings.Settings_OnlyToday}"
                                          IsChecked="{Binding CurrentPreferences.SearchLoadLimitType, Converter={StaticResource loadLimitToBooleanConverter}, ConverterParameter={x:Static enums:LoadLimitType.OnlyToday}}" />
                         </StackPanel>
 
                         <CheckBox IsChecked="{Binding CurrentPreferences.SearchOnStartup}">
                             <StackPanel>
-                                <TextBlock Text="Search when the app starts" />
-                                <TextBlock Classes="sub" Text="Uses the settings above" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_SearchWhenTheAppStarts}" />
+                                <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_UsesTheSettingsAbove}" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.SearchDefaultFavourites}">
                             <StackPanel>
-                                <TextBlock Text="Search all favourite channels by default" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_SearchAllFavouriteChannelsBy}" />
                                 <TextBlock Classes="sub"
-                                           Text="The Search page opens on Favourites, and searching on start lists videos from all of them" />
+                                           Text="{x:Static lang:Strings.Settings_TheSearchPageOpensOn}" />
                             </StackPanel>
                         </CheckBox>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Download">
+            <TabItem Header="{x:Static lang:Strings.Settings_Download}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Classes="section">
-                        <TextBlock Classes="h1" Text="Download" />
+                        <TextBlock Classes="h1" Text="{x:Static lang:Strings.Settings_Download}" />
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="DOWNLOAD SCHEDULE" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_DownloadScheduleLabel}" />
                             <CheckBox IsChecked="{Binding CurrentPreferences.ScheduleEnabled}">
-                                <TextBlock Text="Only download watched search results and paused downloads during a set time"
+                                <TextBlock Text="{x:Static lang:Strings.Settings_OnlyDownloadWatchedSearchResults}"
                                            TextWrapping="Wrap" />
                             </CheckBox>
                             <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0"
                                         IsEnabled="{Binding CurrentPreferences.ScheduleEnabled}">
-                                <TextBlock Text="From" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_From}" VerticalAlignment="Center" />
                                 <ComboBox SelectedIndex="{Binding CurrentPreferences.ScheduleStartHour}" MinWidth="90"
-                                          AutomationProperties.Name="Schedule start">
+                                          AutomationProperties.Name="{x:Static lang:Strings.Settings_ScheduleStart}">
                                     <ComboBoxItem Content="00:00" />
                                     <ComboBoxItem Content="01:00" />
                                     <ComboBoxItem Content="02:00" />
@@ -353,9 +368,9 @@
                                     <ComboBoxItem Content="22:00" />
                                     <ComboBoxItem Content="23:00" />
                                 </ComboBox>
-                                <TextBlock Text="to" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_To}" VerticalAlignment="Center" />
                                 <ComboBox SelectedIndex="{Binding CurrentPreferences.ScheduleEndHour}" MinWidth="90"
-                                          AutomationProperties.Name="Schedule end">
+                                          AutomationProperties.Name="{x:Static lang:Strings.Settings_ScheduleEnd}">
                                     <ComboBoxItem Content="00:00" />
                                     <ComboBoxItem Content="01:00" />
                                     <ComboBoxItem Content="02:00" />
@@ -384,31 +399,31 @@
                             </StackPanel>
                             <CheckBox IsChecked="{Binding CurrentPreferences.ScheduleIncludePaused}" Margin="24,0,0,0"
                                       IsEnabled="{Binding CurrentPreferences.ScheduleEnabled}">
-                                <TextBlock Text="Also start downloads I paused" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_AlsoStartDownloadsIPaused}" />
                             </CheckBox>
                             <CheckBox IsChecked="{Binding CurrentPreferences.SchedulePauseAtEnd}" Margin="24,0,0,0"
                                       IsEnabled="{Binding CurrentPreferences.ScheduleEnabled}">
                                 <StackPanel>
-                                    <TextBlock Text="Pause them again when the time is up" />
-                                    <TextBlock Classes="sub" Text="They resume next time" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_PauseThemAgainWhenThe}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_TheyResumeNextTime}" />
                                 </StackPanel>
                             </CheckBox>
                         </StackPanel>
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="DOWNLOAD FOLDER" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_DownloadFolderLabel}" />
                             <Grid ColumnDefinitions="*,6,Auto">
                                 <TextBox Grid.Column="0" IsReadOnly="True"
                                          Text="{Binding CurrentPreferences.DownloadFolder, Mode=OneWay}" />
-                                <Button Grid.Column="2" Classes="outline" Content="Browse"
+                                <Button Grid.Column="2" Classes="outline" Content="{x:Static lang:Strings.Settings_Browse}"
                                         Command="{Binding ChooseDownloadFolderCommand}" />
                             </Grid>
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadSubfoldersForChannels}"
-                                      Content="Put channels in their own subfolder" FontSize="13" />
+                                      Content="{x:Static lang:Strings.Settings_PutChannelsInTheirOwn}" FontSize="13" />
                         </StackPanel>
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="FILE NAME" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_FileNameLabel}" />
                             <TextBox x:Name="FileNameBox" FontFamily="Consolas,Menlo,DejaVu Sans Mono,monospace"
                                      FontSize="13" Text="{Binding CurrentPreferences.DownloadFileName}" />
                             <WrapPanel Orientation="Horizontal">
@@ -417,113 +432,113 @@
                                         <Setter Property="Margin" Value="0,0,6,6" />
                                     </Style>
                                 </WrapPanel.Styles>
-                                <Button Classes="chip" Content="+ Channel" Tag="{}{channel}" Click="InsertWildcard" />
-                                <Button Classes="chip" Content="+ Title" Tag="{}{title}" Click="InsertWildcard" />
-                                <Button Classes="chip" Content="+ Date" Tag="{}{year}-{month}-{day}" Click="InsertWildcard" />
-                                <Button Classes="chip" Content="+ Quality" Tag="{}{res}" Click="InsertWildcard" />
-                                <Button Classes="chip" Content="+ Video ID" Tag="{}{id}" Click="InsertWildcard" />
-                                <Button Classes="chip" Content="+ Crop start" Tag="{}{start}" Click="InsertWildcard" />
-                                <Button Classes="link" Content="All wildcards…" Margin="4,0,0,6">
+                                <Button Classes="chip" Content="{x:Static lang:Strings.Settings_Channel}" Tag="{}{channel}" Click="InsertWildcard" />
+                                <Button Classes="chip" Content="{x:Static lang:Strings.Settings_Title}" Tag="{}{title}" Click="InsertWildcard" />
+                                <Button Classes="chip" Content="{x:Static lang:Strings.Settings_Date}" Tag="{}{year}-{month}-{day}" Click="InsertWildcard" />
+                                <Button Classes="chip" Content="{x:Static lang:Strings.Settings_Quality}" Tag="{}{res}" Click="InsertWildcard" />
+                                <Button Classes="chip" Content="{x:Static lang:Strings.Settings_VideoID}" Tag="{}{id}" Click="InsertWildcard" />
+                                <Button Classes="chip" Content="{x:Static lang:Strings.Settings_CropStart}" Tag="{}{start}" Click="InsertWildcard" />
+                                <Button Classes="link" Content="{x:Static lang:Strings.Settings_AllWildcards}" Margin="4,0,0,6">
                                     <Button.Flyout>
                                         <Flyout Placement="BottomEdgeAlignedLeft">
                                             <StackPanel Width="380">
                                                 <TextBlock Classes="sub" Margin="6,0,6,6"
-                                                           Text="Click one to insert it at the cursor." />
+                                                           Text="{x:Static lang:Strings.Settings_ClickOneToInsertIt}" />
                                                 <Button Classes="wildcard" Tag="{}{id}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{id}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Video ID" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_VideoID2}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="54869708" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{channel}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{channel}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Channel name" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_ChannelName}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="somestreamer" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{title}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{title}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Video title" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_VideoTitle}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="Speedrun practice" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{res}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{res}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Resolution" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Resolution}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="1920x1080" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{year}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{year}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Year" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Year}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="2026" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{month}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{month}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Month" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Month}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="11" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{day}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{day}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Day" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Day}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="16" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{hr24}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{hr24}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Hour (00-23)" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Hour0023}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="19" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{hr}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{hr}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Hour (01-12)" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Hour0112}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="07" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{min}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{min}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Minutes" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Minutes}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="30" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{sec}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{sec}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Seconds" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_Seconds}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="05" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{apm}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{apm}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="AM/PM" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_AmPmLabel}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="PM" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{start}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{start}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Crop start (HHmmss)" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_CropStartHHmmss}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="001200" />
                                                     </Grid>
                                                 </Button>
                                                 <Button Classes="wildcard" Tag="{}{end}" Click="InsertWildcard">
                                                     <Grid ColumnDefinitions="70,*,Auto">
                                                         <TextBlock Text="{}{end}" FontFamily="Consolas,Menlo,monospace" />
-                                                        <TextBlock Grid.Column="1" Text="Crop end (HHmmss)" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Static lang:Strings.Settings_CropEndHHmmss}" />
                                                         <TextBlock Grid.Column="2" Classes="sub" Text="030000" />
                                                     </Grid>
                                                 </Button>
@@ -533,7 +548,7 @@
                                 </Button>
                             </WrapPanel>
                             <TextBlock FontSize="13" TextWrapping="Wrap">
-                                <Run Text="Preview: " Foreground="{DynamicResource TextMutedBrush}" />
+                                <Run Text="{x:Static lang:Strings.Settings_Preview}" Foreground="{DynamicResource TextMutedBrush}" />
                                 <Run Text="{Binding FilenamePreview}" Foreground="{DynamicResource TextPrimaryBrush}" />
                             </TextBlock>
                         </StackPanel>
@@ -541,7 +556,7 @@
                         <StackPanel Classes="field">
                             <!-- label and drop-down on one line, like Theme -->
                             <StackPanel Orientation="Horizontal" Spacing="16">
-                                <TextBlock Classes="label" Text="DEFAULT QUALITY" VerticalAlignment="Center" />
+                                <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_DefaultQualityLabel}" VerticalAlignment="Center" />
                                 <ComboBox Width="220" HorizontalAlignment="Left" VerticalAlignment="Center"
                                           ItemsSource="{Binding CurrentPreferences.DownloadDefaultQualities}"
                                           SelectedItem="{Binding CurrentPreferences.DownloadDefaultQuality}">
@@ -553,109 +568,109 @@
                                 </ComboBox>
                             </StackPanel>
                             <TextBlock Classes="sub"
-                                       Text="If a video doesn't have it, the next lower quality is picked (or the next higher if there is none lower)" />
+                                       Text="{x:Static lang:Strings.Settings_IfAVideoDoesntHave}" />
                         </StackPanel>
 
                         <!-- shortcut: box sits left of the label (whole label clickable), the mockup has it right-aligned; restyle if the look matters -->
                         <StackPanel Spacing="12" Margin="0,4,0,0">
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadQuickDownload}">
                                 <StackPanel>
-                                    <TextBlock Text="Quick download" />
-                                    <TextBlock Classes="sub" Text="Skip the download dialog and use these defaults" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_QuickDownload}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_SkipTheDownloadDialogAnd}" />
                                 </StackPanel>
                             </CheckBox>
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadCompress}">
                                 <StackPanel>
-                                    <TextBlock Text="Compress videos after download" />
-                                    <TextBlock Classes="sub" Text="Re-encodes each finished video to a smaller file; takes a while" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_CompressVideosAfterDownload}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_ReEncodesEachFinishedVideo}" />
                                 </StackPanel>
                             </CheckBox>
                             <Grid ColumnDefinitions="Auto,8,Auto" RowDefinitions="Auto,8,Auto" Margin="24,0,0,0"
                                   IsEnabled="{Binding CurrentPreferences.DownloadCompress}">
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Compression" VerticalAlignment="Center" />
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static lang:Strings.Settings_Compression}" VerticalAlignment="Center" />
                                 <ComboBox Grid.Row="0" Grid.Column="2" SelectedIndex="{Binding CurrentPreferences.DownloadCompressLevelIndex}" MinWidth="260"
-                                          AutomationProperties.Name="Compression level">
-                                    <ComboBoxItem Content="Light: H.264, plays everywhere" />
-                                    <ComboBoxItem Content="Balanced: H.265, about half the size" />
-                                    <ComboBoxItem Content="Strong: H.265, smallest, some quality loss" />
+                                          AutomationProperties.Name="{x:Static lang:Strings.Settings_CompressionLevel}">
+                                    <ComboBoxItem Content="{x:Static lang:Strings.Settings_LightH264PlaysEverywhere}" />
+                                    <ComboBoxItem Content="{x:Static lang:Strings.Settings_BalancedH265AboutHalf}" />
+                                    <ComboBoxItem Content="{x:Static lang:Strings.Settings_StrongH265SmallestSome}" />
                                 </ComboBox>
-                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Encoder" VerticalAlignment="Center" />
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static lang:Strings.Settings_Encoder}" VerticalAlignment="Center" />
                                 <ComboBox Grid.Row="2" Grid.Column="2" SelectedIndex="{Binding CurrentPreferences.DownloadCompressEncoderIndex}" MinWidth="260"
-                                          AutomationProperties.Name="Compression encoder">
-                                    <ComboBoxItem Content="Auto: graphics card if available" />
-                                    <ComboBoxItem Content="CPU: smallest files, slower" />
-                                    <ComboBoxItem Content="Graphics card: fastest, files a bit bigger" />
+                                          AutomationProperties.Name="{x:Static lang:Strings.Settings_CompressionEncoder}">
+                                    <ComboBoxItem Content="{x:Static lang:Strings.Settings_AutoGraphicsCardIfAvailable}" />
+                                    <ComboBoxItem Content="{x:Static lang:Strings.Settings_CPUSmallestFilesSlower}" />
+                                    <ComboBoxItem Content="{x:Static lang:Strings.Settings_GraphicsCardFastestFilesA}" />
                                 </ComboBox>
                             </Grid>
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadRemoveCompleted}">
-                                <TextBlock Text="Remove finished downloads from the queue" />
+                                <TextBlock Text="{x:Static lang:Strings.Settings_RemoveFinishedDownloadsFromThe}" />
                             </CheckBox>
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadDisableConversion}">
                                 <StackPanel>
-                                    <TextBlock Text="Keep the original stream file" />
-                                    <TextBlock Classes="sub" Text="Skips conversion to mp4; cropping is not available" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_KeepTheOriginalStreamFile}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_SkipsConversionToMp4Cropping}" />
                                 </StackPanel>
                             </CheckBox>
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadKeepTsOnFailure}">
                                 <StackPanel>
-                                    <TextBlock Text="Keep the unconverted video if conversion fails" />
-                                    <TextBlock Classes="sub" Text="Saved as a .ts file in the download folder" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_KeepTheUnconvertedVideoIf}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_SavedAsATsFile}" />
                                 </StackPanel>
                             </CheckBox>
                         </StackPanel>
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="SAVED CHATS" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_SavedChatsLabel}" />
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadChatRealTime}">
                                 <StackPanel>
-                                    <TextBlock Text="Text chat: show the time each message was sent" />
-                                    <TextBlock Classes="sub" Text="Date and time of day, instead of the time into the video" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_TextChatShowTheTime}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_DateAndTimeOfDay}" />
                                 </StackPanel>
                             </CheckBox>
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadChatBadges}">
                                 <StackPanel>
-                                    <TextBlock Text="Include badges" />
-                                    <TextBlock Classes="sub" Text="Subscriber, moderator, VIP and other badges next to names (web page and JSON chat)" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_IncludeBadges}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_SubscriberModeratorVIPAndOther}" />
                                 </StackPanel>
                             </CheckBox>
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadChatHighResEmotes}">
                                 <StackPanel>
-                                    <TextBlock Text="High-resolution emotes" />
-                                    <TextBlock Classes="sub" Text="Sharper emotes and badges when zoomed in; chat files with emotes embedded get bigger" />
+                                    <TextBlock Text="{x:Static lang:Strings.Settings_HighResolutionEmotes}" />
+                                    <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_SharperEmotesAndBadgesWhen}" />
                                 </StackPanel>
                             </CheckBox>
                         </StackPanel>
 
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="TEMPORARY FOLDER" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_TemporaryFolderLabel}" />
                             <Grid ColumnDefinitions="*,6,Auto">
                                 <TextBox Grid.Column="0" IsReadOnly="True"
                                          Text="{Binding CurrentPreferences.DownloadTempFolder, Mode=OneWay}" />
-                                <Button Grid.Column="2" Classes="outline" Content="Browse"
+                                <Button Grid.Column="2" Classes="outline" Content="{x:Static lang:Strings.Settings_Browse}"
                                         Command="{Binding ChooseDownloadTempFolderCommand}" />
                             </Grid>
                             <TextBlock Classes="sub"
-                                       Text="Holds the video parts while they download. Needs write access." />
+                                       Text="{x:Static lang:Strings.Settings_HoldsTheVideoPartsWhile}" />
                         </StackPanel>
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="MAX CONNECTIONS" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_MaxConnectionsLabel}" />
                             <NumericUpDown Minimum="1" Maximum="25" Width="110" HorizontalAlignment="Left"
                                            Value="{Binding CurrentPreferences.MaxConnectionCount}" />
                             <TextBlock Classes="sub"
-                                       Text="More can be faster but may crash on some networks.&#10;Try 10; drop to 3 if downloads crash. Over 15 is not recommended." />
+                                       Text="{x:Static lang:Strings.Settings_MoreCanBeFasterBut}" />
                         </StackPanel>
                         <StackPanel Classes="field">
-                            <TextBlock Classes="label" Text="MAX DOWNLOAD SPEED (MB/S)" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_MaxDownloadSpeedMbSLabel}" />
                             <NumericUpDown Minimum="0" Maximum="1000" Width="110" HorizontalAlignment="Left"
                                            Value="{Binding CurrentPreferences.DownloadMaxSpeed}" />
                             <TextBlock Classes="sub"
-                                       Text="For all downloads together. 0 = no limit." />
+                                       Text="{x:Static lang:Strings.Settings_ForAllDownloadsTogether0}" />
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Watched Searches">
+            <TabItem Header="{x:Static lang:Strings.Settings_WatchedSearches}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <views:WatchedSearchesView DataContext="{Binding WatchedSearches}" />
                 </ScrollViewer>
@@ -668,15 +683,15 @@
                 BorderBrush="{DynamicResource ControlBorderBrush}" BorderThickness="0,1,0,0">
             <Grid ColumnDefinitions="*,Auto,10,Auto,10,Auto">
                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="You have unsaved changes" FontSize="13"
+                    <TextBlock Text="{x:Static lang:Strings.Settings_YouHaveUnsavedChanges}" FontSize="13"
                                Foreground="{DynamicResource TextPrimaryBrush}" />
                     <TextBlock Text="{Binding ValidationMessage}" FontSize="12" TextWrapping="Wrap"
                                Foreground="{DynamicResource ErrorBrush}"
                                IsVisible="{Binding ValidationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                 </StackPanel>
-                <Button Grid.Column="1" Classes="quiet" Content="Reset to defaults" Command="{Binding DefaultsCommand}" />
-                <Button Grid.Column="3" Classes="outline" Content="Undo" Command="{Binding UndoCommand}" />
-                <Button Grid.Column="5" Classes="primary" Content="Save" Command="{Binding SaveCommand}" />
+                <Button Grid.Column="1" Classes="quiet" Content="{x:Static lang:Strings.Settings_ResetToDefaults}" Command="{Binding DefaultsCommand}" />
+                <Button Grid.Column="3" Classes="outline" Content="{x:Static lang:Strings.Settings_Undo}" Command="{Binding UndoCommand}" />
+                <Button Grid.Column="5" Classes="primary" Content="{x:Static lang:Strings.Settings_Save}" Command="{Binding SaveCommand}" />
             </Grid>
         </Border>
     </Grid>

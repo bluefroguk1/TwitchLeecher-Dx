@@ -6,6 +6,7 @@ using System.Windows.Input;
 using Avalonia;
 using Avalonia.Threading;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
@@ -175,7 +176,7 @@ namespace TwitchLeecher.Gui.ViewModels
             private set { SetProperty(ref _canPauseOrResume, value); }
         }
 
-        public string PauseAllText => CanPauseAll ? "Pause all" : "Resume all";
+        public string PauseAllText => CanPauseAll ? Strings.Downloads_PauseAll : Strings.Downloads_ResumeAll;
 
         public ICommand RetryDownloadCommand
         {
@@ -275,21 +276,21 @@ namespace TwitchLeecher.Gui.ViewModels
             }
 
             List<string> counts = new List<string>();
-            AddCount(counts, downloads.Count(d => d.IsDownloading), "downloading");
-            AddCount(counts, downloads.Count(d => d.IsQueued), "queued");
-            AddCount(counts, downloads.Count(d => d.IsPaused), "paused");
-            AddCount(counts, downloads.Count(d => d.IsDone), "done");
-            AddCount(counts, downloads.Count(d => d.DownloadState == DownloadState.Error), "failed");
-            AddCount(counts, downloads.Count(d => d.DownloadState == DownloadState.Canceled), "canceled");
-            SummaryCounts = counts.Count > 0 ? string.Join(" · ", counts) : "No downloads";
+            AddCount(counts, downloads.Count(d => d.IsDownloading), Strings.Downloads_CountDownloading);
+            AddCount(counts, downloads.Count(d => d.IsQueued), Strings.Downloads_CountQueued);
+            AddCount(counts, downloads.Count(d => d.IsPaused), Strings.Downloads_CountPaused);
+            AddCount(counts, downloads.Count(d => d.IsDone), Strings.Downloads_CountDone);
+            AddCount(counts, downloads.Count(d => d.DownloadState == DownloadState.Error), Strings.Downloads_CountFailed);
+            AddCount(counts, downloads.Count(d => d.DownloadState == DownloadState.Canceled), Strings.Downloads_CountCanceled);
+            SummaryCounts = counts.Count > 0 ? string.Join(" · ", counts) : Strings.Downloads_None;
 
             int watched = _autoDownloadService.Searches.Count(s => s.Active && !string.IsNullOrEmpty(s.Channel));
             WatchedSearchesOn = _autoDownloadService.Enabled && watched > 0;
             WatchedSearchesText = _autoDownloadService.Searches.Count == 0
                 ? null
                 : !_autoDownloadService.Enabled
-                    ? "Watched searches off"
-                    : watched == 1 ? "1 watched search" : watched + " watched searches";
+                    ? Strings.Downloads_WatchedOff
+                    : string.Format(watched == 1 ? Strings.Watched_Count_One : Strings.Watched_Count_Many, watched);
 
             // shortcut: sizes are only known once an item has fetched a chunk, so items still waiting are left
             // out of the totals and time left; upgrade when a size estimate exists before the download starts.
@@ -300,14 +301,13 @@ namespace TwitchLeecher.Gui.ViewModels
             double speed = downloads.Sum(d => d.BytesPerSecond);
 
             string size = totalBytes > 0
-                ? TwitchVideoDownload.FormatBytes(doneBytes) + " of " + TwitchVideoDownload.FormatBytes(totalBytes)
+                ? string.Format(Strings.Downloads_BytesOf, TwitchVideoDownload.FormatBytes(doneBytes), TwitchVideoDownload.FormatBytes(totalBytes))
                 : "";
 
             if (speed > 0 && totalBytes > doneBytes)
             {
-                size += " · about " +
-                        TwitchVideoDownload.FormatTimeLeft(TimeSpan.FromSeconds((totalBytes - doneBytes) / speed)) +
-                        " left";
+                size += " · " + string.Format(Strings.Downloads_AboutTimeLeft,
+                    TwitchVideoDownload.FormatTimeLeft(TimeSpan.FromSeconds((totalBytes - doneBytes) / speed)));
             }
 
             SummarySize = size;
@@ -318,11 +318,11 @@ namespace TwitchLeecher.Gui.ViewModels
             CanPauseOrResume = downloads.Any(d => d.CanPause || d.IsQueued || d.IsPaused);
         }
 
-        private static void AddCount(List<string> counts, int count, string label)
+        private static void AddCount(List<string> counts, int count, string format)
         {
             if (count > 0)
             {
-                counts.Add(count + " " + label);
+                counts.Add(string.Format(format, count));
             }
         }
 
@@ -389,8 +389,8 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (file == null || !File.Exists(file))
                 {
-                    _dialogService.ShowMessageBox("The downloaded file was not found:" + Environment.NewLine + file,
-                        "Play", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    _dialogService.ShowMessageBox(Strings.Downloads_FileNotFound + Environment.NewLine + file,
+                        Strings.Downloads_Play, MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -409,9 +409,9 @@ namespace TwitchLeecher.Gui.ViewModels
                     catch (Win32Exception) when (!OperatingSystem.IsWindows())
                     {
                         // .NET opens files with xdg-open; when it's missing it tries to run the video itself
-                        _dialogService.ShowMessageBox("No program is set up to open videos." + Environment.NewLine +
-                            "Install xdg-utils, or choose a video player in Settings.",
-                            "Play", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        _dialogService.ShowMessageBox(Strings.Downloads_NoPlayer + Environment.NewLine +
+                            Strings.Downloads_InstallPlayer,
+                            Strings.Downloads_Play, MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
                 }
             }
@@ -550,8 +550,8 @@ namespace TwitchLeecher.Gui.ViewModels
                                         }
                                         catch (Win32Exception)
                                         {
-                                            _dialogService.ShowMessageBox("No file manager could be opened. The folder is:" + Environment.NewLine + folder,
-                                                "Open folder", MessageBoxButton.OK, MessageBoxImage.Warning);
+                                            _dialogService.ShowMessageBox(Strings.Downloads_NoFileManager + Environment.NewLine + folder,
+                                                Strings.Downloads_OpenFolder, MessageBoxButton.OK, MessageBoxImage.Warning);
                                         }
                                     }
                                 }

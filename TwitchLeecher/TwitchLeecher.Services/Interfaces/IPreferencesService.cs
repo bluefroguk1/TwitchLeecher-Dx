@@ -7,6 +7,7 @@ namespace TwitchLeecher.Services.Interfaces
     {
         Preferences CurrentPreferences { get; }
         IEnumerable<string> AvailableThemes { get; }
+        IEnumerable<string> AvailableLanguages { get; }
 
         void Save(Preferences preferences);
 

@@ -3,6 +3,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Shared.Notification;
 
 namespace TwitchLeecher.Core.Models
@@ -135,7 +136,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (_downloadState != DownloadState.Downloading)
                 {
-                    return _downloadState.GetDescription();
+                    return _downloadState.GetText();
                 }
 
                 return _status;
@@ -243,17 +244,17 @@ namespace TwitchLeecher.Core.Models
 
                 switch (DownloadState)
                 {
-                    case DownloadState.CompletedWithWarning: chip = "DONE · WARNINGS"; break;
-                    case DownloadState.Error: chip = "FAILED"; break;
-                    default: chip = DownloadState.ToString().ToUpperInvariant(); break;
+                    case DownloadState.CompletedWithWarning: chip = Strings.Downloads_ChipWarnings; break;
+                    case DownloadState.Error: chip = Strings.Downloads_ChipFailed; break;
+                    default: chip = DownloadState.GetText().ToUpperInvariant(); break;
                 }
 
                 if (DownloadState == DownloadState.Paused && DownloadParams.WaitForSchedule)
                 {
-                    chip = "SCHEDULED";
+                    chip = Strings.Downloads_ChipScheduled;
                 }
 
-                return DownloadParams.FromWatchedSearch ? chip + " · WATCHED" : chip;
+                return DownloadParams.FromWatchedSearch ? chip + " · " + Strings.Downloads_ChipWatched : chip;
             }
         }
 
@@ -279,12 +280,12 @@ namespace TwitchLeecher.Core.Models
                     case DownloadState.Downloading:
                         if (_cancelRequested)
                         {
-                            return "Cancelling";
+                            return Strings.Downloads_Cancelling;
                         }
 
                         if (_pauseRequested)
                         {
-                            return "Pausing";
+                            return Strings.Downloads_Pausing;
                         }
 
                         if (!_isTransferring)
@@ -303,7 +304,7 @@ namespace TwitchLeecher.Core.Models
 
                         if (left.HasValue)
                         {
-                            line += " · " + FormatTimeLeft(left.Value) + " left";
+                            line += " · " + string.Format(Strings.Downloads_TimeLeft, FormatTimeLeft(left.Value));
                         }
 
                         return line;
@@ -314,27 +315,27 @@ namespace TwitchLeecher.Core.Models
                     case DownloadState.Paused:
                         if (DownloadParams.WaitForSchedule)
                         {
-                            return "Waits for the download schedule";
+                            return Strings.Downloads_WaitsForSchedule;
                         }
 
                         if (FailureReason != null)
                         {
-                            return FailureReason + " · paused at " + Progress.ToString("0") + "%";
+                            return string.Format(Strings.Downloads_ReasonPausedAt, FailureReason, Progress.ToString("0"));
                         }
 
-                        return BytesDownloaded > 0 ? "Paused at " + Progress.ToString("0") + "%" : "Paused";
+                        return BytesDownloaded > 0 ? string.Format(Strings.Downloads_PausedAt, Progress.ToString("0")) : Strings.State_Paused;
 
                     case DownloadState.Done:
-                        return "Saved to " + DownloadParams.Folder;
+                        return string.Format(Strings.Downloads_SavedTo, DownloadParams.Folder);
 
                     case DownloadState.CompletedWithWarning:
-                        return "Saved to " + DownloadParams.Folder + " with warnings, see log";
+                        return string.Format(Strings.Downloads_SavedToWithWarnings, DownloadParams.Folder);
 
                     case DownloadState.Error:
-                        return FailureReason ?? "Failed";
+                        return FailureReason ?? Strings.Downloads_Failed;
 
                     default:
-                        return "Canceled";
+                        return Strings.State_Canceled;
                 }
             }
         }
@@ -469,7 +470,7 @@ namespace TwitchLeecher.Core.Models
 
         public static string FormatTimeLeft(TimeSpan left)
         {
-            if (left.TotalMinutes < 1) return "under a minute";
+            if (left.TotalMinutes < 1) return Strings.Downloads_UnderAMinute;
             if (left.TotalHours < 1) return Math.Ceiling(left.TotalMinutes) + " min";
             return (int)left.TotalHours + " h " + left.Minutes + " min";
         }

@@ -42,6 +42,7 @@ That means no big temporary file and no waiting at the end.
 - Save the streamer's closed captions as subtitles: an `.srt` file next to your video, in step with the speech even when you download only part of a VOD. Most streams have no captions
 - Shrink videos after they download to save space
 - Downloaded videos have chapter support for each game played
+- In English, German, Spanish, French and Brazilian Portuguese (experimental): choose yours in Settings > General
 - Command-line tool (`tl`) for searching and downloading from a terminal or script
 
 ## Command-line tool
@@ -92,6 +93,11 @@ dotnet publish TwitchLeecher/TwitchLeecher/TwitchLeecher.csproj -c Release -r wi
 - Windows builds use Native AOT: the Native AOT build tools (the "Desktop development with C++" workload of Visual Studio Build Tools) must be installed to publish. The result starts faster and needs no .NET runtime.
 - The command-line tool is built the same way from `TwitchLeecher/TwitchLeecher.Cli/TwitchLeecher.Cli.csproj`.
 - Every push is built for Windows and Linux by GitHub Actions.
+
+## Translations
+The texts are in [`TwitchLeecher/TwitchLeecher.Core/Languages`](TwitchLeecher/TwitchLeecher.Core/Languages): English in `Strings.resx`, and one `Strings.<code>.resx` each for German (`de`), Spanish (`es`), French (`fr`) and Brazilian Portuguese (`pt-BR`). The translations are experimental: please open an issue if something doesn't look right.
+
+To add a language, copy `Strings.resx` to e.g. `Strings.it.resx`, translate the values (keep `{0}` and the other placeholders), and add the code (`it`) to `AvailableLanguages` in `PreferencesService.cs`. The tests check that no text or placeholder is missing. The What's new window, download logs and the command-line tool are always in English.
 
 ## Support & Issues
 

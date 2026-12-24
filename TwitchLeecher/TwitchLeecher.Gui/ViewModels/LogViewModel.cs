@@ -4,6 +4,7 @@ using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Views;
 using TwitchLeecher.Shared.Commands;
 using Avalonia.Input.Platform;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Gui.ViewModels
 {
@@ -118,8 +119,8 @@ namespace TwitchLeecher.Gui.ViewModels
                 menuCommands = new List<MenuCommand>();
             }
 
-            menuCommands.Add(new MenuCommand(CopyCommand, "Copy", "fa-solid fa-copy"));
-            menuCommands.Add(new MenuCommand(CloseCommand, "Back", "fa-solid fa-arrow-left"));
+            menuCommands.Add(new MenuCommand(CopyCommand, Strings.DownloadLog_Copy, "fa-solid fa-copy"));
+            menuCommands.Add(new MenuCommand(CloseCommand, Strings.DownloadLog_Back, "fa-solid fa-arrow-left"));
 
             return menuCommands;
         }

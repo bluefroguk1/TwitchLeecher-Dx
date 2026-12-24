@@ -1,6 +1,7 @@
 ﻿<Window x:Class="TwitchLeecher.Gui.Views.MainWindow"
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
         xmlns:vm="clr-namespace:TwitchLeecher.Gui.ViewModels"
         xmlns:view="clr-namespace:TwitchLeecher.Gui.Views"
         xmlns:avalonia="using:TwitchLeecher.Gui.Controls"
@@ -141,7 +142,7 @@
                 <!-- the logo and name go home (Search), like most apps -->
                 <Button Grid.Column="0" Classes="TlLogoButton" Command="{Binding ShowSearchCommand}" Background="Transparent"
                         BorderThickness="0" Padding="0" VerticalAlignment="Center" Cursor="Hand"
-                        ToolTip.Tip="Go to Search" AutomationProperties.Name="Twitch Leecher DX, go to Search">
+                        ToolTip.Tip="{x:Static lang:Strings.Main_GoToSearchTip}" AutomationProperties.Name="{x:Static lang:Strings.Main_TwitchLeecherGoToSearch}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Image Source="/Assets/TL_Icon.png" Width="28" Height="28" />
                         <TextBlock Text="Twitch Leecher DX" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
@@ -153,20 +154,20 @@
                             IsVisible="{Binding IsAuthenticated}">
                     <Button Classes="TlHeaderTab" Classes.active="{Binding IsSearchActive}"
                             Command="{Binding ShowSearchCommand}"
-                            ToolTip.Tip="Search for videos"
-                            AutomationProperties.Name="Search">
+                            ToolTip.Tip="{x:Static lang:Strings.Main_SearchForVideosTip}"
+                            AutomationProperties.Name="{x:Static lang:Strings.Main_Search}">
                         <StackPanel Orientation="Horizontal" Spacing="7">
                             <avalonia:Icon Value="fa-solid fa-magnifying-glass" Width="13" Height="13" VerticalAlignment="Center" />
-                            <TextBlock Classes="TabLabel" Text="Search" VerticalAlignment="Center" />
+                            <TextBlock Classes="TabLabel" Text="{x:Static lang:Strings.Main_Search}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Button Classes="TlHeaderTab" Classes.active="{Binding IsDownloadsActive}"
                             Command="{Binding ShowDownloadsCommand}"
-                            ToolTip.Tip="Show downloads"
-                            AutomationProperties.Name="{Binding DownloadsCount, StringFormat='Downloads ({0})'}">
+                            ToolTip.Tip="{x:Static lang:Strings.Main_ShowDownloadsTip}"
+                            AutomationProperties.Name="{Binding DownloadsCount, StringFormat={x:Static lang:Strings.Main_DownloadsCount}}">
                         <StackPanel Orientation="Horizontal" Spacing="7">
                             <avalonia:Icon Value="fa-solid fa-download" Width="13" Height="13" VerticalAlignment="Center" />
-                            <TextBlock Classes="TabLabel" Text="Downloads" VerticalAlignment="Center" />
+                            <TextBlock Classes="TabLabel" Text="{x:Static lang:Strings.Main_Downloads}" VerticalAlignment="Center" />
                             <Border Background="{DynamicResource DividerBrush}" CornerRadius="10" Padding="7,1" VerticalAlignment="Center"
                                     IsVisible="{Binding ShowDownloadsCount}">
                                 <TextBlock Text="{Binding DownloadsCount, FallbackValue=0}" FontSize="12"
@@ -180,18 +181,18 @@
                             IsVisible="{Binding IsAuthenticated}">
                     <Button Classes="TlHeaderButton" Command="{Binding DonateCommand}"
                             IsVisible="{Binding ShowDonationButton}"
-                            ToolTip.Tip="Donate"
-                            AutomationProperties.Name="Donate">
+                            ToolTip.Tip="{x:Static lang:Strings.Main_DonateTip}"
+                            AutomationProperties.Name="{x:Static lang:Strings.Main_DonateTip}">
                         <avalonia:Icon Value="fa-solid fa-dollar-sign" Width="14" Height="14" />
                     </Button>
                     <Button Classes="TlHeaderButton" Command="{Binding ShowPreferencesCommand}"
-                            ToolTip.Tip="Settings"
-                            AutomationProperties.Name="Settings">
+                            ToolTip.Tip="{x:Static lang:Strings.Main_SettingsTip}"
+                            AutomationProperties.Name="{x:Static lang:Strings.Main_SettingsTip}">
                         <avalonia:Icon Value="fa-solid fa-gear" Width="14" Height="14" />
                     </Button>
                     <Button Classes="TlHeaderButton" Command="{Binding ShowInfoCommand}"
-                            ToolTip.Tip="Info"
-                            AutomationProperties.Name="Info">
+                            ToolTip.Tip="{x:Static lang:Strings.Main_InfoTip}"
+                            AutomationProperties.Name="{x:Static lang:Strings.Main_InfoTip}">
                         <avalonia:Icon Value="fa-solid fa-circle-question" Width="14" Height="14" />
                     </Button>
                 </StackPanel>
@@ -213,7 +214,7 @@
                 <ItemsControl.DataTemplates>
                     <DataTemplate DataType="models:MenuCommand">
 
-                        <Button Command="{Binding Command}" Width="{Binding Width}" Margin="0 0 10 0">
+                        <Button Command="{Binding Command}" MinWidth="{Binding Width}" Margin="0 0 10 0">
                             <StackPanel Orientation="Horizontal">
                                 <avalonia:Icon Value="{Binding Icon}" Margin="0 0 10 0" />
                                 <TextBlock Text="{Binding Label}" />

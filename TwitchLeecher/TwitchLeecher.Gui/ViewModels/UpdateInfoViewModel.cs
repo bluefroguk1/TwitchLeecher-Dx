@@ -3,6 +3,7 @@ using System.Windows.Input;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Shared.Commands;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Gui.ViewModels
 {
@@ -31,6 +32,8 @@ namespace TwitchLeecher.Gui.ViewModels
         #region Properties
 
         public UpdateInfo UpdateInfo { get; set; }
+
+        public string ReleasedText => string.Format(Strings.Update_Released, UpdateInfo?.NewVersionStr, UpdateInfo?.ReleaseDate);
 
         public ICommand DownloadCommand
         {
@@ -73,7 +76,7 @@ namespace TwitchLeecher.Gui.ViewModels
                 menuCommands = new List<MenuCommand>();
             }
 
-            menuCommands.Add(new MenuCommand(DownloadCommand, "Download", "fa-solid fa-download"));
+            menuCommands.Add(new MenuCommand(DownloadCommand, Strings.Common_Download, "fa-solid fa-download"));
 
             return menuCommands;
         }

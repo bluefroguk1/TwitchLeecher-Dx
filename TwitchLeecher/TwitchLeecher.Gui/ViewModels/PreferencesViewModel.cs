@@ -4,10 +4,12 @@ using System.Linq;
 using System.Reflection;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows.Input;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.Input;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
@@ -172,6 +174,14 @@ namespace TwitchLeecher.Gui.ViewModels
         }
 
         public IEnumerable<string> AvailableThemes => _preferencesService.AvailableThemes;
+
+        // code and name; each language is named in itself, so you can find yours whatever the app is set to
+        // (title case, because some names come in lower case: "español")
+        public IEnumerable<KeyValuePair<string, string>> AvailableLanguages =>
+            _preferencesService.AvailableLanguages
+                .Select(code => KeyValuePair.Create(code, CultureInfo.InvariantCulture.TextInfo.ToTitleCase(new CultureInfo(code).NativeName)))
+                .Prepend(KeyValuePair.Create(string.Empty, Strings.Settings_LanguageSystem))
+                .ToList();
 
         public ICommand AddFavouriteChannelCommand
         {
@@ -421,7 +431,7 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 lock (_commandLockObject)
                 {
-                    var filter = new CommonFileDialogFilter("exe", "Executables");
+                    var filter = new CommonFileDialogFilter("exe", Strings.Settings_Executables);
                     _dialogService.ShowFileBrowserDialog(filter, CurrentPreferences.MiscExternalPlayer,
                         ChooseExternalPlayerCallback);
                 }
@@ -490,7 +500,7 @@ namespace TwitchLeecher.Gui.ViewModels
             try
             {
                 MessageBoxResult result = await _dialogService.ShowMessageBox(
-                    "Undo current changes and reload last saved preferences?", "Undo", MessageBoxButton.YesNo,
+                    Strings.Settings_UndoQuestion, Strings.Settings_Undo, MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
@@ -509,7 +519,7 @@ namespace TwitchLeecher.Gui.ViewModels
         {
             try
             {
-                MessageBoxResult result = await _dialogService.ShowMessageBox("Load default preferences?", "Defaults",
+                MessageBoxResult result = await _dialogService.ShowMessageBox(Strings.Settings_DefaultsQuestion, Strings.Settings_Defaults,
                     MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
@@ -537,7 +547,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (CurrentPreferences.HasErrors)
                 {
-                    AddError(currentProperty, "Invalid Preferences!");
+                    AddError(currentProperty, Strings.Settings_Invalid);
                 }
             }
         }

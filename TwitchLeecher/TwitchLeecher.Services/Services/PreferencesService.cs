@@ -28,6 +28,7 @@ namespace TwitchLeecher.Services.Services
         private const string APP_EL = "Application";
 
         private const string APP_THEME = "Theme";
+        private const string APP_LANGUAGE_EL = "Language";
         private const string APP_CHECKFORUPDATES_EL = "CheckForUpdates";
         private const string APP_SHOWDONATIONBUTTON_EL = "ShowDonationButton";
         private const string APP_MINIMISETOTRAY_EL = "MinimiseToTray";
@@ -119,6 +120,9 @@ namespace TwitchLeecher.Services.Services
 
         public IEnumerable<string> AvailableThemes => new[] { "Original", "New", "Coyote" };
 
+        // one per Languages/Strings.<code>.resx, plus English
+        public IEnumerable<string> AvailableLanguages => new[] { "en", "de", "es", "fr", "pt-BR" };
+
         #endregion Properties
 
         #region Methods
@@ -156,6 +160,9 @@ namespace TwitchLeecher.Services.Services
                 XElement themeEl = new XElement(APP_THEME);
                 themeEl.SetValue(preferences.Theme);
                 appEl.Add(themeEl);
+
+                // empty = the system's language; saved too, because without the element it is English
+                appEl.Add(new XElement(APP_LANGUAGE_EL, preferences.Language));
 
                 XElement appShowDonationButtonEl = new XElement(APP_SHOWDONATIONBUTTON_EL);
                 appShowDonationButtonEl.SetValue(preferences.AppShowDonationButton);
@@ -379,6 +386,15 @@ namespace TwitchLeecher.Services.Services
                     if (AvailableThemes.Contains(theme))
                     {
                         preferences.Theme = theme;
+                    }
+                });
+                Read(appEl, APP_LANGUAGE_EL, el =>
+                {
+                    string language = el.Value;
+
+                    if (language.Length == 0 || AvailableLanguages.Contains(language))
+                    {
+                        preferences.Language = language;
                     }
                 });
 
