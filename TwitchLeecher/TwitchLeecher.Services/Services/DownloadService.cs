@@ -31,6 +31,7 @@ namespace TwitchLeecher.Services.Services
         // milliseconds; was 2ms, which kept a core busy polling the queue even when idle
         private const int TIMER_INTERVALL = 1000;
         private const int DOWNLOAD_RETRIES = 3;
+        private const double MIN_START_CHUNK_SECONDS = 0.2;
         private const int DOWNLOAD_RETRY_TIME = 5;
 
         private const string QUEUE_FILE = "downloads.json";
@@ -724,14 +725,15 @@ namespace TwitchLeecher.Services.Services
                 {
                     double partLength = part.Length;
 
-                    if (lengthSum + partLength < start)
+                    // ffmpeg keeps the whole chunk when the start is at the very end of it, so that one goes too
+                    if (lengthSum + partLength <= start + MIN_START_CHUNK_SECONDS)
                     {
                         lengthSum += partLength;
                         deleteStart.Add(part);
                     }
                     else
                     {
-                        start = Math.Round(start - lengthSum, 3);
+                        start = Math.Round(Math.Max(0, start - lengthSum), 3);
                         break;
                     }
                 }
