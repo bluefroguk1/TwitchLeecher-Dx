@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using TwitchLeecher.Core.Constants;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Gui.Types;
 
 namespace TwitchLeecher.Gui.Views
@@ -136,7 +137,7 @@ namespace TwitchLeecher.Gui.Views
 
                 if (_subOnly)
                 {
-                    Title = "Enabling sub-only downloads...";
+                    Title = Strings.Auth_EnablingSubOnly;
                     _cookieTimer.Start();
                     return true;
                 }
@@ -169,7 +170,7 @@ namespace TwitchLeecher.Gui.Views
                 {
                     // The OAuth login may not set the website cookie; www.twitch.tv sets it for the signed-in session.
                     _visitedTwitchHome = true;
-                    Title = "Enabling sub-only downloads... (sign in to Twitch here if asked)";
+                    Title = Strings.Auth_EnablingSubOnlySignIn;
                     WebView.Navigate(TwitchHome);
                 }
             }

@@ -2,6 +2,7 @@
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Services.Interfaces;
@@ -274,20 +275,14 @@ namespace TwitchLeecher.Gui.ViewModels
 
         private static string Describe(SearchParameters s)
         {
-            string type = s.VideoType switch
-            {
-                VideoType.Highlight => "Highlights",
-                VideoType.Upload => "Uploads",
-                VideoType.Clip => "Clips",
-                _ => "Broadcasts"
-            };
+            string type = s.VideoType.GetText();
 
             return s.SearchType switch
             {
                 SearchType.Channel => s.Channel + " \u00B7 " + type,
-                SearchType.Favorites => "\u2605 Favourites \u00B7 " + type,
-                SearchType.Urls => CountLines(s.Urls) + " link(s)",
-                _ => CountLines(s.Ids) + " ID(s)"
+                SearchType.Favorites => "\u2605 " + Strings.Search_Favourites + " \u00B7 " + type,
+                SearchType.Urls => string.Format(Strings.Search_LinkCount, CountLines(s.Urls)),
+                _ => string.Format(Strings.Search_IdCount, CountLines(s.Ids))
             };
         }
 
@@ -431,14 +426,14 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 if (!await Task.Run(() => _apiService.ChannelExists(channel)))
                 {
-                    error = "The specified channel does not exist on Twitch!";
+                    error = Strings.Error_ChannelMissing;
                 }
             }
             catch (HttpRequestException ex)
             {
                 error = ex.StatusCode == null
-                    ? "Couldn't reach Twitch. Check your internet connection and try again."
-                    : "Twitch answered with an error (" + (int)ex.StatusCode + "). Please try again later.";
+                    ? Strings.Error_TwitchUnreachable
+                    : string.Format(Strings.Error_TwitchStatus, (int)ex.StatusCode);
             }
             finally
             {
@@ -449,7 +444,7 @@ namespace TwitchLeecher.Gui.ViewModels
             if (error != null)
             {
                 SearchParams.AddError(nameof(SearchParams.Channel), error);
-                AddError(nameof(SearchParams), "Invalid Search Parameters!");
+                AddError(nameof(SearchParams), Strings.Error_SearchParameters);
             }
         }
 
@@ -491,7 +486,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (SearchParams.HasErrors)
                 {
-                    AddError(currentProperty, "Invalid Search Parameters!");
+                    AddError(currentProperty, Strings.Error_SearchParameters);
                 }
             }
         }

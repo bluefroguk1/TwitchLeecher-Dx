@@ -1,4 +1,5 @@
 ﻿using System;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Core.Models
 {
@@ -139,7 +140,7 @@ namespace TwitchLeecher.Core.Models
 
         public override string ToString()
         {
-            return DisplayString;
+            return IsAudioOnly ? Strings.Quality_AudioOnly : DisplayString;
         }
 
         #endregion Methods

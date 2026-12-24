@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:TwitchLeecher.Gui.ViewModels"
@@ -36,21 +37,21 @@
             </Grid>
             <Border Grid.Row="2" Margin="0,18,0,0">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Margin="0,0,3,0" Command="{Binding YesCommand}" Width="80"
+                    <Button Margin="0,0,3,0" Command="{Binding YesCommand}" MinWidth="80"
                             IsVisible="{Binding YesButtonVisible}">
-                        <TextBlock Text="Yes" />
+                        <TextBlock Text="{x:Static lang:Strings.MessageBox_Yes}" />
                     </Button>
-                    <Button Margin="3,0,3,0" Command="{Binding NoCommand}" Width="80"
+                    <Button Margin="3,0,3,0" Command="{Binding NoCommand}" MinWidth="80"
                             IsVisible="{Binding NoButtonVisible}">
-                        <TextBlock Text="No" />
+                        <TextBlock Text="{x:Static lang:Strings.MessageBox_No}" />
                     </Button>
-                    <Button Margin="3,0,3,0" Command="{Binding OkCommand}" Width="80"
+                    <Button Margin="3,0,3,0" Command="{Binding OkCommand}" MinWidth="80"
                             IsVisible="{Binding OkButtonVisible}">
-                        <TextBlock Text="Ok" />
+                        <TextBlock Text="{x:Static lang:Strings.MessageBox_Ok}" />
                     </Button>
-                    <Button Margin="3,0,0,0" Command="{Binding CancelCommand}" Width="80"
+                    <Button Margin="3,0,0,0" Command="{Binding CancelCommand}" MinWidth="80"
                             IsVisible="{Binding CancelButtonVisible}">
-                        <TextBlock Text="Cancel" />
+                        <TextBlock Text="{x:Static lang:Strings.Common_Cancel}" />
                     </Button>
                 </StackPanel>
             </Border>

@@ -4,6 +4,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TwitchLeecher.Core.Constants;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Services.Interfaces;
 using TwitchLeecher.Shared.Events;
 using TwitchLeecher.Shared.Extensions;
@@ -57,7 +58,7 @@ namespace TwitchLeecher.Services.Services
 
                             if (!string.Equals(receivedCode, code, StringComparison.Ordinal))
                             {
-                                await Respond(context, 403, "This sign-in link has expired. Please start the sign-in again from Twitch Leecher.");
+                                await Respond(context, 403, Strings.Auth_LinkExpired);
                                 continue;
                             }
 
@@ -66,7 +67,7 @@ namespace TwitchLeecher.Services.Services
                             if (!await IsAccepted(query[subOnly ? "sub_token" : "access_token"], subOnly))
                             {
                                 // keep listening, so the same link or script can be tried again
-                                await Respond(context, 200, Page("Sign-in failed", "Twitch could not confirm the sign-in. Please try again from Twitch Leecher."),
+                                await Respond(context, 200, Page(Strings.Auth_Failed, Strings.Auth_NotConfirmed),
                                     "text/html; charset=utf-8");
                                 continue;
                             }
@@ -74,7 +75,7 @@ namespace TwitchLeecher.Services.Services
                             try
                             {
                                 // window.close() is usually blocked for tabs the app opened, so the page must read fine when it stays open
-                                await Respond(context, 200, Page("Signed in to Twitch Leecher", "You can close this tab<script>window.close()</script>"),
+                                await Respond(context, 200, Page(Strings.Auth_SignedIn, Strings.Auth_CloseTab + "<script>window.close()</script>"),
                                     "text/html; charset=utf-8");
                             }
                             catch (Exception)
@@ -126,7 +127,7 @@ namespace TwitchLeecher.Services.Services
         }
 
         private static string Page(string title, string text) =>
-            "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Twitch Leecher</title>" +
+            "<!doctype html><html lang=\"" + Strings.Common_LanguageCode + "\"><head><meta charset=\"utf-8\"><title>Twitch Leecher</title>" +
             "<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;" +
             "font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#18181b;color:#efeff1}" +
             ".card{text-align:center;padding:40px 48px;border-radius:12px;background:#1f1f23;border-top:4px solid #9146FF}" +

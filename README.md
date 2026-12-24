@@ -93,6 +93,11 @@ dotnet publish TwitchLeecher/TwitchLeecher/TwitchLeecher.csproj -c Release -r wi
 - The command-line tool is built the same way from `TwitchLeecher/TwitchLeecher.Cli/TwitchLeecher.Cli.csproj`.
 - Every push is built for Windows and Linux by GitHub Actions.
 
+## Translations
+The texts are in [`TwitchLeecher/TwitchLeecher.Core/Languages`](TwitchLeecher/TwitchLeecher.Core/Languages): English in `Strings.resx`, German in `Strings.de.resx`.
+
+To add a language, copy `Strings.resx` to e.g. `Strings.fr.resx`, translate the values (keep `{0}` and the other placeholders), and add the code (`fr`) to `AvailableLanguages` in `PreferencesService.cs`. A text that is missing shows in English. Log files and the command-line tool are always in English.
+
 ## Support & Issues
 
 If you have any problem or wish a feature for Twitch Leecher-DX, feel free to open an issue on this page!

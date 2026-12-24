@@ -3,6 +3,7 @@ using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Gui.Views;
 
@@ -24,7 +25,7 @@ public partial class WhatsNewWindow : Window
     {
         _running = running;
         InitializeComponent();
-        Heading.Text = "What's new in " + running.Major + "." + running.Minor;
+        Heading.Text = string.Format(Strings.WhatsNew_Heading, running.Major + "." + running.Minor);
         // placed by hand: with SizeToContent the built-in CenterOwner works from the size before layout
         Opened += (_, _) =>
         {

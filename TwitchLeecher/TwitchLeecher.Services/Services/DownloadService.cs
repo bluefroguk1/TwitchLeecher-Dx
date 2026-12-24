@@ -14,6 +14,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TwitchLeecher.Core.Enums;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
 using TwitchLeecher.Shared.Events;
@@ -230,7 +231,7 @@ namespace TwitchLeecher.Services.Services
 
                         Task<IEnumerable<string>> downloadVideoTask = new Task<IEnumerable<string>>(() =>
                         {
-                            setStatus("Initializing");
+                            setStatus(Strings.Status_Initializing);
 
                             // A paused download keeps its temp folder with the chunks already fetched.
                             bool resuming = Directory.Exists(tempDir);
@@ -310,7 +311,7 @@ namespace TwitchLeecher.Services.Services
 
                             if (!_processingGate.Wait(0))
                             {
-                                setStatus("Waiting for the video before it");
+                                setStatus(Strings.Status_WaitingForVideo);
                                 setIsIndeterminate(true);
                                 _processingGate.Wait(cancellationToken);
                             }
@@ -624,17 +625,17 @@ namespace TwitchLeecher.Services.Services
         {
             switch (stage)
             {
-                case DownloadStage.VodAccess: return "Couldn't get VOD access";
-                case DownloadStage.TempFolder: return "Couldn't create the temp folder";
-                case DownloadStage.Playlist: return "Couldn't load the playlist";
-                case DownloadStage.DiskSpace: return "Not enough disk space";
-                case DownloadStage.Chunks: return "Network error";
-                case DownloadStage.OutputFolder: return "Couldn't create the output folder";
-                case DownloadStage.Conversion: return "Conversion failed";
-                case DownloadStage.ConversionKeptTs: return "Conversion failed; kept .ts";
-                case DownloadStage.Joining: return "Joining chunks failed";
-                case DownloadStage.Finishing: return "Couldn't finish the video";
-                default: return "Couldn't start the download";
+                case DownloadStage.VodAccess: return Strings.Failure_VodAccess;
+                case DownloadStage.TempFolder: return Strings.Failure_TempFolder;
+                case DownloadStage.Playlist: return Strings.Failure_Playlist;
+                case DownloadStage.DiskSpace: return Strings.Failure_DiskSpace;
+                case DownloadStage.Chunks: return Strings.Failure_Network;
+                case DownloadStage.OutputFolder: return Strings.Failure_OutputFolder;
+                case DownloadStage.Conversion: return Strings.Failure_Conversion;
+                case DownloadStage.ConversionKeptTs: return Strings.Failure_ConversionKeptTs;
+                case DownloadStage.Joining: return Strings.Failure_Joining;
+                case DownloadStage.Finishing: return Strings.Failure_Finishing;
+                default: return Strings.Failure_Start;
             }
         }
 
@@ -644,12 +645,12 @@ namespace TwitchLeecher.Services.Services
 
             if (inner is IOException && !(inner is FileNotFoundException))
             {
-                return "Disk error: " + inner.Message;
+                return string.Format(Strings.Failure_Disk, inner.Message);
             }
 
             if (inner is HttpRequestException && stage != DownloadStage.Chunks)
             {
-                return GetFailureText(stage) + " (network error)";
+                return string.Format(Strings.Failure_WithNetwork, GetFailureText(stage));
             }
 
             return GetFailureText(stage);
@@ -813,7 +814,7 @@ namespace TwitchLeecher.Services.Services
             log(Environment.NewLine + "Number of video chunks to download: " + partsCount);
             log(Environment.NewLine + "Maximum connection count: " + maxConnectionCount);
 
-            setStatus("Downloading");
+            setStatus(Strings.Status_Downloading);
 
             if (vodPlaylist.InitSegment != null && !File.Exists(vodPlaylist.InitSegment.LocalFile))
             {
@@ -979,7 +980,7 @@ namespace TwitchLeecher.Services.Services
         private void DownloadClip(Action<string> log, Action<string> setStatus, Action<bool> setIsIndeterminate,
             DownloadParameters downloadParams, string outputFile, CancellationToken cancellationToken)
         {
-            setStatus("Downloading");
+            setStatus(Strings.Status_Downloading);
             setIsIndeterminate(true);
 
             log(Environment.NewLine + Environment.NewLine + "Retrieving clip download URL...");
@@ -1029,7 +1030,7 @@ namespace TwitchLeecher.Services.Services
             string chatFile = Path.ChangeExtension(outputFile,
                 format == ChatFormat.Json ? ".chat.json" : html ? ".chat.html" : ".chat.txt");
 
-            setStatus("Saving Chat");
+            setStatus(Strings.Status_SavingChat);
             setIsIndeterminate(false);
             setProgress(0);
             log(Environment.NewLine + Environment.NewLine + "Downloading chat to '" + chatFile + "'...");
@@ -1096,7 +1097,7 @@ namespace TwitchLeecher.Services.Services
         {
             string srtFile = Path.ChangeExtension(outputFile, ".srt");
 
-            setStatus("Saving Subtitles");
+            setStatus(Strings.Status_SavingSubtitles);
             setIsIndeterminate(true);
             log(Environment.NewLine + Environment.NewLine + "Saving subtitles to '" + srtFile + "'...");
 
@@ -1376,7 +1377,7 @@ namespace TwitchLeecher.Services.Services
             if (problem != null && converting.Count > 0)
             {
                 log(Environment.NewLine + "Waiting until the video before it is finished and its temporary files are gone.");
-                setStatus("Waiting for disk space");
+                setStatus(Strings.Status_WaitingForSpace);
 
                 Task.WaitAll(converting.Select(d => _downloadTasks.TryGetValue(d.Id, out DownloadTask t) ? t.ContinueTask : Task.CompletedTask)
                     .ToArray(), cancellationToken);
@@ -1511,7 +1512,7 @@ namespace TwitchLeecher.Services.Services
                         download.ResetTransfer();
                         download.SetProgress(0);
                         download.SetDownloadState(DownloadState.Queued);
-                        download.SetStatus("Initializing");
+                        download.SetStatus(Strings.Status_Initializing);
                         SaveQueue();
                     }
                 }
@@ -1559,7 +1560,7 @@ namespace TwitchLeecher.Services.Services
                 {
                     // The continuation sees PauseRequested and parks the item as Paused, keeping its chunks.
                     download.PauseRequested = true;
-                    download.SetStatus("Pausing");
+                    download.SetStatus(Strings.Downloads_Pausing);
                     downloadTask.CancellationTokenSource.Cancel();
                 }
             }

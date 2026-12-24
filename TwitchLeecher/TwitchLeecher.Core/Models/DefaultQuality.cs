@@ -13,17 +13,15 @@ namespace TwitchLeecher.Core.Models
 
         #endregion Static Fields
 
+        // read each time: the list is static and may be built before the language is set
+        private readonly Func<string> _displayString;
+
         #region Constructors
 
-        public DefaultQuality(int resolution, string displayString)
+        public DefaultQuality(int resolution, Func<string> displayString)
         {
-            if (string.IsNullOrWhiteSpace(displayString))
-            {
-                throw new ArgumentNullException(nameof(displayString));
-            }
-
             VerticalResolution = resolution;
-            DisplayString = displayString;
+            _displayString = displayString ?? throw new ArgumentNullException(nameof(displayString));
             IsSource = resolution == SOURCE_RES;
             IsAudioOnly = resolution == AUDIO_ONLY_RES;
         }
@@ -34,7 +32,7 @@ namespace TwitchLeecher.Core.Models
 
         public int VerticalResolution { get; }
 
-        public string DisplayString { get; }
+        public string DisplayString => _displayString();
 
         public bool IsSource { get; }
 

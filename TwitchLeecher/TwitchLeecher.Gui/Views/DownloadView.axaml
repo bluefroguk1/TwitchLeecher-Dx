@@ -3,6 +3,7 @@
              x:Name="control"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
              xmlns:viewModels="clr-namespace:TwitchLeecher.Gui.ViewModels"
              xmlns:controls="clr-namespace:TwitchLeecher.Gui.Controls"
              x:DataType="viewModels:DownloadViewModel">
@@ -125,11 +126,11 @@
                 <!-- Footer: Cancel, Download -->
                 <Border DockPanel.Dock="Bottom" Padding="20,14" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                        <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
-                        <Button Classes="primary" Command="{Binding DownloadCommand}" AutomationProperties.Name="Download">
+                        <Button Content="{x:Static lang:Strings.Common_Cancel}" Command="{Binding CancelCommand}" IsCancel="True" />
+                        <Button Classes="primary" Command="{Binding DownloadCommand}" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_Download}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <avalonia:Icon Value="fa-solid fa-download" />
-                                <TextBlock Text="Download" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static lang:Strings.DownloadDialog_Download}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -139,8 +140,8 @@
                     <!-- Quality | Save to -->
                     <Grid ColumnDefinitions="*,12,*">
                         <StackPanel Grid.Column="0">
-                            <TextBlock Classes="label" Text="QUALITY" />
-                            <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="Quality"
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.DownloadDialog_QualityLabel}" />
+                            <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_Quality}"
                                       ItemsSource="{Binding DownloadParams.Qualities}"
                                       SelectedItem="{Binding DownloadParams.SelectedQuality}">
                                 <ComboBox.ItemTemplate>
@@ -151,32 +152,32 @@
                             </ComboBox>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Classes="label" Text="SAVE TO" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.DownloadDialog_SaveToLabel}" />
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="10,0" FontSize="13"
-                                        Content="Change" Command="{Binding ChooseCommand}" />
+                                        Content="{x:Static lang:Strings.DownloadDialog_Change}" Command="{Binding ChooseCommand}" />
                                 <TextBox Text="{Binding DownloadParams.Folder, Mode=OneWay}" IsReadOnly="True"
-                                         AutomationProperties.Name="Save to" />
+                                         AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_SaveTo}" />
                             </DockPanel>
                         </StackPanel>
                     </Grid>
 
                     <!-- File name, always editable, with reset to template -->
                     <StackPanel>
-                        <TextBlock Classes="label" Text="FILE NAME" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.DownloadDialog_FileNameLabel}" />
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Margin="6,0,0,0" Width="36" Padding="0"
                                     HorizontalContentAlignment="Center" Content="↺"
                                     Command="{Binding ResetFilenameCommand}"
-                                    ToolTip.Tip="Reset to the file name template from Settings"
-                                    AutomationProperties.Name="Reset file name to template" />
-                            <TextBox Text="{Binding DownloadParams.Filename}" AutomationProperties.Name="File name" />
+                                    ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_ResetToTheFileNameTip}"
+                                    AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_ResetFileNameToTemplate}" />
+                            <TextBox Text="{Binding DownloadParams.Filename}" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_FileName}" />
                         </DockPanel>
                     </StackPanel>
 
                     <!-- Part to download (needs conversion; never for clips) -->
                     <StackPanel Spacing="8" IsVisible="{Binding DownloadParams.CanCrop}">
-                        <TextBlock Classes="label" Text="PART TO DOWNLOAD" Margin="0" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.DownloadDialog_PartToDownloadLabel}" Margin="0" />
 
                         <Grid ColumnDefinitions="*,10,*" IsVisible="{Binding ShowPreviewArea}">
                             <Border Grid.Column="0" Height="140" CornerRadius="6" BorderBrush="{DynamicResource AccentBrush}"
@@ -185,7 +186,7 @@
                                     <Border Classes="skeleton" IsVisible="{Binding PreviewsLoading}" />
                                     <Image Source="{Binding StartPreview}" Stretch="UniformToFill" />
                                     <Border Classes="timecode" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                        <TextBlock Text="START" FontSize="12" FontWeight="Bold" />
+                                        <TextBlock Text="{x:Static lang:Strings.DownloadDialog_StartLabel}" FontSize="12" FontWeight="Bold" />
                                     </Border>
                                     <Border Classes="timecode" HorizontalAlignment="Right" VerticalAlignment="Bottom">
                                         <TextBlock Text="{Binding RangeStartText}" FontSize="12" />
@@ -198,7 +199,7 @@
                                     <Border Classes="skeleton" IsVisible="{Binding PreviewsLoading}" />
                                     <Image Source="{Binding EndPreview}" Stretch="UniformToFill" />
                                     <Border Classes="timecode" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                        <TextBlock Text="END" FontSize="12" FontWeight="Bold" />
+                                        <TextBlock Text="{x:Static lang:Strings.DownloadDialog_EndLabel}" FontSize="12" FontWeight="Bold" />
                                     </Border>
                                     <Border Classes="timecode" HorizontalAlignment="Right" VerticalAlignment="Bottom">
                                         <TextBlock Text="{Binding RangeEndText}" FontSize="12" />
@@ -208,7 +209,7 @@
                         </Grid>
 
                         <controls:RangeStrip Height="44" Cursor="SizeWestEast"
-                                             AutomationProperties.Name="Part to download"
+                                             AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_PartToDownload}"
                                              TrackBrush="{DynamicResource InputBackgroundBrush}"
                                              AccentBrush="{DynamicResource AccentBrush}"
                                              GapBrush="{DynamicResource CardBackgroundBrush}"
@@ -220,17 +221,17 @@
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="13"
                                        FontWeight="SemiBold" Text="{Binding RangeSummary}"
-                                       ToolTip.Tip="Estimated size, based on the quality's advertised bitrate. The real file can differ." />
+                                       ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_EstimatedSizeBasedOnTheTip}" />
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="From" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+                                <TextBlock Text="{x:Static lang:Strings.DownloadDialog_From}" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
                                 <TextBox Width="90" MinHeight="32" Padding="0" HorizontalContentAlignment="Center" MaxLength="8"
                                          TextInput="TimeBox_TextInput"
-                                         Text="{Binding RangeStartText, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="From" />
-                                <TextBlock Text="to" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+                                         Text="{Binding RangeStartText, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_From}" />
+                                <TextBlock Text="{x:Static lang:Strings.DownloadDialog_To}" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
                                 <TextBox Width="90" MinHeight="32" Padding="0" HorizontalContentAlignment="Center" MaxLength="8"
                                          TextInput="TimeBox_TextInput"
-                                         Text="{Binding RangeEndText, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="To" />
-                                <Button Classes="link" Content="Whole video" VerticalAlignment="Center"
+                                         Text="{Binding RangeEndText, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_To2}" />
+                                <Button Classes="link" Content="{x:Static lang:Strings.DownloadDialog_WholeVideo}" VerticalAlignment="Center"
                                         Command="{Binding WholeVideoCommand}" />
                             </StackPanel>
                         </DockPanel>
@@ -248,45 +249,45 @@
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Left" Text="⚠" Foreground="{DynamicResource WarningBrush}" Margin="0,0,8,0"
                                        VerticalAlignment="Center" />
-                            <Button DockPanel.Dock="Right" Classes="link" Content="What does this mean?"
+                            <Button DockPanel.Dock="Right" Classes="link" Content="{x:Static lang:Strings.DownloadDialog_WhatDoesThisMean}"
                                     VerticalAlignment="Center">
                                 <Button.Flyout>
                                     <Flyout Placement="BottomEdgeAlignedRight">
                                         <TextBlock MaxWidth="320" TextWrapping="Wrap" FontSize="13"
-                                                   Text="Twitch silenced these parts, usually because of copyrighted music. The download works, but those parts have no sound. If conversion fails or the audio is wrong, turn off conversion in Settings and download again." />
+                                                   Text="{x:Static lang:Strings.DownloadDialog_TwitchSilencedThesePartsUsually}" />
                                     </Flyout>
                                 </Button.Flyout>
                             </Button>
-                            <TextBlock Text="Some parts of this video are muted by Twitch." FontSize="13"
+                            <TextBlock Text="{x:Static lang:Strings.DownloadDialog_SomePartsOfThisVideo}" FontSize="13"
                                        VerticalAlignment="Center" TextWrapping="Wrap" />
                         </DockPanel>
                     </Border>
 
                     <!-- Extras -->
                     <StackPanel Spacing="8">
-                        <TextBlock Classes="label" Text="EXTRAS" Margin="0" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.DownloadDialog_ExtrasLabel}" Margin="0" />
                         <!-- clips have no chat replay -->
                         <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding !DownloadParams.Video.IsClip}">
-                            <CheckBox Content="Save chat" IsChecked="{Binding DownloadParams.DownloadChat}"
+                            <CheckBox Content="{x:Static lang:Strings.DownloadDialog_SaveChat}" IsChecked="{Binding DownloadParams.DownloadChat}"
                                       VerticalAlignment="Center"
-                                      ToolTip.Tip="Saves the chat next to the video, matching the part you download." />
+                                      ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_SavesTheChatNextToTip}" />
                             <ComboBox SelectedIndex="{Binding ChatFormatIndex}" IsEnabled="{Binding DownloadParams.DownloadChat}"
-                                      MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="Chat format"
-                                      ToolTip.Tip="Text: timestamped lines. HTML: names in chat colours with emotes. Offline HTML also embeds the emote images.">
-                                <ComboBoxItem Content="as text" />
-                                <ComboBoxItem Content="as HTML with emotes" />
-                                <ComboBoxItem Content="as HTML (works offline)" />
-                                <ComboBoxItem Content="as JSON (for other tools)" />
+                                      MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_ChatFormat}"
+                                      ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_TextTimestampedLinesHTMLNamesTip}">
+                                <ComboBoxItem Content="{x:Static lang:Strings.DownloadDialog_AsText}" />
+                                <ComboBoxItem Content="{x:Static lang:Strings.DownloadDialog_AsHTMLWithEmotes}" />
+                                <ComboBoxItem Content="{x:Static lang:Strings.DownloadDialog_AsHTMLWorksOffline}" />
+                                <ComboBoxItem Content="{x:Static lang:Strings.DownloadDialog_AsJSONForOtherTools}" />
                             </ComboBox>
                         </StackPanel>
-                        <CheckBox Content="Save subtitles" IsChecked="{Binding DownloadParams.SaveSubtitles}"
+                        <CheckBox Content="{x:Static lang:Strings.DownloadDialog_SaveSubtitles}" IsChecked="{Binding DownloadParams.SaveSubtitles}"
                                   IsVisible="{Binding DownloadParams.CanSaveSubtitles}"
-                                  ToolTip.Tip="Saves the streamer's closed captions as an .srt file next to the video. Most streams have none; the download then ends with a note." />
-                        <CheckBox Content="Save video details" IsChecked="{Binding DownloadParams.SaveVodInfo}"
-                                  ToolTip.Tip="Saves title, channel, id, link, date, length and quality in a small file next to the video." />
-                        <CheckBox Content="Compress after download" IsChecked="{Binding CompressDownload}"
+                                  ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_SavesTheStreamersClosedCaptionsTip}" />
+                        <CheckBox Content="{x:Static lang:Strings.DownloadDialog_SaveVideoDetails}" IsChecked="{Binding DownloadParams.SaveVodInfo}"
+                                  ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_SavesTitleChannelIdLinkTip}" />
+                        <CheckBox Content="{x:Static lang:Strings.DownloadDialog_CompressAfterDownload}" IsChecked="{Binding CompressDownload}"
                                   IsVisible="{Binding DownloadParams.CanCompress}"
-                                  ToolTip.Tip="Re-encodes the finished video to make it smaller (takes a while). The level is set in Settings > Download." />
+                                  ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_ReEncodesTheFinishedVideoTip}" />
                     </StackPanel>
                 </StackPanel>
             </DockPanel>

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
 using TwitchLeecher.Shared.Extensions;
 using TwitchLeecher.Shared.Notification;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Core.Models
 {
@@ -117,14 +118,14 @@ namespace TwitchLeecher.Core.Models
                 string views = Views >= 1_000_000 ? (Views / 1_000_000.0).ToString("0.#") + "M"
                     : Views >= 1_000 ? (Views / 1_000.0).ToString("0.#") + "K"
                     : Views.ToString();
-                string meta = RecordedDate.ToString("d MMM") + " · " + views + " views";
+                string meta = RecordedDate.ToString("d MMM") + " · " + string.Format(Strings.Video_Views, views);
 
                 if (IsClip && !string.IsNullOrWhiteSpace(ClipCreator))
                 {
-                    meta = "Clip by " + ClipCreator + " · " + meta;
+                    meta = string.Format(Strings.Video_ClipBy, ClipCreator) + " · " + meta;
                 }
 
-                return Muted ? meta + " · muted parts" : meta;
+                return Muted ? meta + " · " + Strings.Video_MutedParts : meta;
             }
         }
 

@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 
 namespace TwitchLeecher.Core.Models
 {
@@ -91,22 +92,10 @@ namespace TwitchLeecher.Core.Models
         }
 
         [JsonIgnore]
-        public string TypeName
-        {
-            get
-            {
-                switch (VideoType)
-                {
-                    case VideoType.Clip: return "Clips";
-                    case VideoType.Highlight: return "Highlights";
-                    case VideoType.Upload: return "Uploads";
-                    default: return "Broadcasts";
-                }
-            }
-        }
+        public string TypeName => VideoType.GetText();
 
         [JsonIgnore]
-        public string Label => (string.IsNullOrEmpty(Channel) ? "New search" : Channel) + " · " + TypeName;
+        public string Label => (string.IsNullOrEmpty(Channel) ? Strings.Common_NewSearch : Channel) + " · " + TypeName;
 
         // Names the search in the log file, which is read back to find its latest result: never translate it.
         [JsonIgnore]
@@ -124,10 +113,10 @@ namespace TwitchLeecher.Core.Models
 
                 if (quality == null)
                 {
-                    return "Default quality";
+                    return Strings.Quality_Default;
                 }
 
-                return quality.IsSource ? "Source quality" : quality.DisplayString;
+                return quality.IsSource ? Strings.Quality_SourceLong : quality.DisplayString;
             }
         }
 
@@ -138,7 +127,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (IsClip)
                 {
-                    yield return "≥ " + MinViews + " views";
+                    yield return string.Format(Strings.Watched_MinViewsTag, MinViews);
                 }
 
                 yield return QualityName;

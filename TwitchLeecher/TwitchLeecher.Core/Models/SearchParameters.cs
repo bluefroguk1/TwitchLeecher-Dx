@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Xml.Linq;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Shared.Notification;
 
 namespace TwitchLeecher.Core.Models
@@ -124,7 +125,7 @@ namespace TwitchLeecher.Core.Models
             {
                 if (_searchType == Enums.SearchType.Channel && string.IsNullOrWhiteSpace(_channel))
                 {
-                    AddError(currentProperty, "Please specify a channel name!");
+                    AddError(currentProperty, Strings.Error_ChannelName);
                 }
             }
 
@@ -139,7 +140,7 @@ namespace TwitchLeecher.Core.Models
                 {
                     if (!_loadFrom.HasValue)
                     {
-                        AddError(currentProperty, "Please specify a date!");
+                        AddError(currentProperty, Strings.Error_Date);
                     }
                     else
                     {
@@ -149,13 +150,13 @@ namespace TwitchLeecher.Core.Models
                         {
                             AddError(
                                 currentProperty,
-                                "Date has to be greater than '" + minimum.ToShortDateString() + "'!"
+                                string.Format(Strings.Error_DateAfter, minimum.ToShortDateString())
                             );
                         }
 
                         if (_loadFrom.Value.Date > DateTime.Now.Date)
                         {
-                            AddError(currentProperty, "Date cannot be greater than today!");
+                            AddError(currentProperty, Strings.Error_DateFuture);
                         }
                     }
                 }
@@ -172,22 +173,20 @@ namespace TwitchLeecher.Core.Models
                 {
                     if (!_loadTo.HasValue)
                     {
-                        AddError(currentProperty, "Please specify a date!");
+                        AddError(currentProperty, Strings.Error_Date);
                     }
                     else
                     {
                         if (_loadTo.Value.Date > DateTime.Now.Date)
                         {
-                            AddError(currentProperty, "Date cannot be greater than today!");
+                            AddError(currentProperty, Strings.Error_DateFuture);
                         }
 
                         if (_loadFrom.HasValue && _loadFrom.Value.Date > _loadTo.Value.Date)
                         {
                             AddError(
                                 currentProperty,
-                                "Date has to be greater than '"
-                                    + _loadFrom.Value.ToShortDateString()
-                                    + "'!"
+                                string.Format(Strings.Error_DateAfter, _loadFrom.Value.ToShortDateString())
                             );
                         }
                     }
@@ -205,7 +204,7 @@ namespace TwitchLeecher.Core.Models
                 {
                     if (_loadLastVods < 1 || _loadLastVods > 999)
                     {
-                        AddError(currentProperty, "Value has to be between 1 and 999!");
+                        AddError(currentProperty, Strings.Error_Between1And999);
                     }
                 }
             }
@@ -218,13 +217,13 @@ namespace TwitchLeecher.Core.Models
                 {
                     if (string.IsNullOrWhiteSpace(_urls))
                     {
-                        AddError(currentProperty, "Please specify one or more Twitch video urls!");
+                        AddError(currentProperty, Strings.Error_Urls);
                     }
                     else
                     {
                         void AddUrlError()
                         {
-                            AddError(currentProperty, "One or more urls are invalid!");
+                            AddError(currentProperty, Strings.Error_UrlsInvalid);
                         }
 
                         string[] urls = _urls.Split(
@@ -303,7 +302,7 @@ namespace TwitchLeecher.Core.Models
                 {
                     if (string.IsNullOrWhiteSpace(_ids))
                     {
-                        AddError(currentProperty, "Please specify one or more Twitch video IDs!");
+                        AddError(currentProperty, Strings.Error_Ids);
                     }
                     else
                     {
@@ -318,7 +317,7 @@ namespace TwitchLeecher.Core.Models
                             {
                                 if (!ulong.TryParse(id, out ulong idInt) || idInt <= 0)
                                 {
-                                    AddError(currentProperty, "One or more IDs are invalid!");
+                                    AddError(currentProperty, Strings.Error_IdsInvalid);
                                     break;
                                 }
                             }

@@ -2,6 +2,7 @@
 using System.Windows.Input;
 using Avalonia.Threading;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
@@ -92,7 +93,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
         // "Default quality", then the same list as Settings > Download.
         public List<string> QualityOptions { get; } =
-            new[] { "Default quality" }.Concat(Preferences.DefaultQualities.Select(q => q.DisplayString)).ToList();
+            new[] { Strings.Quality_Default }.Concat(Preferences.DefaultQualities.Select(q => q.DisplayString)).ToList();
 
         public string StatusText
         {
@@ -128,7 +129,7 @@ namespace TwitchLeecher.Gui.ViewModels
             }
 
             MessageBoxResult answer = await _dialogService.ShowMessageBox(
-                "Stop watching " + search.Label + "?", "Remove watched search",
+                string.Format(Strings.Watched_StopQuestion, search.Label), Strings.Watched_RemoveWatchedSearchTip,
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
 
             if (answer == MessageBoxResult.Yes)
@@ -146,7 +147,7 @@ namespace TwitchLeecher.Gui.ViewModels
         private void CheckNow()
         {
             _autoDownloadService.CheckNow();
-            StatusText = "Checking now…";
+            StatusText = Strings.Watched_CheckingNow;
         }
 
         private void Add()
@@ -172,7 +173,7 @@ namespace TwitchLeecher.Gui.ViewModels
                 search.LatestResult = !search.Active
                     ? string.Empty
                     : latest == null
-                        ? "Nothing found yet"
+                        ? Strings.Watched_NothingFoundYet
                         : $"{Describe(latest.Kind)} {FormatWhen(latest.Time)} · {latest.Message}";
             }
 
@@ -204,16 +205,16 @@ namespace TwitchLeecher.Gui.ViewModels
         {
             DateTime? last = _autoDownloadService.LastCheck;
 
-            string text = last.HasValue ? "Last check " + FormatAgo(DateTime.Now - last.Value) : "Not checked yet";
+            string text = last.HasValue ? string.Format(Strings.Watched_LastCheck, FormatAgo(DateTime.Now - last.Value)) : Strings.Watched_NotCheckedYet;
 
             if (!_autoDownloadService.Enabled)
             {
-                text += " · switched off";
+                text += " · " + Strings.Watched_SwitchedOff;
             }
             else if (last.HasValue)
             {
                 TimeSpan next = last.Value.AddMinutes(_autoDownloadService.Interval) - DateTime.Now;
-                text += next.TotalMinutes < 1 ? " · next in under a minute" : " · next in " + FormatSpan(next);
+                text += " · " + (next.TotalMinutes < 1 ? Strings.Watched_NextUnderAMinute : string.Format(Strings.Watched_NextIn, FormatSpan(next)));
             }
 
             StatusText = text;
@@ -223,12 +224,13 @@ namespace TwitchLeecher.Gui.ViewModels
         {
             switch (kind)
             {
-                case "STARTED": return "Last started";
-                case "PAUSED": return "Last queued, paused";
-                case "WAITING": return "Still live";
-                case "SKIPPED": return "Skipped";
-                case "FIRST RUN": return "First check";
-                case "ERROR": return "Check failed";
+                case "STARTED": return Strings.Watched_LastStarted;
+                case "PAUSED": return Strings.Watched_LastPaused;
+                case "SCHEDULED": return Strings.Watched_LastScheduled;
+                case "WAITING": return Strings.Watched_StillLive;
+                case "SKIPPED": return Strings.Watched_Skipped;
+                case "FIRST RUN": return Strings.Watched_FirstCheck;
+                case "ERROR": return Strings.Watched_CheckFailed;
                 default: return kind;
             }
         }
@@ -240,7 +242,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
         private static string FormatAgo(TimeSpan span)
         {
-            return span.TotalMinutes < 1 ? "just now" : FormatSpan(span) + " ago";
+            return span.TotalMinutes < 1 ? Strings.Watched_JustNow : string.Format(Strings.Watched_Ago, FormatSpan(span));
         }
 
         private static string FormatSpan(TimeSpan span)
@@ -265,7 +267,9 @@ namespace TwitchLeecher.Gui.ViewModels
 
             public override string ToString()
             {
-                return Minutes % 60 == 0 ? (Minutes == 60 ? "1 hour" : Minutes / 60 + " hours") : Minutes + " min";
+                return Minutes % 60 == 0
+                    ? string.Format(Minutes == 60 ? Strings.Watched_Hours_One : Strings.Watched_Hours_Many, Minutes / 60)
+                    : Minutes + " min";
             }
         }
 

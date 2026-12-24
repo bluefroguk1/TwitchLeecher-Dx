@@ -7,6 +7,7 @@ using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.Input;
 using TwitchLeecher.Core;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
@@ -187,7 +188,7 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 string size = _downloadParams.EstimatedSizeStr;
                 string length = FormatLength(_downloadParams.CroppedLength);
-                return size == "unknown" ? length : length + " · " + size;
+                return size == null ? length : length + " · " + size;
             }
         }
 
@@ -322,14 +323,14 @@ namespace TwitchLeecher.Gui.ViewModels
 
             if (parts.Length > 3)
             {
-                throw new FormatException("Use HH:MM:SS");
+                throw new FormatException(Strings.Error_TimeFormat);
             }
 
             foreach (string part in parts)
             {
                 if (!int.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out int value))
                 {
-                    throw new FormatException("Use HH:MM:SS");
+                    throw new FormatException(Strings.Error_TimeFormat);
                 }
 
                 seconds = seconds * 60 + value;
@@ -339,7 +340,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
             if (time > _downloadParams.Video.Length)
             {
-                throw new FormatException("The video is only " + _downloadParams.Video.Length.ToDaylessString() + " long");
+                throw new FormatException(string.Format(Strings.Error_VideoLength, _downloadParams.Video.Length.ToDaylessString()));
             }
 
             return time;
@@ -464,7 +465,7 @@ namespace TwitchLeecher.Gui.ViewModels
                     if (File.Exists(_downloadParams.FullPath))
                     {
                         MessageBoxResult result = await _dialogService.ShowMessageBox(
-                            "The file already exists. Do you want to overwrite it?", "Download",
+                            Strings.DownloadDialog_FileExists, Strings.Common_Download,
                             MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                         if (result != MessageBoxResult.Yes)
@@ -511,18 +512,18 @@ namespace TwitchLeecher.Gui.ViewModels
                 if (_downloadParams.FullPath.Length > 250)
                 {
                     DownloadParams.AddError(nameof(DownloadParams.Filename),
-                        "The full filename (directory + filename) must be shorter than 250 characters!");
+                        Strings.Error_FilenameLength);
                 }
 
                 if (_downloadService.IsFileNameUsed(_downloadParams.FullPath))
                 {
                     DownloadParams.AddError(nameof(DownloadParams.Filename),
-                        "Another video is already being downloaded to this file!");
+                        Strings.Error_FilenameUsed);
                 }
 
                 if (DownloadParams.HasErrors)
                 {
-                    AddError(currentProperty, "Invalid Download Parameters!");
+                    AddError(currentProperty, Strings.Error_DownloadParameters);
 
                     if (DownloadParams.GetErrors(nameof(DownloadParameters.CropStartTime)) is List<string>
                             cropStartErrors && cropStartErrors.Count > 0)

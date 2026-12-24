@@ -6,6 +6,7 @@ using Avalonia.Threading;
 using TwitchLeecher.Core;
 using TwitchLeecher.Core.Enums;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Events;
 using TwitchLeecher.Gui.Interfaces;
@@ -351,16 +352,16 @@ namespace TwitchLeecher.Gui.ViewModels
             try
             {
                 bool idle = _downloadService.CanShutdown();
-                string message = question ?? "Do you really want to logout?";
+                string message = question ?? Strings.Main_LogOutQuestion;
 
                 if (!idle)
                 {
                     message += Environment.NewLine + Environment.NewLine +
-                               "Logging out also cancels every download that is running, waiting or paused.";
+                               Strings.Main_LogOutCancelsDownloads;
                 }
 
                 // downloads carry on until the user says yes: nobody may be there to answer
-                MessageBoxResult result = await _dialogService.ShowMessageBox(message, caption ?? "Logout",
+                MessageBoxResult result = await _dialogService.ShowMessageBox(message, caption ?? Strings.Main_LogOut,
                     MessageBoxButton.YesNo, idle ? MessageBoxImage.Question : MessageBoxImage.Warning);
 
                 if (result == MessageBoxResult.Yes)
@@ -463,11 +464,11 @@ namespace TwitchLeecher.Gui.ViewModels
 
             if (main == false)
             {
-                PromptSignInAgain("Your Twitch sign-in has stopped working. Log out now and sign in again?");
+                PromptSignInAgain(Strings.Main_SignInStopped);
             }
             else if (subOnly == false)
             {
-                PromptSignInAgain("Sub-only downloads have stopped working. Log out now and sign in again to turn them back on?");
+                PromptSignInAgain(Strings.Main_SubOnlyStopped);
             }
         }
 
@@ -475,7 +476,7 @@ namespace TwitchLeecher.Gui.ViewModels
         private void PromptSignInAgain(string question)
         {
             _tokenPromptShown = true;
-            LogOut(question, "Twitch sign-in");
+            LogOut(question, Strings.Main_TwitchSignIn);
         }
 
         public async void Shown()
@@ -488,13 +489,13 @@ namespace TwitchLeecher.Gui.ViewModels
             if (_showAuthError)
             {
                 _dialogService.ShowMessageBox(
-                    "Twitch could not validate the saved access token. Please try to log in again!", "Login Error",
+                    Strings.Main_TokenInvalid, Strings.Auth_LoginError,
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
             if (_showAuthSubOnlyError)
             {
-                PromptSignInAgain("Sub-only downloads have stopped working. Log out now and sign in again to turn them back on?");
+                PromptSignInAgain(Strings.Main_SubOnlyStopped);
             }
 
             StartTokenChecks();

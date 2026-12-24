@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="TwitchLeecher.Gui.Views.InfoView"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
              xmlns:viewModels="clr-namespace:TwitchLeecher.Gui.ViewModels"
              x:DataType="viewModels:InfoViewModel">
     <Design.DataContext>
@@ -80,11 +81,11 @@
                            FontWeight="Bold" FontSize="20" VerticalAlignment="Center" />
             </StackPanel>
 
-            <TextBlock Grid.Row="1" Text="Developers" FontWeight="Bold" Margin="0,15,0,0" />
+            <TextBlock Grid.Row="1" Text="{x:Static lang:Strings.Info_Developers}" FontWeight="Bold" Margin="0,15,0,0" />
             <TextBlock Grid.Row="2" Text="Dominik &quot;Franiac&quot; Rebitzer" Margin="15,5,0,0" />
             <TextBlock Grid.Row="3" Text="Manuel &quot;Brainy&quot; Schneider" Margin="15,5,0,0" />
 
-            <TextBlock Grid.Row="4" Text="Support &amp; Issues" FontWeight="Bold" Margin="0,15,0,0" />
+            <TextBlock Grid.Row="4" Text="{x:Static lang:Strings.Info_SupportIssues}" FontWeight="Bold" Margin="0,15,0,0" />
             <TextBlock Grid.Row="5" Margin="15,5,0,0">
                 <Button Classes="hyperlink" Command="{Binding OpenLinkCommand}"
                         CommandParameter="https://github.com/schneidermanuel/TwitchLeecher-Dx/issues">
@@ -92,7 +93,7 @@
                 </Button>
             </TextBlock>
 
-            <TextBlock Grid.Row="6" Text="Source Code &amp; Documentation" FontWeight="Bold" Margin="0,15,0,0" />
+            <TextBlock Grid.Row="6" Text="{x:Static lang:Strings.Info_SourceCodeDocumentation}" FontWeight="Bold" Margin="0,15,0,0" />
             <TextBlock Grid.Row="7" Margin="15,5,0,0">
                 <Button Classes="hyperlink" Command="{Binding OpenLinkCommand}"
                         CommandParameter="http://github.com/schneidermanuel/TwitchLeecher-Dx">
@@ -100,17 +101,17 @@
                 </Button>
             </TextBlock>
 
-            <TextBlock Grid.Row="8" Text="Command-line tool" FontWeight="Bold" Margin="0,15,0,0" />
+            <TextBlock Grid.Row="8" Text="{x:Static lang:Strings.Info_CommandLineTool}" FontWeight="Bold" Margin="0,15,0,0" />
             <StackPanel Grid.Row="9" Margin="15,5,0,0" Spacing="4" MaxWidth="560" HorizontalAlignment="Left">
                 <TextBlock TextWrapping="Wrap"
-                           Text="Search and download from a terminal with tl, found next to Twitch Leecher. It uses your settings and sign-in." />
+                           Text="{x:Static lang:Strings.Info_SearchAndDownloadFromA}" />
                 <TextBlock FontFamily="Cascadia Mono, Consolas, DejaVu Sans Mono, monospace"
                            Text="tl download &lt;video link&gt; --quality 1080p60" />
-                <TextBlock TextWrapping="Wrap" Text="Run tl --help for everything it can do." />
+                <TextBlock TextWrapping="Wrap" Text="{x:Static lang:Strings.Info_RunTlHelpForEverything}" />
             </StackPanel>
 
-            <TextBlock Grid.Row="10" Text="Donate" FontWeight="Bold" Margin="0,15,0,0" />
-            <TextBlock Grid.Row="11" Text="Help me out with a bottle of beer if you like the program :)"
+            <TextBlock Grid.Row="10" Text="{x:Static lang:Strings.Info_Donate}" FontWeight="Bold" Margin="0,15,0,0" />
+            <TextBlock Grid.Row="11" Text="{x:Static lang:Strings.Info_HelpMeOutWithA}"
                        Margin="15,5,0,0" />
             <Button Classes="DonateButton" Grid.Row="12" Command="{Binding DonateCommand}" HorizontalAlignment="Left"
                     Margin="15,5,0,0" Cursor="Hand">

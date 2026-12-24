@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="TwitchLeecher.Gui.Views.SearchView"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
              xmlns:converters="clr-namespace:TwitchLeecher.Gui.Converters"
              xmlns:viewModels="clr-namespace:TwitchLeecher.Gui.ViewModels"
              xmlns:views="clr-namespace:TwitchLeecher.Gui.Views"
@@ -261,11 +262,11 @@
                     <Border Background="{DynamicResource InputBackgroundBrush}" BorderBrush="{DynamicResource InputBorderBrush}"
                             BorderThickness="1" CornerRadius="8" Padding="3">
                         <Grid ColumnDefinitions="*,*">
-                            <RadioButton Grid.Column="0" Classes="seg" GroupName="SearchSource" Content="Channel"
-                                         AutomationProperties.Name="Search a channel"
+                            <RadioButton Grid.Column="0" Classes="seg" GroupName="SearchSource" Content="{x:Static lang:Strings.Search_Channel}"
+                                         AutomationProperties.Name="{x:Static lang:Strings.Search_SearchAChannel}"
                                          IsChecked="{Binding IsLinksMode, Converter={StaticResource InverseBooleanConverter}}" />
-                            <RadioButton Grid.Column="1" Classes="seg" GroupName="SearchSource" Content="Links / IDs"
-                                         AutomationProperties.Name="Search links or video IDs"
+                            <RadioButton Grid.Column="1" Classes="seg" GroupName="SearchSource" Content="{x:Static lang:Strings.Search_LinksIDs}"
+                                         AutomationProperties.Name="{x:Static lang:Strings.Search_SearchLinksOrVideoIDs}"
                                          IsChecked="{Binding IsLinksMode}" />
                         </Grid>
                     </Border>
@@ -277,11 +278,11 @@
                         <StackPanel.KeyBindings>
                             <KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" />
                         </StackPanel.KeyBindings>
-                        <TextBlock Classes="label" Text="CHANNEL" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.Search_ChannelLabel}" />
                         <Grid ColumnDefinitions="*">
                             <AutoCompleteBox Grid.Column="0" Height="36"
-                                             Watermark="Channel name"
-                                             AutomationProperties.Name="Channel name"
+                                             Watermark="{x:Static lang:Strings.Search_ChannelName}"
+                                             AutomationProperties.Name="{x:Static lang:Strings.Search_ChannelName}"
                                              ItemsSource="{Binding FavChannels, Mode=OneWay}"
                                              MinimumPrefixLength="0"
                                              IsDropDownOpen="{Binding IsDropdownOpen, Mode=TwoWay}"
@@ -289,7 +290,7 @@
                                              IsTextCompletionEnabled="True" />
                         </Grid>
                         <StackPanel IsVisible="{Binding HasFavChannels}">
-                            <TextBlock Classes="label" Text="FAVOURITES" Margin="0,10,0,6" />
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Search_FavouritesLabel}" Margin="0,10,0,6" />
                             <ItemsControl ItemsSource="{Binding FavChannels}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
@@ -299,7 +300,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="sys:String">
                                         <Button Classes="favchip"
-                                                ToolTip.Tip="Search this channel"
+                                                ToolTip.Tip="{x:Static lang:Strings.Search_SearchThisChannelTip}"
                                                 Command="{Binding $parent[UserControl].((viewModels:SearchViewModel)DataContext).PickFavouriteCommand}"
                                                 CommandParameter="{Binding}">
                                             <!-- as text: a button's own content takes "_" for a keyboard shortcut -->
@@ -309,25 +310,25 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                             <Button Classes="favchip" Foreground="{DynamicResource WarningBrush}" HorizontalAlignment="Left"
-                                    Content="&#x2605; All favourites"
-                                    ToolTip.Tip="Search every favourite channel at once"
+                                    Content="{x:Static lang:Strings.Search_AllFavourites}"
+                                    ToolTip.Tip="{x:Static lang:Strings.Search_SearchEveryFavouriteChannelAtTip}"
                                     Command="{Binding SearchFavouritesCommand}" />
                         </StackPanel>
                     </StackPanel>
 
                     <!-- Links / IDs source -->
                     <StackPanel Spacing="6" IsVisible="{Binding IsLinksMode}">
-                        <TextBlock Classes="label" Text="LINKS / VIDEO IDS" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.Search_LinksVideoIdsLabel}" />
                         <TextBox Classes="TlMultilineTextBox" Height="160" Padding="10,8"
                                  AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
                                  ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                 AutomationProperties.Name="Links or video IDs, one per line"
+                                 AutomationProperties.Name="{x:Static lang:Strings.Search_LinksOrVideoIDsOne}"
                                  Watermark="https://www.twitch.tv/videos/123456789&#10;123456789"
                                  Text="{Binding LinksText, Mode=TwoWay}" />
                     </StackPanel>
 
                     <StackPanel Spacing="6" IsVisible="{Binding !IsLinksMode}">
-                        <TextBlock Classes="label" Text="TYPE" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.Search_TypeLabel}" />
                         <!-- two even columns: the pills line up and sit centred instead of wrapping ragged -->
                         <UniformGrid Columns="2">
                             <UniformGrid.Styles>
@@ -337,19 +338,19 @@
                                     <Setter Property="Margin" Value="3" />
                                 </Style>
                             </UniformGrid.Styles>
-                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="Broadcasts"
+                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="{x:Static lang:Strings.VideoType_Broadcasts}"
                                          IsChecked="{Binding SearchParams.VideoType, Converter={StaticResource VideoTypeToBooleanConverter}, ConverterParameter={x:Static enums:VideoType.Broadcast}}" />
-                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="Highlights"
+                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="{x:Static lang:Strings.VideoType_Highlights}"
                                          IsChecked="{Binding SearchParams.VideoType, Converter={StaticResource VideoTypeToBooleanConverter}, ConverterParameter={x:Static enums:VideoType.Highlight}}" />
-                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="Uploads"
+                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="{x:Static lang:Strings.VideoType_Uploads}"
                                          IsChecked="{Binding SearchParams.VideoType, Converter={StaticResource VideoTypeToBooleanConverter}, ConverterParameter={x:Static enums:VideoType.Upload}}" />
-                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="Clips"
+                            <RadioButton Classes="chip" GroupName="SearchVideoType" Content="{x:Static lang:Strings.VideoType_Clips}"
                                          IsChecked="{Binding SearchParams.VideoType, Converter={StaticResource VideoTypeToBooleanConverter}, ConverterParameter={x:Static enums:VideoType.Clip}}" />
                         </UniformGrid>
                     </StackPanel>
 
                     <StackPanel Spacing="6" IsVisible="{Binding !IsLinksMode}">
-                        <TextBlock Classes="label" Text="SHOW" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.Search_ShowLabel}" />
                         <!-- Quick picks as pills (four in one row, "Last N videos" below); the fields below appear
                              for Last N videos and Custom -->
                         <StackPanel Spacing="0">
@@ -362,42 +363,42 @@
                                         <Setter Property="Margin" Value="0,0,4,6" />
                                     </Style>
                                 </UniformGrid.Styles>
-                                <RadioButton Classes="chip" GroupName="SearchShow" Content="Today"
+                                <RadioButton Classes="chip" GroupName="SearchShow" Content="{x:Static lang:Strings.Search_Today}"
                                              IsChecked="{Binding ShowTodayPill}" />
-                                <RadioButton Classes="chip" GroupName="SearchShow" Content="7 days"
-                                             AutomationProperties.Name="Last 7 days"
+                                <RadioButton Classes="chip" GroupName="SearchShow" Content="{x:Static lang:Strings.Search_7Days}"
+                                             AutomationProperties.Name="{x:Static lang:Strings.Search_Last7Days}"
                                              IsChecked="{Binding Show7DaysPill}" />
-                                <RadioButton Classes="chip" GroupName="SearchShow" Content="30 days"
-                                             AutomationProperties.Name="Last 30 days"
+                                <RadioButton Classes="chip" GroupName="SearchShow" Content="{x:Static lang:Strings.Search_30Days}"
+                                             AutomationProperties.Name="{x:Static lang:Strings.Search_Last30Days}"
                                              IsChecked="{Binding Show30DaysPill}" />
-                                <RadioButton Classes="chip" GroupName="SearchShow" Content="Custom"
-                                             AutomationProperties.Name="Custom date range"
+                                <RadioButton Classes="chip" GroupName="SearchShow" Content="{x:Static lang:Strings.Search_Custom}"
+                                             AutomationProperties.Name="{x:Static lang:Strings.Search_CustomDateRange}"
                                              IsChecked="{Binding ShowCustomPill}" />
                             </UniformGrid>
-                            <RadioButton Classes="chip" GroupName="SearchShow" Content="Last N videos"
+                            <RadioButton Classes="chip" GroupName="SearchShow" Content="{x:Static lang:Strings.Search_LastNVideos}"
                                          HorizontalAlignment="Left"
-                                         AutomationProperties.Name="Last N videos"
+                                         AutomationProperties.Name="{x:Static lang:Strings.Search_LastNVideos}"
                                          IsChecked="{Binding ShowLastVodsPill}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsLastVods}">
-                            <TextBlock Text="Last" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static lang:Strings.Search_Last}" VerticalAlignment="Center" />
                             <NumericUpDown Minimum="1" Maximum="999" Width="110" FormatString="0"
-                                           AutomationProperties.Name="Number of videos"
+                                           AutomationProperties.Name="{x:Static lang:Strings.Search_NumberOfVideos}"
                                            Value="{Binding SearchParams.LoadLastVods}"
                                            HorizontalContentAlignment="Center" />
-                            <TextBlock Text="videos" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static lang:Strings.Search_Videos}" VerticalAlignment="Center" />
                         </StackPanel>
                         <Grid ColumnDefinitions="40,*" RowDefinitions="Auto,6,Auto" IsVisible="{Binding IsCustomRange}">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="From" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static lang:Strings.Search_From}" VerticalAlignment="Center" />
                             <CalendarDatePicker Grid.Row="0" Grid.Column="1" Classes="TlDatePicker" Theme="{StaticResource TlDatePickerTheme}"
                                                 HorizontalAlignment="Stretch"
-                                                AutomationProperties.Name="From date" Watermark="Choose a date"
+                                                AutomationProperties.Name="{x:Static lang:Strings.Search_FromDate}" Watermark="{x:Static lang:Strings.Search_ChooseADate}"
                                                 x:Name="FromPicker"
                                                 SelectedDate="{Binding SearchParams.LoadFrom}" />
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="To" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static lang:Strings.Search_To}" VerticalAlignment="Center" />
                             <CalendarDatePicker Grid.Row="2" Grid.Column="1" Classes="TlDatePicker" Theme="{StaticResource TlDatePickerTheme}"
                                                 HorizontalAlignment="Stretch"
-                                                AutomationProperties.Name="To date" Watermark="Choose a date"
+                                                AutomationProperties.Name="{x:Static lang:Strings.Search_ToDate}" Watermark="{x:Static lang:Strings.Search_ChooseADate}"
                                                 DisplayDateStart="{Binding SearchParams.LoadFrom}"
                                                 x:Name="ToPicker"
                                                 SelectedDate="{Binding SearchParams.LoadTo}" />
@@ -412,21 +413,21 @@
                                 Command="{Binding SearchCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <avalonia:Icon Value="fa-solid fa-magnifying-glass" />
-                                <TextBlock Text="Search" />
+                                <TextBlock Text="{x:Static lang:Strings.Search_Search}" />
                             </StackPanel>
                         </Button>
                         <TextBlock FontSize="12" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center"
-                                   Text="One link or video ID per line" IsVisible="{Binding IsLinksMode}" />
+                                   Text="{x:Static lang:Strings.Search_OneLinkOrVideoID}" IsVisible="{Binding IsLinksMode}" />
                     </StackPanel>
 
                     <!-- Recent searches sit right under the Search button -->
                     <StackPanel Spacing="6" IsVisible="{Binding HasRecentSearches}">
-                        <TextBlock Classes="label" Text="RECENT SEARCHES" />
+                        <TextBlock Classes="label" Text="{x:Static lang:Strings.Search_RecentSearchesLabel}" />
                         <ItemsControl ItemsSource="{Binding RecentSearches}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="viewModels:RecentSearchItem">
                                     <Button Classes="recent"
-                                            ToolTip.Tip="Run this search again"
+                                            ToolTip.Tip="{x:Static lang:Strings.Search_RunThisSearchAgainTip}"
                                             Command="{Binding $parent[UserControl].((viewModels:SearchViewModel)DataContext).RunRecentSearchCommand}"
                                             CommandParameter="{Binding Params}">
                                         <Grid ColumnDefinitions="*,Auto">
@@ -457,7 +458,7 @@
                     <StackPanel Margin="16" Spacing="14">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <Border Classes="skeleton" Width="28" Height="28" CornerRadius="14" />
-                            <TextBlock Text="Searching Twitch&#x2026;" VerticalAlignment="Center"
+                            <TextBlock Text="{x:Static lang:Strings.Search_SearchingTwitch}" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextMutedBrush}" />
                         </StackPanel>
                         <ItemsControl ItemsSource="{Binding SkeletonCards}">
@@ -491,8 +492,8 @@
                         HorizontalAlignment="Center" VerticalAlignment="Center">
                 <avalonia:Icon Value="fa-solid fa-film" Width="36" Height="36" HorizontalAlignment="Center"
                                Foreground="{DynamicResource TextMutedBrush}" />
-                <TextBlock Text="No videos found" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
-                <TextBlock Text="Try a different channel, video type or date range." Foreground="{DynamicResource TextMutedBrush}"
+                <TextBlock Text="{x:Static lang:Strings.Search_NoVideosFound}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{x:Static lang:Strings.Search_TryADifferentChannelVideo}" Foreground="{DynamicResource TextMutedBrush}"
                            HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
             </StackPanel>
 
@@ -503,7 +504,7 @@
                     <TextBlock Margin="0,4,0,0" FontSize="24" FontWeight="Bold"
                                HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                Text="{Binding ProductTitle, Mode=OneTime}" />
-                    <TextBlock Text="The Broadcast Downloader" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{x:Static lang:Strings.Search_TheBroadcastDownloader}" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" />
                 </StackPanel>
             </ScrollViewer>
         </Grid>

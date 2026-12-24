@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Services.Interfaces;
 using TwitchLeecher.Shared.Helpers;
@@ -41,7 +42,7 @@ namespace TwitchLeecher.Services.Services
         {
             var warnings = new List<string>();
             
-            setStatus("Merging files");
+            setStatus(Strings.Status_Merging);
             setProgress(0);
 
             log(Environment.NewLine + Environment.NewLine + "Merging all VOD parts into '" + concatFile + "'...");
@@ -337,7 +338,7 @@ namespace TwitchLeecher.Services.Services
                 _ => ("hevc", "libx265", 26)
             };
 
-            setStatus("Compressing");
+            setStatus(Strings.Status_Compressing);
             setIsIndeterminate(true);
             setProgress(0);
 
@@ -655,7 +656,7 @@ namespace TwitchLeecher.Services.Services
         {
             bool piped = feedStdin != null;
 
-            setStatus("Converting Video");
+            setStatus(Strings.Status_Converting);
             setIsIndeterminate(true);
 
             log(Environment.NewLine + Environment.NewLine + "Executing '" + FFMPEGExe + "' on '" +

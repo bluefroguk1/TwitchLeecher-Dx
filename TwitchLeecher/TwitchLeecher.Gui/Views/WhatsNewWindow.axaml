@@ -1,9 +1,10 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:TwitchLeecher.Core.Languages;assembly=TwitchLeecher.Core"
         xmlns:avalonia="using:TwitchLeecher.Gui.Controls"
         xmlns:views="clr-namespace:TwitchLeecher.Gui.Views"
         x:Class="TwitchLeecher.Gui.Views.WhatsNewWindow"
-        Title="What's new"
+        Title="{x:Static lang:Strings.WhatsNew_WhatsNew}"
         WindowDecorations="BorderOnly"
         CanResize="False"
         WindowStartupLocation="Manual"
@@ -49,9 +50,9 @@
         <StackPanel>
             <TextBlock Text="Twitch Leecher DX" FontSize="13" FontWeight="Bold"
                        Foreground="{DynamicResource TextMutedBrush}" />
-            <TextBlock x:Name="Heading" Text="What's new" FontSize="24" FontWeight="Bold"
+            <TextBlock x:Name="Heading" Text="{x:Static lang:Strings.WhatsNew_WhatsNew}" FontSize="24" FontWeight="Bold"
                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,10,0,4" />
-            <TextBlock Text="New design and new features." FontSize="13.5"
+            <TextBlock Text="{x:Static lang:Strings.WhatsNew_NewDesignAndNewFeatures}" FontSize="13.5"
                        Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,16" />
 
             <StackPanel Spacing="6">
@@ -59,8 +60,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-wand-magic-sparkles" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="A fresh new look" />
-                            <TextBlock Classes="text" Text="Search, downloads and settings have been redesigned." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_AFreshNewLook}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_SearchDownloadsAndSettingsHave}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -68,8 +69,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-star" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="Your favourite streamers" />
-                            <TextBlock Classes="text" Text="Press the star next to a streamer's name to add them to your favourites." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_YourFavouriteStreamers}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_PressTheStarNextTo}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -77,8 +78,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-eye" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="Watched searches" />
-                            <TextBlock Classes="text" Text="Click &#x201C;Watch this search&#x201D; and new videos download automatically as they appear. You can also set the times it downloads in Settings." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_WatchedSearches}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_ClickWatchThisSearchAnd}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -86,8 +87,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-desktop" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="Runs in the background" />
-                            <TextBlock Classes="text" Text="Start Twitch Leecher when your computer starts and keep it in the tray, so your watched searches keep downloading." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_RunsInTheBackground}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_StartTwitchLeecherWhenYour}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -95,8 +96,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-film" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="Clips too" />
-                            <TextBlock Classes="text" Text="Find and download clips, not just full videos." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_ClipsToo}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_FindAndDownloadClipsNot}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -104,8 +105,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-comment" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="Save the chat" />
-                            <TextBlock Classes="text" Text="Keep the chat, emotes included, next to your video." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_SaveTheChat}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_KeepTheChatEmotesIncluded}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -113,8 +114,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-compress" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="Smaller files" />
-                            <TextBlock Classes="text" Text="Shrink videos after they download to save space." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_SmallerFiles}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_ShrinkVideosAfterTheyDownload}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -122,8 +123,8 @@
                     <Grid ColumnDefinitions="Auto,14,*">
                         <Border Classes="tile"><avalonia:Icon Value="fa-solid fa-screwdriver-wrench" /></Border>
                         <StackPanel Grid.Column="2" Spacing="2">
-                            <TextBlock Classes="title" Text="Lots of fixes and more" />
-                            <TextBlock Classes="text" Text="Bug fixes, several downloads at once, and a command-line tool." />
+                            <TextBlock Classes="title" Text="{x:Static lang:Strings.WhatsNew_LotsOfFixesAndMore}" />
+                            <TextBlock Classes="text" Text="{x:Static lang:Strings.WhatsNew_BugFixesSeveralDownloadsAt}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -131,11 +132,11 @@
 
             <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerBrush}" Margin="0,14,0,0" Padding="0,14,0,0">
                 <Grid ColumnDefinitions="*,Auto">
-                    <Button Grid.Column="0" Content="Full release notes" Click="ReleaseNotes_OnClick"
+                    <Button Grid.Column="0" Content="{x:Static lang:Strings.WhatsNew_FullReleaseNotes}" Click="ReleaseNotes_OnClick"
                             Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand"
                             FontWeight="Medium" Foreground="{DynamicResource AccentBrush}"
                             VerticalAlignment="Center" HorizontalAlignment="Left" />
-                    <Button Grid.Column="1" Content="Got it" Click="GotIt_OnClick" IsDefault="True" IsCancel="True"
+                    <Button Grid.Column="1" Content="{x:Static lang:Strings.WhatsNew_GotIt}" Click="GotIt_OnClick" IsDefault="True" IsCancel="True"
                             Height="36" Padding="22,0" CornerRadius="6" FontWeight="SemiBold"
                             VerticalContentAlignment="Center"
                             Background="{DynamicResource AccentBrush}"

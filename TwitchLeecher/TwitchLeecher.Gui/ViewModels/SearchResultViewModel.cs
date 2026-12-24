@@ -10,6 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 using TwitchLeecher.Core;
 using TwitchLeecher.Core.Enums;
 using TwitchLeecher.Core.Events;
+using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Gui.Types;
@@ -143,9 +144,9 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 switch (p.SearchType)
                 {
-                    case SearchType.Urls: return "Video URLs";
-                    case SearchType.Ids: return "Video IDs";
-                    case SearchType.Favorites: return "Favourites";
+                    case SearchType.Urls: return Strings.Results_VideoUrls;
+                    case SearchType.Ids: return Strings.Results_VideoIds;
+                    case SearchType.Favorites: return Strings.Search_Favourites;
                     default: return _channelDisplayName ?? p.Channel;
                 }
             }
@@ -174,27 +175,21 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (p.SearchType == SearchType.Channel || p.SearchType == SearchType.Favorites)
                 {
-                    parts.Add(p.VideoType switch
-                    {
-                        VideoType.Highlight => "Highlights",
-                        VideoType.Upload => "Uploads",
-                        VideoType.Clip => "Clips",
-                        _ => "Broadcasts"
-                    });
+                    parts.Add(p.VideoType.GetText());
 
                     parts.Add(p.LoadLimitType switch
                     {
-                        LoadLimitType.LastVods => "last " + p.LoadLastVods,
-                        LoadLimitType.OnlyToday => "today",
+                        LoadLimitType.LastVods => string.Format(Strings.Results_LastCount, p.LoadLastVods),
+                        LoadLimitType.OnlyToday => Strings.Results_Today,
                         _ => p.LoadFrom?.ToString("d MMM") + " – " + p.LoadTo?.ToString("d MMM")
                     });
                 }
 
                 int count = Videos?.Count ?? 0;
-                string results = count == 1 ? "1 result" : count + " results";
+                string results = string.Format(count == 1 ? Strings.Results_Count_One : Strings.Results_Count_Many, count);
                 int hidden = count - _displayed.Count;
 
-                parts.Add(hidden > 0 ? results + " (" + hidden + " hidden)" : results);
+                parts.Add(hidden > 0 ? string.Format(Strings.Results_Hidden, results, hidden) : results);
 
                 return string.Join(" · ", parts);
             }
@@ -245,7 +240,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
         public bool HasMore => _shown.Count < _displayed.Count;
 
-        public string ShowMoreText => "Show more (" + (_displayed.Count - _shown.Count) + " left)";
+        public string ShowMoreText => string.Format(Strings.Results_ShowMore, _displayed.Count - _shown.Count);
 
         public ICommand ShowMoreCommand => _showMoreCommand ??= new DelegateCommand(() => ShowUpTo(_shown.Count + PAGE_SIZE));
 
@@ -275,7 +270,7 @@ namespace TwitchLeecher.Gui.ViewModels
             get
             {
                 List<TwitchVideo> selected = Selected;
-                string summary = selected.Count + " selected";
+                string summary = string.Format(Strings.Results_Selected, selected.Count);
                 long known = selected.Sum(v => _estimatedBytes.TryGetValue(v.Id, out long b) ? b : 0);
 
                 if (known <= 0)
@@ -287,7 +282,7 @@ namespace TwitchLeecher.Gui.ViewModels
                 double gb = known / 1024.0 / 1024.0 / 1024.0;
                 string size = gb >= 1 ? gb.ToString("0.0") + " GB" : (known / 1024.0 / 1024.0).ToString("0") + " MB";
 
-                return summary + " · ~" + size + (allKnown ? "" : " + unknown");
+                return summary + " · ~" + size + (allKnown ? "" : Strings.Results_PlusUnknown);
             }
         }
 
@@ -296,7 +291,7 @@ namespace TwitchLeecher.Gui.ViewModels
             get
             {
                 int count = Selected.Count;
-                return count == 1 ? "Download 1 video" : "Download " + count + " videos";
+                return string.Format(count == 1 ? Strings.Results_DownloadVideos_One : Strings.Results_DownloadVideos_Many, count);
             }
         }
 
@@ -425,7 +420,7 @@ namespace TwitchLeecher.Gui.ViewModels
                 if (notQueued != null)
                 {
                     // the only feedback for a click that queued nothing
-                    await _dialogService.ShowMessageBox(notQueued, "Download", MessageBoxButton.OK,
+                    await _dialogService.ShowMessageBox(notQueued, Strings.Common_Download, MessageBoxButton.OK,
                         MessageBoxImage.Exclamation);
                 }
             }
@@ -812,9 +807,9 @@ namespace TwitchLeecher.Gui.ViewModels
                 if (skipped.Count > 0)
                 {
                     await _dialogService.ShowMessageBox(
-                        added + " download(s) added. Skipped (still ticked):" + Environment.NewLine +
+                        string.Format(Strings.Results_AddedAndSkipped, added) + Environment.NewLine +
                         string.Join(Environment.NewLine, skipped),
-                        "Download Selected", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+                        Strings.Results_DownloadSelected, MessageBoxButton.OK, MessageBoxImage.Exclamation);
                 }
             }
             catch (Exception ex)
@@ -847,9 +842,9 @@ namespace TwitchLeecher.Gui.ViewModels
                 menuCommands = new List<MenuCommand>();
             }
 
-            menuCommands.Add(new MenuCommand(SeachCommnad, "New Search", "fa-solid fa-magnifying-glass"));
-            menuCommands.Add(new MenuCommand(DownloadSelectedCommand, "Download Selected", "fa-solid fa-list-check", 190));
-            menuCommands.Add(new MenuCommand(WatchSearchCommand, "Watch this search", "fa-solid fa-eye", 190));
+            menuCommands.Add(new MenuCommand(SeachCommnad, Strings.Results_NewSearch, "fa-solid fa-magnifying-glass"));
+            menuCommands.Add(new MenuCommand(DownloadSelectedCommand, Strings.Results_DownloadSelected, "fa-solid fa-list-check", 190));
+            menuCommands.Add(new MenuCommand(WatchSearchCommand, Strings.Results_WatchThisSearch, "fa-solid fa-eye", 190));
 
             return menuCommands;
         }

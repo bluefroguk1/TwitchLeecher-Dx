@@ -430,7 +430,7 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 lock (_commandLockObject)
                 {
-                    var filter = new CommonFileDialogFilter("exe", "Executables");
+                    var filter = new CommonFileDialogFilter("exe", Strings.Settings_Executables);
                     _dialogService.ShowFileBrowserDialog(filter, CurrentPreferences.MiscExternalPlayer,
                         ChooseExternalPlayerCallback);
                 }
@@ -499,7 +499,7 @@ namespace TwitchLeecher.Gui.ViewModels
             try
             {
                 MessageBoxResult result = await _dialogService.ShowMessageBox(
-                    "Undo current changes and reload last saved preferences?", "Undo", MessageBoxButton.YesNo,
+                    Strings.Settings_UndoQuestion, Strings.Settings_Undo, MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
@@ -518,7 +518,7 @@ namespace TwitchLeecher.Gui.ViewModels
         {
             try
             {
-                MessageBoxResult result = await _dialogService.ShowMessageBox("Load default preferences?", "Defaults",
+                MessageBoxResult result = await _dialogService.ShowMessageBox(Strings.Settings_DefaultsQuestion, Strings.Settings_Defaults,
                     MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
@@ -546,7 +546,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (CurrentPreferences.HasErrors)
                 {
-                    AddError(currentProperty, "Invalid Preferences!");
+                    AddError(currentProperty, Strings.Settings_Invalid);
                 }
             }
         }
