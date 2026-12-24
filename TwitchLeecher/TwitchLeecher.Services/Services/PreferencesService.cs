@@ -161,10 +161,8 @@ namespace TwitchLeecher.Services.Services
                 themeEl.SetValue(preferences.Theme);
                 appEl.Add(themeEl);
 
-                if (!string.IsNullOrEmpty(preferences.Language))
-                {
-                    appEl.Add(new XElement(APP_LANGUAGE_EL, preferences.Language));
-                }
+                // empty = the system's language; saved too, because without the element it is English
+                appEl.Add(new XElement(APP_LANGUAGE_EL, preferences.Language));
 
                 XElement appShowDonationButtonEl = new XElement(APP_SHOWDONATIONBUTTON_EL);
                 appShowDonationButtonEl.SetValue(preferences.AppShowDonationButton);
@@ -392,9 +390,9 @@ namespace TwitchLeecher.Services.Services
                 });
                 Read(appEl, APP_LANGUAGE_EL, el =>
                 {
-                    string language = el.GetValueAsString();
+                    string language = el.Value;
 
-                    if (AvailableLanguages.Contains(language))
+                    if (language.Length == 0 || AvailableLanguages.Contains(language))
                     {
                         preferences.Language = language;
                     }

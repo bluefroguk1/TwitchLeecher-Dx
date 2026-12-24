@@ -116,7 +116,7 @@ namespace TwitchLeecher.Core.Models
 
         private string _miscExternalPlayer;
         private string _theme;
-        private string _language = string.Empty;
+        private string _language = "en";
         private int _maxConnectionCount;
 
         #endregion Fields

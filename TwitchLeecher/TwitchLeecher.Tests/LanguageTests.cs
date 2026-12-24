@@ -239,7 +239,7 @@ public class LanguageTests
 
     // the settings file of a version from before there was a language
     [Fact]
-    public void OldSettingsFile_UsesTheSystemLanguageAndKeepsItsSettings()
+    public void OldSettingsFile_IsInEnglishAndKeepsItsSettings()
     {
         var folders = new TestFolders();
 
@@ -249,7 +249,7 @@ public class LanguageTests
                 "<Preferences Version=\"4.0.0\"><Search><ChannelName>shroud</ChannelName></Search></Preferences>");
             Preferences preferences = new PreferencesService(folders, new EventAggregator()).CurrentPreferences;
 
-            Assert.Equal("", preferences.Language);
+            Assert.Equal("en", preferences.Language);
             Assert.Equal("shroud", preferences.SearchChannelName);
         }
         finally
@@ -261,7 +261,7 @@ public class LanguageTests
     [Theory]
     [InlineData("de", "de")]
     [InlineData("", "")]
-    [InlineData("xx", "")]
+    [InlineData("xx", "en")]
     public void Language_IsSavedAndLoaded(string saved, string loaded)
     {
         var folders = new TestFolders();
