@@ -175,7 +175,7 @@ namespace TwitchLeecher.Core.Models
         public bool IsFailed => CanRetry;
 
         /// <summary>The card says "see log" or why it failed, so it offers the log.</summary>
-        public bool ShowsLog => IsFailed || HasWarnings;
+        public bool ShowsLog => IsFailed || HasWarnings || (IsPaused && FailureReason != null);
 
         public bool IsFinished => IsDone || IsFailed;
 

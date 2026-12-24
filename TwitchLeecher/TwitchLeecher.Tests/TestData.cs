@@ -1,4 +1,5 @@
 using TwitchLeecher.Core.Models;
+using TwitchLeecher.Services.Interfaces;
 
 namespace TwitchLeecher.Tests;
 
@@ -26,4 +27,13 @@ internal static class TestData
         var q = Quality();
         return new DownloadParameters(video, new List<TwitchVideoQuality> { q }, q, "out", filename, disableConversion);
     }
+}
+
+internal class TestFolders : IFolderService
+{
+    private readonly string _folder = Directory.CreateTempSubdirectory("tl-tests-").FullName;
+
+    public string GetAppDataFolder() => _folder;
+    public string GetTempFolder() => _folder;
+    public string GetDownloadFolder() => _folder;
 }

@@ -7,7 +7,6 @@ using System.Xml.Linq;
 using TwitchLeecher.Core.Enums;
 using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
-using TwitchLeecher.Services.Interfaces;
 using TwitchLeecher.Services.Services;
 using TwitchLeecher.Shared.Events;
 
@@ -305,14 +304,5 @@ public class LanguageTests
     public void WatchedSearch_LogName_MatchesSavedHistory(VideoType type, string name)
     {
         Assert.Equal(name, new WatchedSearch { Channel = "shroud", VideoType = type }.LogName);
-    }
-
-    private class TestFolders : IFolderService
-    {
-        private readonly string _folder = Directory.CreateTempSubdirectory("tl-tests-").FullName;
-
-        public string GetAppDataFolder() => _folder;
-        public string GetTempFolder() => _folder;
-        public string GetDownloadFolder() => _folder;
     }
 }
