@@ -133,7 +133,7 @@ public class LanguageTests
     [Fact]
     public void UntranslatedLanguage_FallsBackToEnglish()
     {
-        Assert.Equal("Connect with Twitch", Strings.ResourceManager.GetString("Auth_Title", new CultureInfo("fr")));
+        Assert.Equal("Connect with Twitch", Strings.ResourceManager.GetString("Auth_Title", new CultureInfo("ja")));
     }
 
     [Fact]
@@ -260,6 +260,7 @@ public class LanguageTests
 
     [Theory]
     [InlineData("de", "de")]
+    [InlineData("pt-BR", "pt-BR")]
     [InlineData("", "")]
     [InlineData("xx", "en")]
     public void Language_IsSavedAndLoaded(string saved, string loaded)

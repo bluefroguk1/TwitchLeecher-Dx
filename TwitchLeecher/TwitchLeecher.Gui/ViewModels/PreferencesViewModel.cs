@@ -176,9 +176,10 @@ namespace TwitchLeecher.Gui.ViewModels
         public IEnumerable<string> AvailableThemes => _preferencesService.AvailableThemes;
 
         // code and name; each language is named in itself, so you can find yours whatever the app is set to
+        // (title case, because some names come in lower case: "español")
         public IEnumerable<KeyValuePair<string, string>> AvailableLanguages =>
             _preferencesService.AvailableLanguages
-                .Select(code => KeyValuePair.Create(code, new CultureInfo(code).NativeName))
+                .Select(code => KeyValuePair.Create(code, CultureInfo.InvariantCulture.TextInfo.ToTitleCase(new CultureInfo(code).NativeName)))
                 .Prepend(KeyValuePair.Create(string.Empty, Strings.Settings_LanguageSystem))
                 .ToList();
 

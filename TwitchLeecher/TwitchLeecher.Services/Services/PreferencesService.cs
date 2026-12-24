@@ -121,7 +121,7 @@ namespace TwitchLeecher.Services.Services
         public IEnumerable<string> AvailableThemes => new[] { "Original", "New", "Coyote" };
 
         // one per Languages/Strings.<code>.resx, plus English
-        public IEnumerable<string> AvailableLanguages => new[] { "en", "de" };
+        public IEnumerable<string> AvailableLanguages => new[] { "en", "de", "es", "fr", "pt-BR" };
 
         #endregion Properties
 
