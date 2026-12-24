@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -843,8 +843,12 @@ namespace TwitchLeecher.Services.Services
 
                             success = true;
                         }
-                        catch (Exception ex) when (!cancellationToken.IsCancellationRequested &&
-                                                   ex is HttpRequestException or OperationCanceledException or IOException)
+                        catch (Exception) when (cancellationToken.IsCancellationRequested)
+                        {
+                            // whatever a cut-off transfer throws, the loop only sees this as a cancel, not as an error
+                            throw new OperationCanceledException(cancellationToken);
+                        }
+                        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or IOException)
                         {
                             // 403/404/410: Twitch answers so for chunks it no longer has; other statuses (429, 5xx) are worth a retry
                             if (ex is HttpRequestException { StatusCode: HttpStatusCode.Forbidden or HttpStatusCode.NotFound or HttpStatusCode.Gone })
