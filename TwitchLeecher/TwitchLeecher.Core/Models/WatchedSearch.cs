@@ -108,6 +108,10 @@ namespace TwitchLeecher.Core.Models
         [JsonIgnore]
         public string Label => (string.IsNullOrEmpty(Channel) ? "New search" : Channel) + " · " + TypeName;
 
+        // Names the search in the log file, which is read back to find its latest result: never translate it.
+        [JsonIgnore]
+        public string LogName => Channel + " · " + VideoType + "s";
+
         [JsonIgnore]
         public bool IsClip => VideoType == VideoType.Clip;
 

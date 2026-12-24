@@ -165,9 +165,9 @@ namespace TwitchLeecher.Gui.ViewModels
             foreach (WatchedSearch search in Searches)
             {
                 WatchedActivity latest = activity.FirstOrDefault(a =>
-                    string.Equals(a.Search, search.Label, StringComparison.OrdinalIgnoreCase));
+                    string.Equals(a.Search, search.LogName, StringComparison.OrdinalIgnoreCase));
 
-                // shortcut: matched by label, so renaming a channel loses its latest result until the next event; store the result per search if that matters
+                // shortcut: matched by name, so renaming a channel loses its latest result until the next event; store the result per search if that matters
                 // a switched-off search shows no result line at all
                 search.LatestResult = !search.Active
                     ? string.Empty

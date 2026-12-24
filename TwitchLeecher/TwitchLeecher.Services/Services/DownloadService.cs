@@ -220,7 +220,7 @@ namespace TwitchLeecher.Services.Services
                         bool processing = false;
 
                         // Names the step that is running, so a failure can say what went wrong.
-                        string stage = "Couldn't start the download";
+                        DownloadStage stage = DownloadStage.Start;
 
                         // a resumed download that hasn't reached its chunks yet
                         bool chunksUntouched = false;
@@ -258,7 +258,7 @@ namespace TwitchLeecher.Services.Services
                             }
 
                             chunksUntouched = resuming;
-                            stage = "Couldn't get VOD access";
+                            stage = DownloadStage.VodAccess;
                             log(Environment.NewLine + Environment.NewLine + "Retrieving VOD access information...");
                             TwitchVideoAuthInfo vodAuthInfo = _apiService.GetVodAuthInfo(vodId);
                             log(" done!");
@@ -269,12 +269,12 @@ namespace TwitchLeecher.Services.Services
 
                             cancellationToken.ThrowIfCancellationRequested();
 
-                            stage = "Couldn't create the temp folder";
+                            stage = DownloadStage.TempFolder;
                             CheckTempDirectory(log, tempDir, resuming);
 
                             cancellationToken.ThrowIfCancellationRequested();
 
-                            stage = "Couldn't load the playlist";
+                            stage = DownloadStage.Playlist;
                             log(Environment.NewLine + Environment.NewLine +
                                 "Retrieving playlist information for all VOD qualities...");
                             Dictionary<TwitchVideoQuality, string> playlistInfo =
@@ -296,10 +296,10 @@ namespace TwitchLeecher.Services.Services
 
                             cancellationToken.ThrowIfCancellationRequested();
 
-                            stage = "Not enough disk space";
+                            stage = DownloadStage.DiskSpace;
                             CheckFreeSpace(log, setStatus, downloadId, downloadParams, tempDir, outputFile, cancellationToken);
 
-                            stage = "Network error";
+                            stage = DownloadStage.Chunks;
                             var downloadWarnings = DownloadParts(log, setStatus, setProgress, download, vodPlaylist,
                                 cancellationToken);
 
@@ -318,7 +318,7 @@ namespace TwitchLeecher.Services.Services
                             processing = true;
                             setIsIndeterminate(false);
 
-                            stage = "Couldn't create the output folder";
+                            stage = DownloadStage.OutputFolder;
                             CheckOutputDirectory(log, Path.GetDirectoryName(outputFile));
 
                             cancellationToken.ThrowIfCancellationRequested();
@@ -334,7 +334,7 @@ namespace TwitchLeecher.Services.Services
                             // seeks badly in a playlist of those; revisit if a newer ffmpeg does better
                             if (!disableConversion && (!cropInfo.CropStart || vodPlaylist.InitSegment == null))
                             {
-                                stage = "Conversion failed";
+                                stage = DownloadStage.Conversion;
                                 try
                                 {
                                     processingWarnings = _processingService.ConvertParts(log, setStatus, setProgress,
@@ -346,20 +346,20 @@ namespace TwitchLeecher.Services.Services
                                     string fallbackFile = Path.ChangeExtension(outputFile, ".ts");
                                     _processingService.ConcatParts(log, setStatus, setProgress, vodPlaylist, fallbackFile, cancellationToken);
                                     log(Environment.NewLine + Environment.NewLine + "Conversion failed, kept unconverted video as '" + fallbackFile + "'");
-                                    stage = "Conversion failed; kept .ts";
+                                    stage = DownloadStage.ConversionKeptTs;
                                     throw;
                                 }
                             }
                             else
                             {
-                                stage = "Joining chunks failed";
+                                stage = DownloadStage.Joining;
                                 processingWarnings = _processingService.ConcatParts(log, setStatus, setProgress,
                                     vodPlaylist, disableConversion ? outputFile : concatFile, cancellationToken);
 
                                 if (!disableConversion)
                                 {
                                     cancellationToken.ThrowIfCancellationRequested();
-                                    stage = "Conversion failed";
+                                    stage = DownloadStage.Conversion;
                                     try
                                     {
                                         _processingService.ConvertVideo(log, setStatus, setProgress, setIsIndeterminate,
@@ -371,13 +371,13 @@ namespace TwitchLeecher.Services.Services
                                         string fallbackFile = Path.ChangeExtension(outputFile, ".ts");
                                         File.Move(concatFile, fallbackFile, true);
                                         log(Environment.NewLine + Environment.NewLine + "Conversion failed, kept unconverted video as '" + fallbackFile + "'");
-                                        stage = "Conversion failed; kept .ts";
+                                        stage = DownloadStage.ConversionKeptTs;
                                         throw;
                                     }
                                 }
                             }
 
-                            stage = "Couldn't finish the video";
+                            stage = DownloadStage.Finishing;
 
                             List<string> warnings = new List<string>();
                             warnings.AddRange(downloadWarnings);
@@ -437,8 +437,7 @@ namespace TwitchLeecher.Services.Services
                             bool pausing = task.IsCanceled && download.PauseRequested;
                             // the finished chunks are worth keeping: Resume carries on from them once the network is back
                             bool interrupted = task.IsFaulted && !download.CancelRequested &&
-                                               (stage == "Network error" || (chunksUntouched &&
-                                                   stage is "Couldn't get VOD access" or "Couldn't load the playlist"));
+                                               KeepsChunks(stage, chunksUntouched);
                             download.PauseRequested = false;
                             download.CancelRequested = false;
 
@@ -614,7 +613,32 @@ namespace TwitchLeecher.Services.Services
                 windows ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
         }
 
-        private static string GetFailureReason(string stage, AggregateException exception)
+        // Whether Resume can carry on from the finished chunks after this step failed.
+        internal static bool KeepsChunks(DownloadStage stage, bool chunksUntouched)
+        {
+            return stage == DownloadStage.Chunks ||
+                   (chunksUntouched && stage is DownloadStage.VodAccess or DownloadStage.Playlist);
+        }
+
+        private static string GetFailureText(DownloadStage stage)
+        {
+            switch (stage)
+            {
+                case DownloadStage.VodAccess: return "Couldn't get VOD access";
+                case DownloadStage.TempFolder: return "Couldn't create the temp folder";
+                case DownloadStage.Playlist: return "Couldn't load the playlist";
+                case DownloadStage.DiskSpace: return "Not enough disk space";
+                case DownloadStage.Chunks: return "Network error";
+                case DownloadStage.OutputFolder: return "Couldn't create the output folder";
+                case DownloadStage.Conversion: return "Conversion failed";
+                case DownloadStage.ConversionKeptTs: return "Conversion failed; kept .ts";
+                case DownloadStage.Joining: return "Joining chunks failed";
+                case DownloadStage.Finishing: return "Couldn't finish the video";
+                default: return "Couldn't start the download";
+            }
+        }
+
+        internal static string GetFailureReason(DownloadStage stage, AggregateException exception)
         {
             Exception inner = exception?.Flatten().InnerException;
 
@@ -623,12 +647,12 @@ namespace TwitchLeecher.Services.Services
                 return "Disk error: " + inner.Message;
             }
 
-            if (inner is HttpRequestException && stage != "Network error")
+            if (inner is HttpRequestException && stage != DownloadStage.Chunks)
             {
-                return stage + " (network error)";
+                return GetFailureText(stage) + " (network error)";
             }
 
-            return stage;
+            return GetFailureText(stage);
         }
 
         // Title, channel, date and game chapters for the video file. It is only a nicety, so any failure just leaves it out.
