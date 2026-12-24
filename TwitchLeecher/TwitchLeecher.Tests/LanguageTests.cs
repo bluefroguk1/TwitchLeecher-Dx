@@ -118,6 +118,19 @@ public class LanguageTests
         Assert.Empty(found);
     }
 
+    // an icon that is not in IconData shows as an empty space
+    [Fact]
+    public void EveryIcon_IsInIconData()
+    {
+        string[] Icons(IEnumerable<string> files) => files
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), "\"(fa-[a-z]+ fa-[a-z-]+)\"").Select(m => m.Groups[1].Value)).Distinct().ToArray();
+
+        string[] used = Icons(SourceFiles("*.axaml").Concat(SourceFiles("*.cs")).Where(f => Path.GetFileName(f) != "IconData.cs"));
+
+        Assert.NotEmpty(used);
+        Assert.Empty(used.Except(Icons(SourceFiles("IconData.cs"))));
+    }
+
     [Fact]
     public void DefaultQualities_FollowTheLanguage()
     {
