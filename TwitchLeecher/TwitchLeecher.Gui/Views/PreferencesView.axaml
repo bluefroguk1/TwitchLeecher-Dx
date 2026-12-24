@@ -203,13 +203,13 @@
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppMinimiseToTray}">
                             <StackPanel>
                                 <TextBlock Text="Minimise to the system tray" />
-                                <TextBlock Classes="sub" Text="Minimising hides the window; click the tray icon to bring it back" />
+                                <TextBlock Classes="sub" Text="Click the tray icon to bring the window back" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppStartWithOs}">
                             <StackPanel>
                                 <TextBlock Text="Start Twitch Leecher when I sign in" />
-                                <TextBlock Classes="sub" Text="So watched searches keep running without opening the app" />
+                                <TextBlock Classes="sub" Text="Keeps watched searches running" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppStartMinimised}"
@@ -298,7 +298,7 @@
                         <CheckBox IsChecked="{Binding CurrentPreferences.SearchOnStartup}">
                             <StackPanel>
                                 <TextBlock Text="Search when the app starts" />
-                                <TextBlock Classes="sub" Text="Runs a search with the settings above as soon as Twitch Leecher opens" />
+                                <TextBlock Classes="sub" Text="Uses the settings above" />
                             </StackPanel>
                         </CheckBox>
                         <CheckBox IsChecked="{Binding CurrentPreferences.SearchDefaultFavourites}">
@@ -390,7 +390,7 @@
                                       IsEnabled="{Binding CurrentPreferences.ScheduleEnabled}">
                                 <StackPanel>
                                     <TextBlock Text="Pause them again when the time is up" />
-                                    <TextBlock Classes="sub" Text="They carry on from where they stopped next time" />
+                                    <TextBlock Classes="sub" Text="They resume next time" />
                                 </StackPanel>
                             </CheckBox>
                         </StackPanel>
@@ -599,7 +599,7 @@
                             <CheckBox IsChecked="{Binding CurrentPreferences.DownloadKeepTsOnFailure}">
                                 <StackPanel>
                                     <TextBlock Text="Keep the unconverted video if conversion fails" />
-                                    <TextBlock Classes="sub" Text="Saved as a .ts file next to where the mp4 would have gone" />
+                                    <TextBlock Classes="sub" Text="Saved as a .ts file in the download folder" />
                                 </StackPanel>
                             </CheckBox>
                         </StackPanel>
@@ -649,7 +649,7 @@
                             <NumericUpDown Minimum="0" Maximum="1000" Width="110" HorizontalAlignment="Left"
                                            Value="{Binding CurrentPreferences.DownloadMaxSpeed}" />
                             <TextBlock Classes="sub"
-                                       Text="For all downloads together, so they leave room for other things on your connection. 0 = no limit." />
+                                       Text="For all downloads together. 0 = no limit." />
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>

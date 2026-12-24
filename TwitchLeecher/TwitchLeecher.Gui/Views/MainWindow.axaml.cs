@@ -188,7 +188,7 @@ namespace TwitchLeecher.Gui.Views
             {
                 _exitConfirmed = await _dialogService.ShowMessageBox(
                     "Downloads are still running. Close Twitch Leecher anyway?" + Environment.NewLine + Environment.NewLine +
-                    "They will be in the list as paused downloads next time.",
+                    "They will be paused next time.",
                     "Close", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
                 return _exitConfirmed;

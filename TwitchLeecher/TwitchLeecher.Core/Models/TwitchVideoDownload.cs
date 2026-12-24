@@ -271,12 +271,12 @@ namespace TwitchLeecher.Core.Models
                     case DownloadState.Downloading:
                         if (_cancelRequested)
                         {
-                            return "Cancelling: stopping transfers and cleaning up temporary files";
+                            return "Cancelling";
                         }
 
                         if (_pauseRequested)
                         {
-                            return "Pausing after the chunks in flight";
+                            return "Pausing";
                         }
 
                         if (!_isTransferring)
@@ -314,11 +314,7 @@ namespace TwitchLeecher.Core.Models
                             return FailureReason + " · paused at " + Progress.ToString("0") + "%";
                         }
 
-                        return BytesDownloaded > 0
-                            ? "Paused at " + Progress.ToString("0") + "%"
-                            : DownloadParams.FromWatchedSearch
-                                ? "Found by a watched search, waiting for you"
-                                : "Paused, waiting for you";
+                        return BytesDownloaded > 0 ? "Paused at " + Progress.ToString("0") + "%" : "Paused";
 
                     case DownloadState.Done:
                         return "Saved to " + DownloadParams.Folder;
