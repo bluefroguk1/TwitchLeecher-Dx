@@ -21,8 +21,9 @@
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch could not confirm the sign-in. Please try again from Twitch Leecher.</value></data>
   <data name="Auth_SignedIn" xml:space="preserve"><value>Signed in to Twitch Leecher</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>You can close this tab</value></data>
-  <data name="Settings_Language" xml:space="preserve"><value>LANGUAGE</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>LANGUAGE (EXPERIMENTAL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>System language</value></data>
+  <data name="Settings_LanguageExperimental" xml:space="preserve"><value>Please raise a GitHub issue if something doesn't look right</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Changes when you restart Twitch Leecher</value></data>
   <data name="Settings_General" xml:space="preserve"><value>General</value></data>
   <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>TWITCH ACCOUNT</value></data>

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using TwitchLeecher.Core.Enums;
@@ -12,10 +13,54 @@ using TwitchLeecher.Shared.Events;
 
 namespace TwitchLeecher.Tests;
 
+// some tests change the language, which is one setting for the whole app: they run after all other tests
+[CollectionDefinition("Languages", DisableParallelization = true)]
+public class LanguagesCollection;
+
+[Collection("Languages")]
 public class LanguageTests
 {
+    public static TheoryData<string> Languages
+    {
+        get
+        {
+            var folders = new TestFolders();
+
+            try
+            {
+                var languages = new TheoryData<string>();
+
+                foreach (string language in new PreferencesService(folders, new EventAggregator()).AvailableLanguages)
+                {
+                    languages.Add(language);
+                }
+
+                return languages;
+            }
+            finally
+            {
+                Directory.Delete(folders.GetAppDataFolder(), true);
+            }
+        }
+    }
+
+    private static T In<T>(string language, Func<T> action)
+    {
+        CultureInfo before = Strings.Culture;
+        Strings.Culture = new CultureInfo(language);
+
+        try
+        {
+            return action();
+        }
+        finally
+        {
+            Strings.Culture = before;
+        }
+    }
+
     private static Dictionary<string, string> Texts(string culture) =>
-        Strings.ResourceManager.GetResourceSet(new CultureInfo(culture), true, false)
+        Strings.ResourceManager.GetResourceSet(new CultureInfo(culture == "en" ? "" : culture), true, false)
             .Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value);
 
     private static string Placeholders(string text) =>
@@ -92,13 +137,125 @@ public class LanguageTests
     }
 
     [Fact]
-    public void German_HasTheSameTextsAndPlaceholdersAsEnglish()
+    public void EveryTranslation_IsOfferedInSettings()
     {
-        Dictionary<string, string> english = Texts("");
-        Dictionary<string, string> german = Texts("de");
+        IEnumerable<string> files = SourceFiles("Strings.*.resx").Select(f => Path.GetFileName(f).Split('.')[1]);
 
-        Assert.Equal(english.Keys.Order(), german.Keys.Order());
-        Assert.All(english, text => Assert.Equal(Placeholders(text.Value), Placeholders(german[text.Key])));
+        Assert.Equal(files.Append("en").Order(), Languages.Select(row => (string)row[0]).Order());
+    }
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void EveryLanguage_HasTheSameTextsAndPlaceholdersAsEnglish(string language)
+    {
+        Dictionary<string, string> english = Texts("en");
+        Dictionary<string, string> translated = Texts(language);
+
+        Assert.Equal(english.Keys.Order(), translated.Keys.Order());
+        Assert.All(translated, text =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(text.Value));
+            Assert.Equal(Placeholders(english[text.Key]), Placeholders(text.Value));
+
+            if (text.Value.Contains('{'))
+            {
+                string.Format(text.Value, 1, 2, 3); // throws when the braces are wrong
+            }
+        });
+    }
+
+    // everything that is saved, or that names a file, must not change with the language
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void SavedData_IsTheSameInEveryLanguage(string language)
+    {
+        var folders = new TestFolders();
+
+        string[] Saved()
+        {
+            var service = new PreferencesService(folders, new EventAggregator());
+            var saved = new List<string>();
+
+            foreach (DefaultQuality quality in Preferences.DefaultQualities)
+            {
+                Preferences preferences = service.CreateDefault();
+                preferences.DownloadDefaultQuality = quality;
+                service.Save(preferences.Clone());
+                saved.AddRange(Directory.GetFiles(folders.GetAppDataFolder(), "config.xml").Select(File.ReadAllText));
+                Assert.Same(quality, new PreferencesService(folders, new EventAggregator()).CurrentPreferences.DownloadDefaultQuality);
+            }
+
+            foreach (TwitchVideoQuality quality in new[] { TestData.Quality(), new TwitchVideoQuality("audio_only", "Audio Only") })
+            {
+                var parameters = new DownloadParameters(TestData.Video(), [quality], quality, "out", "video.mp4", false);
+                var download = new TwitchVideoDownload(parameters, new string('a', 32));
+                download.SetFailureReason(DownloadService.GetFailureReason(DownloadStage.Chunks, null));
+                var queue = new SavedDownloadQueue { Downloads = [SavedDownload.From(download)] };
+                saved.Add(JsonSerializer.Serialize(queue, SavedDownloadQueueJson.Default.SavedDownloadQueue));
+                saved.Add(new FilenameService().SubstituteWildcards("{channel}-{title}-{res}-{apm}", TestData.Video(), quality));
+            }
+
+            foreach (VideoType type in Enum.GetValues<VideoType>())
+            {
+                var search = new WatchedSearch { Channel = "shroud", VideoType = type };
+                saved.Add(JsonSerializer.Serialize(search) + search.Key + search.LogName);
+            }
+
+            return saved.ToArray();
+        }
+
+        try
+        {
+            string[] english = In("en", Saved);
+
+            Assert.Equal(Preferences.DefaultQualities.Count + 2 * 2 + Enum.GetValues<VideoType>().Length, english.Length);
+            Assert.Equal(english, In(language, Saved));
+        }
+        finally
+        {
+            Directory.Delete(folders.GetAppDataFolder(), true);
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void EveryState_HasItsOwnText(string language)
+    {
+        In(language, () =>
+        {
+            foreach (string[] texts in new[]
+                     {
+                         Enum.GetValues<DownloadState>().Select(s => s.GetText()).ToArray(),
+                         Enum.GetValues<VideoType>().Select(t => t.GetText()).ToArray(),
+                         Enum.GetValues<DownloadStage>().Select(s => DownloadService.GetFailureReason(s, null)).ToArray()
+                     })
+            {
+                Assert.Equal(texts.Length, texts.Distinct().Count());
+            }
+
+            return true;
+        });
+    }
+
+    // the settings file of a version from before there was a language
+    [Fact]
+    public void OldSettingsFile_UsesTheSystemLanguageAndKeepsItsSettings()
+    {
+        var folders = new TestFolders();
+
+        try
+        {
+            File.WriteAllText(Path.Combine(folders.GetAppDataFolder(), "config.xml"),
+                "<Preferences Version=\"4.0.0\"><Search><ChannelName>shroud</ChannelName></Search></Preferences>");
+            Preferences preferences = new PreferencesService(folders, new EventAggregator()).CurrentPreferences;
+
+            Assert.Equal("", preferences.Language);
+            Assert.Equal("shroud", preferences.SearchChannelName);
+        }
+        finally
+        {
+            Directory.Delete(folders.GetAppDataFolder(), true);
+        }
     }
 
     [Theory]

@@ -21,8 +21,9 @@
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch konnte die Anmeldung nicht bestätigen. Bitte versuche es in Twitch Leecher erneut.</value></data>
   <data name="Auth_SignedIn" xml:space="preserve"><value>Bei Twitch Leecher angemeldet</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>Du kannst diesen Tab schließen</value></data>
-  <data name="Settings_Language" xml:space="preserve"><value>SPRACHE</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>SPRACHE (EXPERIMENTELL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Systemsprache</value></data>
+  <data name="Settings_LanguageExperimental" xml:space="preserve"><value>Bitte erstelle ein GitHub-Issue, wenn etwas nicht richtig aussieht</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Ändert sich nach einem Neustart von Twitch Leecher</value></data>
   <data name="Settings_General" xml:space="preserve"><value>Allgemein</value></data>
   <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>TWITCH-KONTO</value></data>
@@ -320,7 +321,7 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Search_Last7Days" xml:space="preserve"><value>Letzte 7 Tage</value></data>
   <data name="Search_30Days" xml:space="preserve"><value>30 Tage</value></data>
   <data name="Search_Last30Days" xml:space="preserve"><value>Letzte 30 Tage</value></data>
-  <data name="Search_Custom" xml:space="preserve"><value>Zeitraum</value></data>
+  <data name="Search_Custom" xml:space="preserve"><value>Eigene</value></data>
   <data name="Search_CustomDateRange" xml:space="preserve"><value>Eigener Zeitraum</value></data>
   <data name="Search_LastNVideos" xml:space="preserve"><value>Letzte N Videos</value></data>
   <data name="Search_Last" xml:space="preserve"><value>Letzte</value></data>

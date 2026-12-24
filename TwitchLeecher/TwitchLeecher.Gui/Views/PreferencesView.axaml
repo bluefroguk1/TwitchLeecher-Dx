@@ -200,6 +200,7 @@
                                           SelectedValue="{Binding CurrentPreferences.Language}" />
                             </StackPanel>
                             <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_LanguageHint}" />
+                            <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_LanguageExperimental}" />
                         </StackPanel>
 
                         <CheckBox IsChecked="{Binding CurrentPreferences.AppCheckForUpdates}">
