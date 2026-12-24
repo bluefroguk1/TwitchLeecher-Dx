@@ -122,14 +122,18 @@
         <Border DockPanel.Dock="Top" Background="{DynamicResource PanelBackgroundBrush}" BorderBrush="{DynamicResource DividerBrush}"
                 BorderThickness="0,0,0,1" Padding="16,14">
             <StackPanel Spacing="8">
-                <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
-                    <TextBlock Grid.Column="0" Text="{Binding SummaryCounts}" FontWeight="SemiBold"
-                               Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
-                    <TextBlock Grid.Column="1" Text="{Binding SummarySize}" FontSize="13" Margin="10,0,0,0"
-                               Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
-                               TextTrimming="CharacterEllipsis" />
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                    <!-- in a narrow window the size goes first, then the counts shorten; the buttons always fit -->
+                    <DockPanel Grid.Column="0">
+                        <TextBlock DockPanel.Dock="Left" Text="{Binding SummaryCounts}" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SummaryCounts}" />
+                        <TextBlock Text="{Binding SummarySize}" FontSize="13" Margin="10,0,0,0"
+                                   Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
                     <!-- Watched searches pill: opens Settings at that section -->
-                    <Button Grid.Column="2" Classes="dl bar pill" Command="{Binding OpenWatchedSearchesCommand}"
+                    <Button Grid.Column="1" Classes="dl bar pill" Command="{Binding OpenWatchedSearchesCommand}"
                             IsVisible="{Binding WatchedSearchesText, Converter={x:Static ObjectConverters.IsNotNull}}"
                             ToolTip.Tip="{x:Static lang:Strings.Downloads_WatchedSearchesQueueNewVideosTip}">
                         <StackPanel Orientation="Horizontal">
@@ -138,7 +142,7 @@
                             <TextBlock Text="{Binding WatchedSearchesText}" />
                         </StackPanel>
                     </Button>
-                    <Button Grid.Column="3" Classes="dl bar" Command="{Binding PauseAllCommand}"
+                    <Button Grid.Column="2" Classes="dl bar" Command="{Binding PauseAllCommand}"
                             IsEnabled="{Binding CanPauseOrResume}">
                         <StackPanel Orientation="Horizontal">
                             <avalonia:Icon Value="fa-solid fa-pause" IsVisible="{Binding CanPauseAll}" />
@@ -146,7 +150,7 @@
                             <TextBlock Text="{Binding PauseAllText}" />
                         </StackPanel>
                     </Button>
-                    <Button Grid.Column="4" Classes="dl bar" Content="{x:Static lang:Strings.Downloads_ClearFinished}"
+                    <Button Grid.Column="3" Classes="dl bar" Content="{x:Static lang:Strings.Downloads_ClearFinished}"
                             Command="{Binding ClearFinishedCommand}" IsEnabled="{Binding HasDownloads}" />
                 </Grid>
                 <ProgressBar Classes="dl" Height="4" CornerRadius="2" Minimum="0" Maximum="100"
