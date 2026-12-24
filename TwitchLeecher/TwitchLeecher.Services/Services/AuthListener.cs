@@ -82,6 +82,8 @@ namespace TwitchLeecher.Services.Services
                                 // the browser went away; the sign-in itself worked
                             }
 
+                            // stopping cuts open connections: give the browser time to receive the page
+                            await Task.Delay(500);
                             httpListener.Stop();
 
                             if (!subOnly)
