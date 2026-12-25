@@ -103,14 +103,14 @@ namespace TwitchLeecher.Services.Services
 
 
         public void ConvertVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress,
-            Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null)
+            Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, string codecs = null)
         {
-            RunFfmpeg(log, setStatus, setProgress, setIsIndeterminate, sourceFile, outputFile, cropInfo, null, cancellationToken, metadataFile);
+            RunFfmpeg(log, setStatus, setProgress, setIsIndeterminate, sourceFile, outputFile, cropInfo, null, cancellationToken, metadataFile, codecs);
         }
 
         public IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus,
             Action<double> setProgress, Action<bool> setIsIndeterminate, TwitchPlaylist vodPlaylist,
-            string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, bool keepParts = false)
+            string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, bool keepParts = false, string codecs = null)
         {
             // Streams init segment + chunks (the exact bytes ConcatParts would write) into ffmpeg's stdin, so no
             // merged intermediate file is needed. stdin is not seekable, so for CropStart ffmpeg reads the chunks
@@ -121,7 +121,7 @@ namespace TwitchLeecher.Services.Services
             {
                 string playlistFile = WriteLocalPlaylist(vodPlaylist, warnings);
                 RunFfmpeg(log, setStatus, setProgress, setIsIndeterminate, playlistFile, Path.GetFullPath(outputFile), cropInfo,
-                    null, cancellationToken, metadataFile);
+                    null, cancellationToken, metadataFile, codecs);
                 return warnings;
             }
 
@@ -164,7 +164,7 @@ namespace TwitchLeecher.Services.Services
                         return;
                     }
                 }
-            }, cancellationToken, metadataFile);
+            }, cancellationToken, metadataFile, codecs);
 
             return warnings;
         }
@@ -465,6 +465,13 @@ namespace TwitchLeecher.Services.Services
             return new[] { "-c:v", encoder, "-preset", "medium", "-crf", q };
         }
 
+        // ffmpeg marks H.265 in an MP4 as "hev1", which macOS shows no thumbnail for; "hvc1" it does. Takes Twitch's codecs
+        // or an encoder name. Not for other codecs: ffmpeg stops with an error.
+        internal static string[] VideoTagArgs(string codec) =>
+            codec != null && new[] { "hvc1", "hev1", "hevc", "x265" }.Any(codec.Contains)
+                ? new[] { "-tag:v", "hvc1" }
+                : Array.Empty<string>();
+
         // ffmpeg lists hardware encoders even without the hardware, so each candidate does a tiny test encode
         private string FindGpuEncoder(string codec)
         {
@@ -561,6 +568,7 @@ namespace TwitchLeecher.Services.Services
 
             List<string> args = new List<string> { "-nostdin", "-y", "-i", file, "-map", "0:v:0?", "-map", "0:a?" };
             args.AddRange(VideoArgs(encoder, quality));
+            args.AddRange(VideoTagArgs(encoder));
             args.AddRange(new[] { "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", tempFile });
 
             foreach (string arg in args)
@@ -652,7 +660,7 @@ namespace TwitchLeecher.Services.Services
 
         private void RunFfmpeg(Action<string> log, Action<string> setStatus, Action<double> setProgress,
             Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo,
-            Action<Stream> feedStdin, CancellationToken cancellationToken = default, string metadataFile = null)
+            Action<Stream> feedStdin, CancellationToken cancellationToken = default, string metadataFile = null, string codecs = null)
         {
             bool piped = feedStdin != null;
 
@@ -705,6 +713,12 @@ namespace TwitchLeecher.Services.Services
             }
             psi.ArgumentList.Add("-c:v");
             psi.ArgumentList.Add("copy");
+
+            foreach (string arg in VideoTagArgs(codecs))
+            {
+                psi.ArgumentList.Add(arg);
+            }
+
             psi.ArgumentList.Add("-c:a");
             psi.ArgumentList.Add("copy");
 
