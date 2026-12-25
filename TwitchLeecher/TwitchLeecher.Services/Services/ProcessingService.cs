@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -315,6 +316,13 @@ namespace TwitchLeecher.Services.Services
             return new[] { "-c:v", encoder, "-preset", "medium", "-crf", q };
         }
 
+        // ffmpeg marks H.265 in an MP4 as "hev1", which some players can't open; "hvc1" they can.
+        // Not for other codecs: ffmpeg stops with an error.
+        internal static string[] VideoTagArgs(string codec) =>
+            codec != null && new[] { "hevc", "x265" }.Any(codec.Contains)
+                ? new[] { "-tag:v", "hvc1" }
+                : Array.Empty<string>();
+
         // ffmpeg lists hardware encoders even without the hardware, so each candidate does a tiny test encode
         private string FindGpuEncoder(string codec)
         {
@@ -409,6 +417,7 @@ namespace TwitchLeecher.Services.Services
 
             List<string> args = new List<string> { "-nostdin", "-y", "-i", file, "-map", "0:v:0?", "-map", "0:a?" };
             args.AddRange(VideoArgs(encoder, quality));
+            args.AddRange(VideoTagArgs(encoder));
             args.AddRange(new[] { "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", tempFile });
 
             foreach (string arg in args)
