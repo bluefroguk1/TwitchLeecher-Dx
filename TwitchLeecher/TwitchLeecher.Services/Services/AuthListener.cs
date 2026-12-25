@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
@@ -128,12 +129,20 @@ namespace TwitchLeecher.Services.Services
         }
 
         private static string Page(string title, string text) =>
-            "<!doctype html><html lang=\"" + Strings.Common_LanguageCode + "\"><head><meta charset=\"utf-8\"><title>Twitch Leecher</title>" +
+            "<!doctype html><html lang=\"" + Strings.Common_LanguageCode + "\"><head><meta charset=\"utf-8\"><title>Twitch Leecher DX</title>" +
             "<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;" +
             "font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#18181b;color:#efeff1}" +
             ".card{text-align:center;padding:40px 48px;border-radius:12px;background:#1f1f23;border-top:4px solid #9146FF}" +
-            "h1{margin:0 0 8px;font-size:24px;color:#bf94ff}p{margin:0;color:#adadb8}</style></head>" +
-            "<body><div class=\"card\"><h1>" + title + "</h1><p>" + text + "</p></div></body></html>";
+            "img{display:block;margin:0 auto 16px}h1{margin:0 0 8px;font-size:24px;color:#bf94ff}p{margin:0;color:#adadb8}</style></head>" +
+            "<body><div class=\"card\"><img alt=\"\" width=\"72\" height=\"72\" src=\"data:image/png;base64," + Logo() + "\"><h1>" + title + "</h1><p>" + text + "</p></div></body></html>";
+
+        private static string Logo()
+        {
+            using Stream logo = typeof(AuthListener).Assembly.GetManifestResourceStream("TL_Icon.png");
+            using var bytes = new MemoryStream();
+            logo.CopyTo(bytes);
+            return Convert.ToBase64String(bytes.GetBuffer(), 0, (int)bytes.Length);
+        }
 
         private static async Task Respond(HttpListenerContext context, int statusCode, string body,
             string contentType = "text/plain; charset=utf-8")

@@ -14,7 +14,7 @@
   <data name="Auth_LinkExpired" xml:space="preserve"><value>Dieser Anmeldelink ist abgelaufen. Bitte starte die Anmeldung in Twitch Leecher erneut.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>Anmeldung fehlgeschlagen</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch konnte die Anmeldung nicht bestätigen. Bitte versuche es in Twitch Leecher erneut.</value></data>
-  <data name="Auth_SignedIn" xml:space="preserve"><value>Bei Twitch Leecher angemeldet</value></data>
+  <data name="Auth_SignedIn" xml:space="preserve"><value>Bei Twitch Leecher DX angemeldet</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>Du kannst diesen Tab schließen</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>SPRACHE (EXPERIMENTELL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Systemsprache</value></data>

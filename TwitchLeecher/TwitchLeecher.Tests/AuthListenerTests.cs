@@ -45,7 +45,11 @@ public class AuthListenerTests
         Assert.Equal(HttpStatusCode.BadRequest, await Get($"access_token=abc&state={code}"));
         _auth.Answer = true;
         Assert.Equal(HttpStatusCode.BadRequest, await Get($"sub_token=&code={code}"));
-        Assert.Equal(HttpStatusCode.OK, await Get($"access_token=abc&state={code}"));
+
+        using var client = new HttpClient();
+        string page = await client.GetStringAsync(Constants.RedirectUrl + $"/?access_token=abc&state={code}");
+        Assert.Contains("<title>Twitch Leecher DX</title>", page);
+        Assert.Contains("src=\"data:image/png;base64,iVBOR", page);
 
         Assert.NotEqual(oldCode, code);
         Assert.True(await _signedIn.Task.WaitAsync(TimeSpan.FromSeconds(10)));

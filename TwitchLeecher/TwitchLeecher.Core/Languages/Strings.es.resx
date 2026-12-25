@@ -14,7 +14,7 @@
   <data name="Auth_LinkExpired" xml:space="preserve"><value>Este enlace de inicio de sesión ha caducado. Vuelve a iniciar sesión desde Twitch Leecher.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>No se pudo iniciar sesión</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch no pudo confirmar el inicio de sesión. Inténtalo de nuevo desde Twitch Leecher.</value></data>
-  <data name="Auth_SignedIn" xml:space="preserve"><value>Sesión iniciada en Twitch Leecher</value></data>
+  <data name="Auth_SignedIn" xml:space="preserve"><value>Sesión iniciada en Twitch Leecher DX</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>Puedes cerrar esta pestaña</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>IDIOMA (EXPERIMENTAL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Idioma del sistema</value></data>

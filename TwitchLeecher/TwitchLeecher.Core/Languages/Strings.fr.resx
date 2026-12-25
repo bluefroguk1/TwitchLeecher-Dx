@@ -14,7 +14,7 @@
   <data name="Auth_LinkExpired" xml:space="preserve"><value>Ce lien de connexion a expiré. Veuillez recommencer la connexion depuis Twitch Leecher.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>Échec de la connexion</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch n'a pas pu confirmer la connexion. Veuillez réessayer depuis Twitch Leecher.</value></data>
-  <data name="Auth_SignedIn" xml:space="preserve"><value>Connecté à Twitch Leecher</value></data>
+  <data name="Auth_SignedIn" xml:space="preserve"><value>Connecté à Twitch Leecher DX</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>Vous pouvez fermer cet onglet</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>LANGUE (EXPÉRIMENTAL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du système</value></data>

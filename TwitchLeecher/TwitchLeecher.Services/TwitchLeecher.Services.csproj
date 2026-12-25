@@ -44,6 +44,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <!-- the logo on the browser sign-in page -->
+    <EmbeddedResource Include="..\TwitchLeecher.Gui\Assets\TL_Icon.png" LogicalName="TL_Icon.png" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\TwitchLeecher.Core\TwitchLeecher.Core.csproj" />
     <ProjectReference Include="..\TwitchLeecher.Shared\TwitchLeecher.Shared.csproj" />
   </ItemGroup>
