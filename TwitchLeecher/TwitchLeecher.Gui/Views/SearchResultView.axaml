@@ -96,6 +96,7 @@
         </Style>
         <!-- play icon over a thumbnail while the pointer is on it (a click opens the video) -->
         <Style Selector="Border.playOverlay">
+            <Setter Property="Background" Value="#66000000" />
             <Setter Property="Opacity" Value="0" />
             <Setter Property="Transitions">
                 <Transitions>
@@ -106,9 +107,9 @@
         <Style Selector="Button.thumb:pointerover Border.playOverlay">
             <Setter Property="Opacity" Value="1" />
         </Style>
-        <!-- not over the preview pictures, it would hide them -->
+        <!-- the preview pictures keep the icon, but are not darkened -->
         <Style Selector="Button.thumb.previewing Border.playOverlay">
-            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
         </Style>
         <!-- The toolbar stays on ONE row. As the pane narrows it shrinks in stages (classes set from SizeChanged):
              tight  = Watch and Hide downloaded lose their text (the tooltips still name them)
@@ -315,7 +316,7 @@
                                             <Grid>
                                                 <Image Source="{Binding Thumbnail^}" Stretch="UniformToFill" />
                                                 <Image Source="{Binding Preview}" Stretch="UniformToFill" />
-                                                <Border Classes="playOverlay" Background="#66000000" IsHitTestVisible="False">
+                                                <Border Classes="playOverlay" IsHitTestVisible="False">
                                                     <Border Width="44" Height="44" CornerRadius="22" Background="#B3000000"
                                                             HorizontalAlignment="Center" VerticalAlignment="Center">
                                                         <avalonia:Icon Value="fa-solid fa-play" Width="16" Height="16"
