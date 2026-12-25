@@ -121,6 +121,15 @@ jobs:
           [ "$usage" = 2 ] && [ "$signin" = 3 ]
           cp -r publish-cli/. publish/
 
+      # The debug files are nearly half of the Windows download and are only needed to trace a crash. The app's own
+      # go in a separate download; those of the graphics libraries are dropped, they come with the NuGet packages.
+      - name: Take the debug files out of the download (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          New-Item -ItemType Directory -Force debug-files | Out-Null
+          Move-Item publish/TwitchLeecher*.pdb, publish/tl.pdb debug-files
+          Remove-Item publish/*.pdb
+
       - name: Artifact name from branch
         shell: bash
         env:
@@ -131,5 +140,13 @@ jobs:
         with:
           name: ${{ env.ARTIFACT }}
           path: publish/
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: runner.os == 'Windows'
+        with:
+          name: ${{ env.ARTIFACT }}-debug-files
+          path: debug-files/
           if-no-files-found: error
           retention-days: 14
