@@ -234,6 +234,12 @@
                                 <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_OpensHiddenClickTheTray}" />
                             </StackPanel>
                         </CheckBox>
+                        <CheckBox IsChecked="{Binding CurrentPreferences.AppResumeOnStartup}">
+                            <StackPanel>
+                                <TextBlock Text="{x:Static lang:Strings.Settings_ResumeOnStartup}" />
+                                <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_ResumeOnStartupHint}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </CheckBox>
 
 
                         <StackPanel Classes="field">

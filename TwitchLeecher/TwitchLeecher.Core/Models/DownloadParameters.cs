@@ -155,6 +155,9 @@ namespace TwitchLeecher.Core.Models
         // waiting (paused) for the off-peak schedule window; cleared when it starts
         public bool WaitForSchedule { get; set; }
 
+        // the off-peak schedule started it, so it is paused again when the window closes
+        public bool StartedBySchedule { get; set; }
+
         // cropping needs the ffmpeg conversion step, which clips don't use
         public bool CanCrop => !_disableConversion && !_video.IsClip;
 

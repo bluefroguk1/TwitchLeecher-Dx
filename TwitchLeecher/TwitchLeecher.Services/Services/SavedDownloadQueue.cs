@@ -56,6 +56,10 @@ namespace TwitchLeecher.Services.Services
         public TimeSpan CropEndTime { get; set; }
         public bool FromWatchedSearch { get; set; }
         public bool WaitForSchedule { get; set; }
+        public bool StartedBySchedule { get; set; }
+
+        // was running or waiting its turn, not paused: "Resume on startup" starts it again
+        public bool Unfinished { get; set; }
 
         public static SavedDownload From(TwitchVideoDownload download)
         {
@@ -97,7 +101,8 @@ namespace TwitchLeecher.Services.Services
                 CropEnd = p.CropEnd,
                 CropEndTime = p.CropEndTime,
                 FromWatchedSearch = p.FromWatchedSearch,
-                WaitForSchedule = p.WaitForSchedule
+                WaitForSchedule = p.WaitForSchedule,
+                StartedBySchedule = p.StartedBySchedule
             };
         }
 

@@ -40,6 +40,8 @@
   <data name="Settings_KeepsWatchedSearchesRunning" xml:space="preserve"><value>So laufen beobachtete Suchen weiter</value></data>
   <data name="Settings_StartMinimisedToTheTray" xml:space="preserve"><value>Minimiert im Infobereich starten</value></data>
   <data name="Settings_OpensHiddenClickTheTray" xml:space="preserve"><value>Startet verborgen; klicke auf das Symbol im Infobereich, um das Fenster zu zeigen</value></data>
+  <data name="Settings_ResumeOnStartup" xml:space="preserve"><value>Beim Start fortsetzen</value></data>
+  <data name="Settings_ResumeOnStartupHint" xml:space="preserve"><value>Unfertige Downloads laufen weiter, wenn Twitch Leecher startet. Von dir pausierte bleiben pausiert</value></data>
   <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Downloads in einem externen Player abspielen</value></data>
   <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Zum Beispiel VLC, statt im Standardprogramm</value></data>
   <data name="Settings_VideoPlayerLabel" xml:space="preserve"><value>VIDEOPLAYER</value></data>
@@ -262,6 +264,7 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch konnte das gespeicherte Zugriffstoken nicht bestätigen. Bitte melde dich erneut an!</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Es laufen noch Downloads. Twitch Leecher trotzdem schließen?</value></data>
   <data name="Main_PausedNextTime" xml:space="preserve"><value>Sie sind beim nächsten Start pausiert.</value></data>
+  <data name="Main_ResumedNextTime" xml:space="preserve"><value>Sie werden beim nächsten Start fortgesetzt.</value></data>
   <data name="Main_Close" xml:space="preserve"><value>Schließen</value></data>
   <data name="MessageBox_Yes" xml:space="preserve"><value>Ja</value></data>
   <data name="MessageBox_No" xml:space="preserve"><value>Nein</value></data>

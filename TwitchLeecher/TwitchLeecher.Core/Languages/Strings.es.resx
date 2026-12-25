@@ -40,6 +40,8 @@
   <data name="Settings_KeepsWatchedSearchesRunning" xml:space="preserve"><value>Mantiene activas las búsquedas seguidas</value></data>
   <data name="Settings_StartMinimisedToTheTray" xml:space="preserve"><value>Abrir minimizado en la bandeja</value></data>
   <data name="Settings_OpensHiddenClickTheTray" xml:space="preserve"><value>Se abre oculto; haz clic en el icono de la bandeja para mostrar la ventana</value></data>
+  <data name="Settings_ResumeOnStartup" xml:space="preserve"><value>Reanudar al iniciar</value></data>
+  <data name="Settings_ResumeOnStartupHint" xml:space="preserve"><value>Las descargas sin terminar continúan al abrir Twitch Leecher. Las que has pausado siguen en pausa</value></data>
   <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Reproducir descargas en un reproductor externo</value></data>
   <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Por ejemplo VLC, en vez del programa predeterminado</value></data>
   <data name="Settings_VideoPlayerLabel" xml:space="preserve"><value>REPRODUCTOR DE VÍDEO</value></data>
@@ -262,6 +264,7 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch no pudo validar el token de acceso guardado. ¡Vuelve a iniciar sesión!</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Todavía hay descargas en curso. ¿Cerrar Twitch Leecher de todos modos?</value></data>
   <data name="Main_PausedNextTime" xml:space="preserve"><value>Estarán en pausa la próxima vez.</value></data>
+  <data name="Main_ResumedNextTime" xml:space="preserve"><value>Se reanudarán la próxima vez.</value></data>
   <data name="Main_Close" xml:space="preserve"><value>Cerrar</value></data>
   <data name="MessageBox_Yes" xml:space="preserve"><value>Sí</value></data>
   <data name="MessageBox_No" xml:space="preserve"><value>No</value></data>

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Threading;
 using TwitchLeecher.Core.Enums;
@@ -13,9 +12,6 @@ namespace TwitchLeecher.Gui.Services
     {
         private readonly IDownloadService _downloadService;
         private readonly IPreferencesService _preferencesService;
-
-        // downloads this service started, so only those are paused again when the window closes
-        private readonly HashSet<string> _startedBySchedule = new HashSet<string>();
 
         private DispatcherTimer _timer;
         private bool? _wasOpen;
@@ -55,7 +51,7 @@ namespace TwitchLeecher.Gui.Services
 
                 // a later switch-on must not see a stale "was open"
                 _wasOpen = null;
-                _startedBySchedule.Clear();
+                ForgetStarted();
                 return;
             }
 
@@ -69,7 +65,7 @@ namespace TwitchLeecher.Gui.Services
                                          (d.DownloadParams.WaitForSchedule || prefs.ScheduleIncludePaused))
                              .ToList())
                 {
-                    _startedBySchedule.Add(download.Id);
+                    download.DownloadParams.StartedBySchedule = true;
                     _downloadService.Resume(download.Id);
                 }
             }
@@ -77,7 +73,7 @@ namespace TwitchLeecher.Gui.Services
             {
                 // window closed: hold what the schedule started, it carries on next time
                 foreach (TwitchVideoDownload download in _downloadService.Downloads
-                             .Where(d => _startedBySchedule.Contains(d.Id) &&
+                             .Where(d => d.DownloadParams.StartedBySchedule &&
                                          (d.DownloadState == DownloadState.Queued || d.CanPause))
                              .ToList())
                 {
@@ -85,10 +81,18 @@ namespace TwitchLeecher.Gui.Services
                     _downloadService.Pause(download.Id);
                 }
 
-                _startedBySchedule.Clear();
+                ForgetStarted();
             }
 
             _wasOpen = open;
+        }
+
+        private void ForgetStarted()
+        {
+            foreach (TwitchVideoDownload download in _downloadService.Downloads.ToList())
+            {
+                download.DownloadParams.StartedBySchedule = false;
+            }
         }
     }
 }

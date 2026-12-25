@@ -73,6 +73,34 @@ public class DownloadServiceTests : IDisposable
         Assert.Equal(saved.Id, service.Downloads.Single().Id);
     }
 
+    [Theory]
+    [InlineData(false, false, false, DownloadState.Paused)] // setting off
+    [InlineData(true, false, false, DownloadState.Queued)]
+    [InlineData(true, true, false, DownloadState.Paused)] // paused by the user
+    [InlineData(true, false, true, DownloadState.Paused)] // started by the schedule, whose window is closed now
+    public void ResumeOnStartup_StartsOnlyWhatWasNotPaused(bool resume, bool paused, bool scheduled, DownloadState expected)
+    {
+        var preferences = new PreferencesService(_folders, new EventAggregator());
+        Preferences settings = preferences.CreateDefault();
+        settings.AppResumeOnStartup = resume;
+        settings.ScheduleEnabled = scheduled;
+        settings.SchedulePauseAtEnd = true;
+        settings.ScheduleStartHour = (DateTime.Now.Hour + 12) % 24;
+        settings.ScheduleEndHour = (DateTime.Now.Hour + 13) % 24;
+        preferences.Save(settings);
+
+        DownloadService closed = Service();
+        closed.Restore();
+        closed.Enqueue(TestData.Params(), paused);
+        closed.Downloads.Single().DownloadParams.StartedBySchedule = scheduled;
+        closed.StopForExit();
+
+        DownloadService started = Service();
+        started.Restore();
+        Assert.Equal(expected, started.Downloads.Single().DownloadState);
+        Assert.Equal(scheduled, started.Downloads.Single().DownloadParams.WaitForSchedule);
+    }
+
     [Fact]
     public void PausedDownload_ShowsItsLogOnlyAfterAnError()
     {

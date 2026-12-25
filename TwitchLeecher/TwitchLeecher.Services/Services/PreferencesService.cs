@@ -35,6 +35,7 @@ namespace TwitchLeecher.Services.Services
         private const string APP_TRAYPROMPTSHOWN_EL = "TrayPromptShown";
         private const string APP_STARTWITHOS_EL = "StartWithOs";
         private const string APP_STARTMINIMISED_EL = "StartMinimised";
+        private const string APP_RESUMEONSTARTUP_EL = "ResumeOnStartup";
 
         private const string SEARCH_EL = "Search";
         private const string SEARCH_FAVCHANNELS_EL = "FavChannels";
@@ -183,6 +184,10 @@ namespace TwitchLeecher.Services.Services
                 XElement appStartMinimisedEl = new XElement(APP_STARTMINIMISED_EL);
                 appStartMinimisedEl.SetValue(preferences.AppStartMinimised);
                 appEl.Add(appStartMinimisedEl);
+
+                XElement appResumeOnStartupEl = new XElement(APP_RESUMEONSTARTUP_EL);
+                appResumeOnStartupEl.SetValue(preferences.AppResumeOnStartup);
+                appEl.Add(appResumeOnStartupEl);
 
                 // Search
                 RangeObservableCollection<string> favChannels = preferences.SearchFavouriteChannels;
@@ -379,6 +384,7 @@ namespace TwitchLeecher.Services.Services
                 Read(appEl, APP_TRAYPROMPTSHOWN_EL, el => preferences.AppTrayPromptShown = el.GetValueAsBool());
                 Read(appEl, APP_STARTWITHOS_EL, el => preferences.AppStartWithOs = el.GetValueAsBool());
                 Read(appEl, APP_STARTMINIMISED_EL, el => preferences.AppStartMinimised = el.GetValueAsBool());
+                Read(appEl, APP_RESUMEONSTARTUP_EL, el => preferences.AppResumeOnStartup = el.GetValueAsBool());
                 Read(appEl, APP_THEME, el =>
                 {
                     string theme = el.GetValueAsString();
@@ -486,6 +492,7 @@ namespace TwitchLeecher.Services.Services
                 AppTrayPromptShown = false,
                 AppStartWithOs = false,
                 AppStartMinimised = false,
+                AppResumeOnStartup = false,
                 SearchChannelName = null,
                 SearchVideoType = VideoType.Broadcast,
                 SearchLoadLimitType = LoadLimitType.Timespan,

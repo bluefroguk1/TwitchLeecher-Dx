@@ -40,6 +40,8 @@
   <data name="Settings_KeepsWatchedSearchesRunning" xml:space="preserve"><value>Les recherches suivies restent actives</value></data>
   <data name="Settings_StartMinimisedToTheTray" xml:space="preserve"><value>Démarrer réduit dans la zone de notification</value></data>
   <data name="Settings_OpensHiddenClickTheTray" xml:space="preserve"><value>Démarre masqué ; cliquez sur l'icône de la zone de notification pour afficher la fenêtre</value></data>
+  <data name="Settings_ResumeOnStartup" xml:space="preserve"><value>Reprendre au démarrage</value></data>
+  <data name="Settings_ResumeOnStartupHint" xml:space="preserve"><value>Les téléchargements inachevés reprennent au démarrage de Twitch Leecher. Ceux que vous avez mis en pause le restent</value></data>
   <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Lire les téléchargements dans un lecteur externe</value></data>
   <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Par exemple VLC, au lieu du programme par défaut</value></data>
   <data name="Settings_VideoPlayerLabel" xml:space="preserve"><value>LECTEUR VIDÉO</value></data>
@@ -262,6 +264,7 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch n'a pas pu valider le jeton d'accès enregistré. Veuillez vous reconnecter !</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Des téléchargements sont encore en cours. Fermer Twitch Leecher quand même ?</value></data>
   <data name="Main_PausedNextTime" xml:space="preserve"><value>Ils seront en pause la prochaine fois.</value></data>
+  <data name="Main_ResumedNextTime" xml:space="preserve"><value>Ils reprendront la prochaine fois.</value></data>
   <data name="Main_Close" xml:space="preserve"><value>Fermer</value></data>
   <data name="MessageBox_Yes" xml:space="preserve"><value>Oui</value></data>
   <data name="MessageBox_No" xml:space="preserve"><value>Non</value></data>

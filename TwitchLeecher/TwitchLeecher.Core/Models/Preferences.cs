@@ -43,6 +43,8 @@ namespace TwitchLeecher.Core.Models
 
         private bool _appStartMinimised;
 
+        private bool _appResumeOnStartup;
+
 
         private RangeObservableCollection<string> _searchFavouriteChannels;
 
@@ -163,6 +165,12 @@ namespace TwitchLeecher.Core.Models
         {
             get { return _appStartMinimised; }
             set { SetProperty(ref _appStartMinimised, value); }
+        }
+
+        public bool AppResumeOnStartup
+        {
+            get { return _appResumeOnStartup; }
+            set { SetProperty(ref _appResumeOnStartup, value); }
         }
 
 
@@ -598,6 +606,7 @@ namespace TwitchLeecher.Core.Models
                 AppTrayPromptShown = AppTrayPromptShown,
                 AppStartWithOs = AppStartWithOs,
                 AppStartMinimised = AppStartMinimised,
+                AppResumeOnStartup = AppResumeOnStartup,
                 MiscUseExternalPlayer = MiscUseExternalPlayer,
                 MiscExternalPlayer = MiscExternalPlayer,
                 SearchChannelName = SearchChannelName,

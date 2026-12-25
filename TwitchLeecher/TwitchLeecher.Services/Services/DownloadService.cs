@@ -72,6 +72,9 @@ namespace TwitchLeecher.Services.Services
 
         private volatile bool _paused;
 
+        // running or waiting when the app closed; by the time the queue is saved they are parked as paused
+        private readonly HashSet<string> _stoppedForExit = new HashSet<string>();
+
         // one video is joined, converted and compressed at a time, while the next one may already download
         private readonly SemaphoreSlim _processingGate = new SemaphoreSlim(1);
 
@@ -1556,6 +1559,7 @@ namespace TwitchLeecher.Services.Services
                 if (download.DownloadState == DownloadState.Queued)
                 {
                     download.SetDownloadState(DownloadState.Paused);
+                    SaveQueue();
                 }
                 else if (download.CanPause &&
                          _downloadTasks.TryGetValue(id, out DownloadTask downloadTask))
@@ -1580,6 +1584,7 @@ namespace TwitchLeecher.Services.Services
                 {
                     download.DownloadParams.WaitForSchedule = false;
                     download.SetDownloadState(DownloadState.Queued);
+                    SaveQueue();
                 }
             }
         }
@@ -1681,6 +1686,8 @@ namespace TwitchLeecher.Services.Services
 
             lock (_changeDownloadLockObject)
             {
+                _stoppedForExit.UnionWith(_downloads.Where(IsUnfinished).Select(d => d.Id));
+
                 foreach (KeyValuePair<string, DownloadTask> entry in _downloadTasks)
                 {
                     TwitchVideoDownload download = _downloads.FirstOrDefault(d => d.Id == entry.Key);
@@ -1753,8 +1760,27 @@ namespace TwitchLeecher.Services.Services
                             continue;
                         }
 
-                        // paused, so nothing starts by itself (a metered link, or a start with Windows)
-                        download.SetDownloadState(DownloadState.Paused);
+                        Preferences prefs = _preferencesService.CurrentPreferences;
+
+                        // paused unless the user chose otherwise, so nothing starts by itself (a metered link, or a start with Windows)
+                        if (!prefs.AppResumeOnStartup || !item.Unfinished)
+                        {
+                            download.SetDownloadState(DownloadState.Paused);
+                        }
+                        else if (item.StartedBySchedule)
+                        {
+                            // the schedule's window may have closed while the app was
+                            if (prefs.SchedulePauseAtEnd && !DownloadSchedule.IsOpen(prefs, DateTime.Now))
+                            {
+                                download.DownloadParams.WaitForSchedule = true;
+                                download.SetDownloadState(DownloadState.Paused);
+                            }
+                            else
+                            {
+                                download.DownloadParams.StartedBySchedule = true;
+                            }
+                        }
+
                         _downloads.Add(download);
                     }
                 }
@@ -1806,7 +1832,9 @@ namespace TwitchLeecher.Services.Services
                                  d.DownloadState == DownloadState.Downloading || d.DownloadState == DownloadState.Queued ||
                                  d.DownloadState == DownloadState.Paused))
                     {
-                        queue.Downloads.Add(SavedDownload.From(d));
+                        SavedDownload saved = SavedDownload.From(d);
+                        saved.Unfinished = _stoppedForExit.Contains(d.Id) || IsUnfinished(d);
+                        queue.Downloads.Add(saved);
                     }
                 }
 
@@ -1823,6 +1851,11 @@ namespace TwitchLeecher.Services.Services
                 // shortcut: a failed save is dropped silently (the queue just isn't kept), add logging if it ever matters
             }
         }
+
+        // one the user is just pausing or canceling does not count
+        private static bool IsUnfinished(TwitchVideoDownload download) =>
+            !download.PauseRequested && !download.CancelRequested &&
+            download.DownloadState is DownloadState.Downloading or DownloadState.Queued;
 
         private static void TryCopy(string source, string target)
         {

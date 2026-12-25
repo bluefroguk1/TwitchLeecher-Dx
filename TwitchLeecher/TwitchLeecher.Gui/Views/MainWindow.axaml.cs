@@ -189,7 +189,7 @@ namespace TwitchLeecher.Gui.Views
             {
                 _exitConfirmed = await _dialogService.ShowMessageBox(
                     Strings.Main_CloseWhileDownloading + Environment.NewLine + Environment.NewLine +
-                    Strings.Main_PausedNextTime,
+                    (_preferencesService.CurrentPreferences.AppResumeOnStartup ? Strings.Main_ResumedNextTime : Strings.Main_PausedNextTime),
                     Strings.Main_Close, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
                 return _exitConfirmed;
