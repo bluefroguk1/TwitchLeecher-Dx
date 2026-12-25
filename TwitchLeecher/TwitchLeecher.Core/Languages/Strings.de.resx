@@ -215,6 +215,7 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Downloads_PausedAt" xml:space="preserve"><value>Pausiert bei {0} %</value></data>
   <data name="Downloads_ReasonPausedAt" xml:space="preserve"><value>{0} · pausiert bei {1} %</value></data>
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Gespeichert in {0}</value></data>
+  <data name="Downloads_SavedToNoCaptions" xml:space="preserve"><value>Dieses Video hat keine Untertitel · Gespeichert in {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Gespeichert in {0} mit Warnungen, siehe Protokoll</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Fehlgeschlagen</value></data>
   <data name="Downloads_CountDownloading" xml:space="preserve"><value>{0} aktiv</value></data>

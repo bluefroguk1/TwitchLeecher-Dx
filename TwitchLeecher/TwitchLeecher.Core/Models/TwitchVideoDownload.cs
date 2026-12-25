@@ -10,7 +10,7 @@ namespace TwitchLeecher.Core.Models
 {
     public class TwitchVideoDownload : BindableBase
     {
-        // messages that tl also looks for in the log
+        // messages that DetailLine and tl also look for in the log
         public const string NO_CAPTIONS = "This video has no captions, so no subtitles were saved";
         public const string SUBTITLES_FAILED = "Subtitles could not be saved";
 
@@ -326,7 +326,9 @@ namespace TwitchLeecher.Core.Models
                         return BytesDownloaded > 0 ? string.Format(Strings.Downloads_PausedAt, Progress.ToString("0")) : Strings.State_Paused;
 
                     case DownloadState.Done:
-                        return string.Format(Strings.Downloads_SavedTo, DownloadParams.Folder);
+                        // subtitles were asked for, but the video has none: no warning, but worth saying
+                        return string.Format(Log.Contains(NO_CAPTIONS) ? Strings.Downloads_SavedToNoCaptions : Strings.Downloads_SavedTo,
+                            DownloadParams.Folder);
 
                     case DownloadState.CompletedWithWarning:
                         return string.Format(Strings.Downloads_SavedToWithWarnings, DownloadParams.Folder);
