@@ -22,6 +22,17 @@
         <PublishAot>true</PublishAot>
     </PropertyGroup>
 
+    <!-- The native build has to be handed the translations (Core's Strings.<language>.resx). .NET 10 finds them by itself;
+         .NET 11 only looks at those of NuGet packages and of this project, so the app would be in English only.
+         This adds the ones it missed: none on .NET 10. -->
+    <Target Name="AddTranslationsToNativeBuild" AfterTargets="ComputeIlcCompileInputs" Condition="'$(PublishAot)' == 'true'">
+        <ItemGroup>
+            <MissedTranslation Include="@(ReferenceSatellitePaths)" Exclude="@(IlcSatelliteAssembly)" />
+            <IlcSatelliteAssembly Include="@(MissedTranslation)" />
+        </ItemGroup>
+        <Message Importance="high" Text="Translations in the native build: @(IlcSatelliteAssembly->Count()), added here: @(MissedTranslation->Count())" />
+    </Target>
+
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="12.1.6" />
         <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
