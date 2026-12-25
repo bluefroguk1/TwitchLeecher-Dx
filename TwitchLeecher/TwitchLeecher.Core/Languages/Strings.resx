@@ -170,6 +170,8 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="DownloadDialog_To" xml:space="preserve"><value>to</value></data>
   <data name="DownloadDialog_To2" xml:space="preserve"><value>To</value></data>
   <data name="DownloadDialog_WholeVideo" xml:space="preserve"><value>Whole video</value></data>
+  <data name="DownloadDialog_Chapters" xml:space="preserve"><value>Chapters</value></data>
+  <data name="DownloadDialog_ClickAChapter" xml:space="preserve"><value>Click a chapter to download only that part</value></data>
   <data name="DownloadDialog_WhatDoesThisMean" xml:space="preserve"><value>What does this mean?</value></data>
   <data name="DownloadDialog_TwitchSilencedThesePartsUsually" xml:space="preserve"><value>Twitch silenced these parts, usually because of copyrighted music. The download works, but those parts have no sound. If conversion fails or the audio is wrong, turn off conversion in Settings and download again.</value></data>
   <data name="DownloadDialog_SomePartsOfThisVideo" xml:space="preserve"><value>Some parts of this video are muted by Twitch.</value></data>

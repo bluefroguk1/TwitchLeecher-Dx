@@ -27,6 +27,8 @@ namespace TwitchLeecher.Gui.ViewModels
         private List<IImage> _previewFrames;
         private bool _previewsLoading;
         private int _previewInterval;
+        private List<ChapterItem> _chapters;
+        private ChapterItem _pointedChapter;
 
         private ICommand _downloadCommand;
         private ICommand _cancelCommand;
@@ -110,6 +112,7 @@ namespace TwitchLeecher.Gui.ViewModels
                     // reserve the preview boxes from the first frame, so the dialog doesn't grow when they arrive
                     _previewsLoading = true;
                     _ = LoadPreviewsAsync(_downloadParams);
+                    _ = LoadChaptersAsync(_downloadParams);
                 }
             }
         }
@@ -230,6 +233,38 @@ namespace TwitchLeecher.Gui.ViewModels
             get { return FrameAt(RangeEndTime); }
         }
 
+        // null until loaded, and for a video with fewer than two chapters
+        public IReadOnlyList<ChapterItem> Chapters
+        {
+            get { return _chapters; }
+        }
+
+        // the lines on the filmstrip; the start of the video needs none
+        public IReadOnlyList<double> ChapterMarkers
+        {
+            get { return _chapters?.Select(c => c.StartSeconds).Where(s => s > 0).ToList(); }
+        }
+
+        // the chapter under the mouse or with the keyboard focus
+        public ChapterItem PointedChapter
+        {
+            get { return _pointedChapter; }
+            set
+            {
+                SetProperty(ref _pointedChapter, value, nameof(PointedChapter));
+                FirePropertyChanged(nameof(ChapterInfo));
+            }
+        }
+
+        // names are cut off in a short chapter's button, so the line below the bar shows them in full
+        public string ChapterInfo
+        {
+            get
+            {
+                return (_pointedChapter ?? _chapters?.Find(c => c.IsSelected))?.Label ?? Strings.DownloadDialog_ClickAChapter;
+            }
+        }
+
         public ICommand DownloadCommand
         {
             get
@@ -304,6 +339,22 @@ namespace TwitchLeecher.Gui.ViewModels
             SetRange(TimeSpan.Zero, _downloadParams.Video.Length);
         }
 
+        [RelayCommand]
+        private void SelectChapter(ChapterItem item)
+        {
+            SetRange(item.Chapter.Start, item.Chapter.End);
+        }
+
+        private void UpdateSelectedChapter()
+        {
+            foreach (ChapterItem item in _chapters ?? [])
+            {
+                item.IsSelected = item.Chapter.Start == RangeStartTime && item.Chapter.End == RangeEndTime;
+            }
+
+            FirePropertyChanged(nameof(ChapterInfo));
+        }
+
         private void SetRange(TimeSpan start, TimeSpan end)
         {
             TimeSpan length = _downloadParams.Video.Length;
@@ -320,6 +371,7 @@ namespace TwitchLeecher.Gui.ViewModels
             FirePropertyChanged(nameof(RangeEndText));
             FirePropertyChanged(nameof(StartPreview));
             FirePropertyChanged(nameof(EndPreview));
+            UpdateSelectedChapter();
         }
 
         // accepts H:MM:SS, MM:SS or SS
@@ -438,6 +490,34 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 // previews are optional; the plain range bar stays
                 Console.WriteLine("Could not load video previews: " + ex.Message);
+            }
+        }
+
+        private async Task LoadChaptersAsync(DownloadParameters downloadParams)
+        {
+            try
+            {
+                TwitchVideo video = downloadParams.Video;
+                List<(TimeSpan Start, string Game)> starts = await Task.Run(() => _apiService.GetChapters(video.Id));
+
+                // whole seconds, like the handles and the From/to fields
+                starts = starts.Select(c => (TimeSpan.FromSeconds(Math.Floor(c.Start.TotalSeconds)), c.Game)).ToList();
+                List<TwitchChapter> chapters = TwitchChapter.Split(starts, TimeSpan.Zero, video.Length);
+
+                if (chapters.Count < 2 || downloadParams != _downloadParams)
+                {
+                    return;
+                }
+
+                _chapters = chapters.Select(c => new ChapterItem(c)).ToList();
+                FirePropertyChanged(nameof(Chapters));
+                FirePropertyChanged(nameof(ChapterMarkers));
+                UpdateSelectedChapter();
+            }
+            catch (Exception ex)
+            {
+                // chapters are optional; the range can still be set by hand
+                Console.WriteLine("Could not load video chapters: " + ex.Message);
             }
         }
 

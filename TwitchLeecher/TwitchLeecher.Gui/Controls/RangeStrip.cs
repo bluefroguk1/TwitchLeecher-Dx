@@ -25,6 +25,10 @@ namespace TwitchLeecher.Gui.Controls
         public static readonly StyledProperty<double> EndProperty =
             AvaloniaProperty.Register<RangeStrip, double>(nameof(End), defaultBindingMode: BindingMode.TwoWay);
 
+        // seconds at which a chapter starts, drawn as lines across the strip
+        public static readonly StyledProperty<IReadOnlyList<double>> MarkersProperty =
+            AvaloniaProperty.Register<RangeStrip, IReadOnlyList<double>>(nameof(Markers));
+
         // theme brushes, set from XAML with DynamicResource so a theme switch re-renders
         public static readonly StyledProperty<IBrush> TrackBrushProperty =
             AvaloniaProperty.Register<RangeStrip, IBrush>(nameof(TrackBrush));
@@ -38,6 +42,10 @@ namespace TwitchLeecher.Gui.Controls
         // translucent overlay, readable on every theme
         private static readonly IBrush DimBrush = new SolidColorBrush(Color.FromArgb(184, 15, 15, 18));
 
+        // white on a dark edge, readable on every picture
+        private static readonly IPen MarkerEdgePen = new Pen(new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), 4);
+        private static readonly IPen MarkerPen = new Pen(Brushes.White, 2);
+
         private bool? _draggingStart;
 
         // handles closer than this overlap on screen, so which one is meant is decided by the drag direction
@@ -47,7 +55,7 @@ namespace TwitchLeecher.Gui.Controls
 
         static RangeStrip()
         {
-            AffectsRender<RangeStrip>(FramesProperty, DurationProperty, StartProperty, EndProperty,
+            AffectsRender<RangeStrip>(FramesProperty, DurationProperty, StartProperty, EndProperty, MarkersProperty,
                 TrackBrushProperty, AccentBrushProperty, GapBrushProperty);
         }
 
@@ -73,6 +81,12 @@ namespace TwitchLeecher.Gui.Controls
         {
             get => GetValue(EndProperty);
             set => SetValue(EndProperty, value);
+        }
+
+        public IReadOnlyList<double> Markers
+        {
+            get => GetValue(MarkersProperty);
+            set => SetValue(MarkersProperty, value);
         }
 
         public IBrush TrackBrush
@@ -130,6 +144,13 @@ namespace TwitchLeecher.Gui.Controls
 
                 context.FillRectangle(DimBrush, new Rect(0, 0, x1, height));
                 context.FillRectangle(DimBrush, new Rect(x2, 0, Math.Max(0, width - x2), height));
+
+                foreach (double marker in Markers ?? [])
+                {
+                    double x = ToX(marker);
+                    context.DrawLine(MarkerEdgePen, new Point(x, 0), new Point(x, height));
+                    context.DrawLine(MarkerPen, new Point(x, 0), new Point(x, height));
+                }
             }
 
             context.DrawRectangle(null, selectionPen, new Rect(x1, 1, Math.Max(0, x2 - x1), Math.Max(0, height - 2)), 4, 4);

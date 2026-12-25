@@ -170,6 +170,8 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="DownloadDialog_To" xml:space="preserve"><value>a</value></data>
   <data name="DownloadDialog_To2" xml:space="preserve"><value>Até</value></data>
   <data name="DownloadDialog_WholeVideo" xml:space="preserve"><value>Vídeo inteiro</value></data>
+  <data name="DownloadDialog_Chapters" xml:space="preserve"><value>Capítulos</value></data>
+  <data name="DownloadDialog_ClickAChapter" xml:space="preserve"><value>Clique em um capítulo para baixar só essa parte</value></data>
   <data name="DownloadDialog_WhatDoesThisMean" xml:space="preserve"><value>O que isso significa?</value></data>
   <data name="DownloadDialog_TwitchSilencedThesePartsUsually" xml:space="preserve"><value>A Twitch silenciou essas partes, geralmente por causa de música com direitos autorais. O download funciona, mas essas partes ficam sem som. Se a conversão falhar ou o áudio estiver errado, desative a conversão nas Configurações e baixe de novo.</value></data>
   <data name="DownloadDialog_SomePartsOfThisVideo" xml:space="preserve"><value>Algumas partes deste vídeo foram silenciadas pela Twitch.</value></data>
