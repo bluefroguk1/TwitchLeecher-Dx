@@ -217,6 +217,7 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Downloads_PausedAt" xml:space="preserve"><value>Pausado em {0}%</value></data>
   <data name="Downloads_ReasonPausedAt" xml:space="preserve"><value>{0} · pausado em {1}%</value></data>
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Salvo em {0}</value></data>
+  <data name="Downloads_SavedToNoCaptions" xml:space="preserve"><value>Este vídeo não tem legendas · Salvo em {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Salvo em {0} com avisos, veja o log</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Falhou</value></data>
   <data name="Downloads_CountDownloading" xml:space="preserve"><value>Baixando: {0}</value></data>

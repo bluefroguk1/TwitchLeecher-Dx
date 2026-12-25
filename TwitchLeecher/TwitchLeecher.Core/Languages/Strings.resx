@@ -217,6 +217,7 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Downloads_PausedAt" xml:space="preserve"><value>Paused at {0}%</value></data>
   <data name="Downloads_ReasonPausedAt" xml:space="preserve"><value>{0} · paused at {1}%</value></data>
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Saved to {0}</value></data>
+  <data name="Downloads_SavedToNoCaptions" xml:space="preserve"><value>This video has no captions · Saved to {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Saved to {0} with warnings, see log</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Failed</value></data>
   <data name="Downloads_CountDownloading" xml:space="preserve"><value>{0} downloading</value></data>

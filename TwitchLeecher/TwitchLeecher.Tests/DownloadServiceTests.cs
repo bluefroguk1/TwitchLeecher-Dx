@@ -111,4 +111,16 @@ public class DownloadServiceTests : IDisposable
         download.SetFailureReason("Network error");
         Assert.True(download.ShowsLog);
     }
+
+    [Fact]
+    public void FinishedDownload_SaysWhenTheVideoHasNoCaptions()
+    {
+        var download = new TwitchVideoDownload(TestData.Params());
+        download.SetDownloadState(DownloadState.Done);
+        Assert.StartsWith("Saved to ", download.DetailLine);
+
+        download.AppendLog(TwitchVideoDownload.NO_CAPTIONS);
+        Assert.StartsWith("This video has no captions", download.DetailLine);
+        Assert.EndsWith(download.DownloadParams.Folder, download.DetailLine);
+    }
 }

@@ -217,6 +217,7 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="Downloads_PausedAt" xml:space="preserve"><value>En pause à {0} %</value></data>
   <data name="Downloads_ReasonPausedAt" xml:space="preserve"><value>{0} · en pause à {1} %</value></data>
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Enregistré dans {0}</value></data>
+  <data name="Downloads_SavedToNoCaptions" xml:space="preserve"><value>Cette vidéo n'a pas de sous-titres · Enregistré dans {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Enregistré dans {0} avec des avertissements, voir le journal</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Échec</value></data>
   <data name="Downloads_CountDownloading" xml:space="preserve"><value>En cours : {0}</value></data>

@@ -217,6 +217,7 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Downloads_PausedAt" xml:space="preserve"><value>En pausa al {0} %</value></data>
   <data name="Downloads_ReasonPausedAt" xml:space="preserve"><value>{0} · en pausa al {1} %</value></data>
   <data name="Downloads_SavedTo" xml:space="preserve"><value>Guardado en {0}</value></data>
+  <data name="Downloads_SavedToNoCaptions" xml:space="preserve"><value>Este vídeo no tiene subtítulos · Guardado en {0}</value></data>
   <data name="Downloads_SavedToWithWarnings" xml:space="preserve"><value>Guardado en {0} con avisos; consulta el registro</value></data>
   <data name="Downloads_Failed" xml:space="preserve"><value>Error en la descarga</value></data>
   <data name="Downloads_CountDownloading" xml:space="preserve"><value>En curso: {0}</value></data>
