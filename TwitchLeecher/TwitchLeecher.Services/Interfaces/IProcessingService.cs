@@ -11,7 +11,7 @@ namespace TwitchLeecher.Services.Interfaces
 
         IEnumerable<string> ConcatParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, TwitchPlaylist vodPlaylist, string concatFile, CancellationToken cancellationToken);
 
-        void ConvertVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null);
+        void ConvertVideo(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, string sourceFile, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, string codecs = null);
 
         // Re-encodes a finished video to save space. Replaces the file only if the result is smaller;
         // returns a warning to show, or null.
@@ -20,6 +20,6 @@ namespace TwitchLeecher.Services.Interfaces
         // Writes the closed captions inside a video to an .srt file. Returns false if the video has none.
         bool SaveSubtitles(Action<string> log, string videoFile, string codecs, string srtFile, string tempDir, TimeSpan length, CancellationToken cancellationToken);
 
-        IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, TwitchPlaylist vodPlaylist, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, bool keepParts = false);
+        IEnumerable<string> ConvertParts(Action<string> log, Action<string> setStatus, Action<double> setProgress, Action<bool> setIsIndeterminate, TwitchPlaylist vodPlaylist, string outputFile, CropInfo cropInfo, CancellationToken cancellationToken, string metadataFile = null, bool keepParts = false, string codecs = null);
     }
 }

@@ -341,7 +341,7 @@ namespace TwitchLeecher.Services.Services
                                 try
                                 {
                                     processingWarnings = _processingService.ConvertParts(log, setStatus, setProgress,
-                                        setIsIndeterminate, vodPlaylist, outputFile, cropInfo, cancellationToken, metadataFile, keepTsOnFailure);
+                                        setIsIndeterminate, vodPlaylist, outputFile, cropInfo, cancellationToken, metadataFile, keepTsOnFailure, quality.Codecs);
                                 }
                                 catch (Exception ex) when (ex is not OperationCanceledException && keepTsOnFailure)
                                 {
@@ -366,7 +366,7 @@ namespace TwitchLeecher.Services.Services
                                     try
                                     {
                                         _processingService.ConvertVideo(log, setStatus, setProgress, setIsIndeterminate,
-                                            concatFile, outputFile, cropInfo, cancellationToken, metadataFile);
+                                            concatFile, outputFile, cropInfo, cancellationToken, metadataFile, quality.Codecs);
                                     }
                                     catch (Exception ex) when (ex is not OperationCanceledException && keepTsOnFailure && File.Exists(concatFile))
                                     {
