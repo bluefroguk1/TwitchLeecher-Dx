@@ -336,3 +336,6 @@ ASALocalRun/
 
 # downloaded at build time (see TwitchLeecher.Services.csproj)
 /TwitchLeecher/Libraries/ffmpeg.exe
+
+# local tool state
+handoff-nudge-state.json
