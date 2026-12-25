@@ -130,7 +130,7 @@
                                    TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SummaryCounts}" />
                         <TextBlock Text="{Binding SummarySize}" FontSize="13" Margin="10,0,0,0"
                                    Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
-                                   TextTrimming="CharacterEllipsis" />
+                                   TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SummarySize}" />
                     </DockPanel>
                     <!-- Watched searches pill: opens Settings at that section -->
                     <Button Grid.Column="1" Classes="dl bar pill" Command="{Binding OpenWatchedSearchesCommand}"

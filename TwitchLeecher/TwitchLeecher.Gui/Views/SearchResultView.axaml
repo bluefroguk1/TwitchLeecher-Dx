@@ -146,6 +146,10 @@
         <Style Selector="Grid.toolbar.tiny TextBlock.title">
             <Setter Property="MaxWidth" Value="90" />
         </Style>
+        <!-- "Video IDs" and the like: no avatar, star or Watch button next to it, so there is room for longer languages -->
+        <Style Selector="Grid.toolbar.tiny TextBlock.title.wide">
+            <Setter Property="MaxWidth" Value="150" />
+        </Style>
         <Style Selector="Grid.toolbar ComboBox.sort">
             <Setter Property="MinWidth" Value="130" />
             <Setter Property="Transitions">
@@ -201,7 +205,7 @@
                                 IsVisible="{Binding IsChannelSearch}">
                             <Image Source="{Binding ChannelAvatar}" Stretch="UniformToFill" />
                         </Border>
-                        <TextBlock Classes="title" Text="{Binding SearchTitle}" FontSize="16" FontWeight="SemiBold"
+                        <TextBlock Classes="title" Classes.wide="{Binding !IsChannelSearch}" Text="{Binding SearchTitle}" FontSize="16" FontWeight="SemiBold"
                                    TextTrimming="CharacterEllipsis"
                                    Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
                         <Button Classes="star" Classes.fav="{Binding IsFavourite}"
