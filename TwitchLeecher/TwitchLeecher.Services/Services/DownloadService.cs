@@ -236,7 +236,9 @@ namespace TwitchLeecher.Services.Services
                             // A paused download keeps its temp folder with the chunks already fetched.
                             bool resuming = Directory.Exists(tempDir);
 
-                            log(resuming ? "Download task has been resumed!" : "Download task has been started!");
+                            // the log still ends with the pause message, unless the app was restarted since
+                            log((download.Log.Length > 0 ? Environment.NewLine + Environment.NewLine : "") +
+                                (resuming ? "Download task has been resumed!" : "Download task has been started!"));
 
                             WriteDownloadInfo(log, downloadParams, ffmpegFile, tempDir);
 
@@ -1110,7 +1112,8 @@ namespace TwitchLeecher.Services.Services
                 }
                 else
                 {
-                    warnings.Add(TwitchVideoDownload.NO_CAPTIONS);
+                    // most streams have none, so this is no warning
+                    log(Environment.NewLine + TwitchVideoDownload.NO_CAPTIONS);
                 }
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
