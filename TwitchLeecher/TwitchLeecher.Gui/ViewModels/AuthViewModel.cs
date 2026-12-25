@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 using TwitchLeecher.Core.Constants;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Services.Interfaces;
@@ -63,12 +62,7 @@ namespace TwitchLeecher.Gui.ViewModels
                 lock (_commandLockObject)
                 {
                     string state = _authListener.StartListenForToken();
-                    var psi = new ProcessStartInfo(Constants.AuthorizeUrl(state))
-                    {
-                        UseShellExecute = true,
-                        Verb = "open"
-                    };
-                    Process.Start(psi);
+                    _dialogService.OpenInBrowser(Constants.AuthorizeUrl(state));
                 }
             }
             catch (Exception ex)
