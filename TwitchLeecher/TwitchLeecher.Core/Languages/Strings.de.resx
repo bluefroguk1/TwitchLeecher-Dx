@@ -16,6 +16,7 @@
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch konnte die Anmeldung nicht bestätigen. Bitte versuche es in Twitch Leecher erneut.</value></data>
   <data name="Auth_SignedIn" xml:space="preserve"><value>Bei Twitch Leecher DX angemeldet</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>Du kannst diesen Tab schließen</value></data>
+  <data name="Auth_SubOnlyOn" xml:space="preserve"><value>Downloads nur für Abonnenten sind eingeschaltet</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>SPRACHE (EXPERIMENTELL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Systemsprache</value></data>
   <data name="Settings_LanguageExperimental" xml:space="preserve"><value>Bitte erstelle ein GitHub-Issue, wenn etwas nicht richtig aussieht</value></data>
@@ -29,6 +30,9 @@
   <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Aus</value></data>
   <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Einrichten</value></data>
   <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Downloads nur für Abonnenten einrichten</value></data>
+  <data name="Settings_SubOnlyTurnOff" xml:space="preserve"><value>Ausschalten</value></data>
+  <data name="Settings_SubOnlyTurnOffName" xml:space="preserve"><value>Downloads nur für Abonnenten ausschalten</value></data>
+  <data name="Settings_SubOnlyHint" xml:space="preserve"><value>Für Videos von Kanälen, die du abonniert hast. Schaltet sich aus, wenn du Twitch Leecher schließt.</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>DESIGN</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Nach Updates suchen</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Benachrichtigen, wenn eine neue Version von Twitch Leecher erscheint</value></data>
@@ -354,8 +358,19 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="VideoType_Uploads" xml:space="preserve"><value>Uploads</value></data>
   <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Downloads nur für Abonnenten</value></data>
-  <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>Du bist angemeldet. Um auch Videos nur für Abonnenten herunterzuladen, öffne twitch.tv in deinem Browser, während du dort angemeldet bist, öffne die Browser-Konsole (meist Strg + Umschalt + J) und füge dieses Skript ein:</value></data>
-  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Dieses Token gibt vollen Zugriff auf dein Twitch-Konto. Twitch Leecher behält es nur im Arbeitsspeicher und speichert es nie, führe also nach jedem Neustart ein neues Skript aus.</value></data>
+  <data name="SubOnly_Intro" xml:space="preserve"><value>Für Videos von Kanälen, die du abonniert hast. Nach jedem Start von Twitch Leecher ist es wieder aus.</value></data>
+  <data name="SubOnly_FullAccess" xml:space="preserve"><value>Das gibt Twitch Leecher vollen Zugriff auf dein Twitch-Konto</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Alles andere funktioniert auch ohne. Der Zugriff bleibt nur im Arbeitsspeicher, wird nie gespeichert und ist weg, wenn du Twitch Leecher schließt. Füge nie ein Skript von jemand anderem ein.</value></data>
+  <data name="SubOnly_OpenText" xml:space="preserve"><value>Öffne Twitch in deinem Browser und prüfe, ob du angemeldet bist.</value></data>
+  <data name="SubOnly_OpenTwitch" xml:space="preserve"><value>Twitch öffnen</value></data>
+  <data name="SubOnly_CopyText" xml:space="preserve"><value>Kopiere dieses Skript.</value></data>
+  <data name="SubOnly_Script" xml:space="preserve"><value>Skript</value></data>
+  <data name="SubOnly_CopyScript" xml:space="preserve"><value>Skript kopieren</value></data>
+  <data name="SubOnly_Copied" xml:space="preserve"><value>Kopiert</value></data>
+  <data name="SubOnly_PasteText" xml:space="preserve"><value>Öffne auf der Twitch-Seite die Konsole mit {0} (Firefox: {1}), füge das Skript ein und drücke Enter.</value></data>
+  <data name="SubOnly_ConsoleKeys" xml:space="preserve"><value>Strg + Umschalt + {0}</value></data>
+  <data name="SubOnly_PasteBlocked" xml:space="preserve"><value>Wenn der Browser das Einfügen blockiert, tippe "allow pasting", drücke Enter und füge es noch einmal ein.</value></data>
+  <data name="SubOnly_Waiting" xml:space="preserve"><value>Warte auf deinen Browser. Diese Seite schließt sich von selbst, wenn es geklappt hat.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Stattdessen in den Infobereich minimieren?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Klicke auf das Symbol im Infobereich, um das Fenster wieder zu öffnen. Du kannst das in den Einstellungen ändern.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Nicht mehr fragen</value></data>

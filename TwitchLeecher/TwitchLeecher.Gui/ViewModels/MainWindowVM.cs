@@ -62,6 +62,7 @@ namespace TwitchLeecher.Gui.ViewModels
         private ICommand _showInfoCommand;
         private ICommand _revokeCommand;
         private ICommand _showSubOnlyCommand;
+        private ICommand _turnOffSubOnlyCommand;
 
         private readonly object _commandLockObject;
         private bool _showNotification;
@@ -222,7 +223,7 @@ namespace TwitchLeecher.Gui.ViewModels
             }
         }
 
-        // shown in Settings next to Set up
+        // shown in Settings next to Set up or Turn off
         public string SubOnlyLabel => IsAuthenticatedSubOnly ? Strings.Settings_SubOnlyOn : Strings.Settings_SubOnlyOff;
 
         public ViewModelBase MainView
@@ -245,6 +246,8 @@ namespace TwitchLeecher.Gui.ViewModels
         public ICommand RevokeCommand => _revokeCommand ??= new DelegateCommand(RevokeAuthentication);
 
         public ICommand ShowSubOnlyCommand => _showSubOnlyCommand ??= new DelegateCommand(ShowSubOnly);
+
+        public ICommand TurnOffSubOnlyCommand => _turnOffSubOnlyCommand ??= new DelegateCommand(TurnOffSubOnly);
 
         public ICommand ShowDownloadsCommand => _showDownloadsCommand ??= new DelegateCommand(ShowDownloads);
 
@@ -293,6 +296,21 @@ namespace TwitchLeecher.Gui.ViewModels
                 lock (_commandLockObject)
                 {
                     _navigationService.ShowAuthSubOnly();
+                }
+            }
+            catch (Exception ex)
+            {
+                _dialogService.ShowAndLogException(ex);
+            }
+        }
+
+        private void TurnOffSubOnly()
+        {
+            try
+            {
+                lock (_commandLockObject)
+                {
+                    _authService.RevokeAuthenticationSubOnly();
                 }
             }
             catch (Exception ex)

@@ -16,6 +16,7 @@
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch could not confirm the sign-in. Please try again from Twitch Leecher.</value></data>
   <data name="Auth_SignedIn" xml:space="preserve"><value>Signed in to Twitch Leecher DX</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>You can close this tab</value></data>
+  <data name="Auth_SubOnlyOn" xml:space="preserve"><value>Sub-only downloads are on</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>LANGUAGE (EXPERIMENTAL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>System language</value></data>
   <data name="Settings_LanguageExperimental" xml:space="preserve"><value>Please raise a GitHub issue if something doesn't look right</value></data>
@@ -29,6 +30,9 @@
   <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Off</value></data>
   <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Set up</value></data>
   <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Set up sub-only downloads</value></data>
+  <data name="Settings_SubOnlyTurnOff" xml:space="preserve"><value>Turn off</value></data>
+  <data name="Settings_SubOnlyTurnOffName" xml:space="preserve"><value>Turn off sub-only downloads</value></data>
+  <data name="Settings_SubOnlyHint" xml:space="preserve"><value>For videos of channels you subscribe to. Turns off when you close Twitch Leecher.</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>THEME</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Tell me when a new version of Twitch Leecher is out</value></data>
@@ -354,8 +358,19 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="VideoType_Uploads" xml:space="preserve"><value>Uploads</value></data>
   <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Sub-only downloads</value></data>
-  <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>You are signed in. To also download subscriber-only videos, open twitch.tv in your browser while signed in, open the browser console (usually Ctrl + Shift + J) and paste this script:</value></data>
-  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>This token gives full access to your Twitch account. Twitch Leecher keeps it in memory only and never saves it, so run a new script after each restart.</value></data>
+  <data name="SubOnly_Intro" xml:space="preserve"><value>For videos of channels you subscribe to. It is off again each time you start Twitch Leecher.</value></data>
+  <data name="SubOnly_FullAccess" xml:space="preserve"><value>This gives Twitch Leecher full access to your Twitch account</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Everything else works without it. The access is kept in memory only, never saved, and gone when you close Twitch Leecher. Never paste a script from anyone else.</value></data>
+  <data name="SubOnly_OpenText" xml:space="preserve"><value>Open Twitch in your browser and check that you are signed in.</value></data>
+  <data name="SubOnly_OpenTwitch" xml:space="preserve"><value>Open Twitch</value></data>
+  <data name="SubOnly_CopyText" xml:space="preserve"><value>Copy this script.</value></data>
+  <data name="SubOnly_Script" xml:space="preserve"><value>Script</value></data>
+  <data name="SubOnly_CopyScript" xml:space="preserve"><value>Copy script</value></data>
+  <data name="SubOnly_Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="SubOnly_PasteText" xml:space="preserve"><value>On the Twitch page, open the console with {0} (Firefox: {1}), paste the script and press Enter.</value></data>
+  <data name="SubOnly_ConsoleKeys" xml:space="preserve"><value>Ctrl + Shift + {0}</value></data>
+  <data name="SubOnly_PasteBlocked" xml:space="preserve"><value>If the browser blocks pasting, type "allow pasting", press Enter and paste again.</value></data>
+  <data name="SubOnly_Waiting" xml:space="preserve"><value>Waiting for your browser. This page closes by itself when it worked.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Minimise to the system tray instead?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Click the tray icon to bring the window back. You can change this in Settings.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Don't ask again</value></data>

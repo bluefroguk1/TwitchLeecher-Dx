@@ -16,6 +16,7 @@
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch n'a pas pu confirmer la connexion. Veuillez réessayer depuis Twitch Leecher.</value></data>
   <data name="Auth_SignedIn" xml:space="preserve"><value>Connecté à Twitch Leecher DX</value></data>
   <data name="Auth_CloseTab" xml:space="preserve"><value>Vous pouvez fermer cet onglet</value></data>
+  <data name="Auth_SubOnlyOn" xml:space="preserve"><value>Les téléchargements réservés aux abonnés sont activés</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>LANGUE (EXPÉRIMENTAL)</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du système</value></data>
   <data name="Settings_LanguageExperimental" xml:space="preserve"><value>Merci d'ouvrir un ticket sur GitHub si quelque chose ne va pas</value></data>
@@ -29,6 +30,9 @@
   <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Désactivés</value></data>
   <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Configurer</value></data>
   <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Configurer les téléchargements réservés aux abonnés</value></data>
+  <data name="Settings_SubOnlyTurnOff" xml:space="preserve"><value>Désactiver</value></data>
+  <data name="Settings_SubOnlyTurnOffName" xml:space="preserve"><value>Désactiver les téléchargements réservés aux abonnés</value></data>
+  <data name="Settings_SubOnlyHint" xml:space="preserve"><value>Pour les vidéos des chaînes auxquelles vous êtes abonné. Se désactivent à la fermeture de Twitch Leecher.</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>THÈME</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Rechercher les mises à jour</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Me prévenir quand une nouvelle version de Twitch Leecher est disponible</value></data>
@@ -354,8 +358,19 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="VideoType_Uploads" xml:space="preserve"><value>Imports</value></data>
   <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Téléchargements réservés aux abonnés</value></data>
-  <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>Vous êtes connecté. Pour télécharger aussi les vidéos réservées aux abonnés, ouvrez twitch.tv dans votre navigateur en étant connecté, ouvrez la console du navigateur (en général Ctrl + Maj + J) et collez ce script :</value></data>
-  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Ce jeton donne un accès complet à votre compte Twitch. Twitch Leecher le garde uniquement en mémoire et ne l'enregistre jamais : exécutez donc un nouveau script après chaque redémarrage.</value></data>
+  <data name="SubOnly_Intro" xml:space="preserve"><value>Pour les vidéos des chaînes auxquelles vous êtes abonné. À refaire à chaque démarrage de Twitch Leecher.</value></data>
+  <data name="SubOnly_FullAccess" xml:space="preserve"><value>Ceci donne à Twitch Leecher un accès complet à votre compte Twitch</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Tout le reste fonctionne sans cela. L'accès est gardé uniquement en mémoire, jamais enregistré, et disparaît à la fermeture de Twitch Leecher. Ne collez jamais le script de quelqu'un d'autre.</value></data>
+  <data name="SubOnly_OpenText" xml:space="preserve"><value>Ouvrez Twitch dans votre navigateur et vérifiez que vous êtes connecté.</value></data>
+  <data name="SubOnly_OpenTwitch" xml:space="preserve"><value>Ouvrir Twitch</value></data>
+  <data name="SubOnly_CopyText" xml:space="preserve"><value>Copiez ce script.</value></data>
+  <data name="SubOnly_Script" xml:space="preserve"><value>Script</value></data>
+  <data name="SubOnly_CopyScript" xml:space="preserve"><value>Copier le script</value></data>
+  <data name="SubOnly_Copied" xml:space="preserve"><value>Copié</value></data>
+  <data name="SubOnly_PasteText" xml:space="preserve"><value>Sur la page Twitch, ouvrez la console avec {0} (Firefox : {1}), collez le script et appuyez sur Entrée.</value></data>
+  <data name="SubOnly_ConsoleKeys" xml:space="preserve"><value>Ctrl + Maj + {0}</value></data>
+  <data name="SubOnly_PasteBlocked" xml:space="preserve"><value>Si le navigateur bloque le collage, tapez "allow pasting", appuyez sur Entrée et collez à nouveau.</value></data>
+  <data name="SubOnly_Waiting" xml:space="preserve"><value>En attente de votre navigateur. Cette page se ferme toute seule quand cela a fonctionné.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Réduire plutôt dans la zone de notification ?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Cliquez sur l'icône de la zone de notification pour rouvrir la fenêtre. Vous pouvez changer cela dans les Paramètres.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Ne plus demander</value></data>

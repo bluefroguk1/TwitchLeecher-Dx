@@ -188,8 +188,14 @@
                                            Text="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).SubOnlyLabel}" />
                                 <Button Classes="outline" Content="{x:Static lang:Strings.Settings_SubOnlySetUp}"
                                         Command="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).ShowSubOnlyCommand}"
+                                        IsVisible="{Binding !$parent[Window].((viewModels:MainWindowVM)DataContext).IsAuthenticatedSubOnly}"
                                         AutomationProperties.Name="{x:Static lang:Strings.Settings_SubOnlySetUpName}" />
+                                <Button Classes="outline" Content="{x:Static lang:Strings.Settings_SubOnlyTurnOff}"
+                                        Command="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).TurnOffSubOnlyCommand}"
+                                        IsVisible="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).IsAuthenticatedSubOnly}"
+                                        AutomationProperties.Name="{x:Static lang:Strings.Settings_SubOnlyTurnOffName}" />
                             </StackPanel>
+                            <TextBlock Classes="sub" Text="{x:Static lang:Strings.Settings_SubOnlyHint}" />
                         </StackPanel>
 
                         <!-- label and drop-down on one line -->

@@ -76,7 +76,7 @@ namespace TwitchLeecher.Services.Services
                             try
                             {
                                 // window.close() is usually blocked for tabs the app opened, so the page must read fine when it stays open
-                                await Respond(context, 200, Page(Strings.Auth_SignedIn, Strings.Auth_CloseTab + "<script>window.close()</script>"),
+                                await Respond(context, 200, Page(subOnly ? Strings.Auth_SubOnlyOn : Strings.Auth_SignedIn, Strings.Auth_CloseTab + "<script>window.close()</script>"),
                                     "text/html; charset=utf-8");
                             }
                             catch (Exception)

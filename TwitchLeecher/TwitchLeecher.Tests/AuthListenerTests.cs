@@ -71,7 +71,8 @@ public class AuthListenerTests
 
         Assert.Empty(_auth.Tokens);
 
-        Assert.Equal(HttpStatusCode.OK, await Get($"sub_token=abc&code={code}"));
+        using var client = new HttpClient();
+        Assert.Contains("Sub-only downloads are on", await client.GetStringAsync(Constants.RedirectUrl + $"/?sub_token=abc&code={code}"));
         Assert.Equal("abc", Assert.Single(_auth.Tokens));
     }
 

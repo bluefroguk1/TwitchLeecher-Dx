@@ -138,7 +138,9 @@ namespace TwitchLeecher.Services.Services
 
             if (!string.IsNullOrWhiteSpace(authInfo.AccessTokenSubOnly))
             {
-                RevokeAuthentication(authInfo, authInfo.AccessTokenSubOnly, true);
+                // only forgotten here: it is the token of the user's browser, cancelling it could sign them out of twitch.tv
+                authInfo.AccessTokenSubOnly = null;
+                FireIsAuthorizedChanged(authInfo);
             }
         }
 
