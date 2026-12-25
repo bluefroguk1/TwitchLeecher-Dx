@@ -107,6 +107,13 @@
         <Style Selector="Button.thumb:pointerover Border.playOverlay">
             <Setter Property="Opacity" Value="1" />
         </Style>
+        <!-- the tip opens before the preview is loaded; taking it away closes it, so it doesn't cover the pictures -->
+        <Style Selector="Button.thumb">
+            <Setter Property="ToolTip.Tip" Value="{x:Static lang:Strings.Results_WatchOnTwitchTip}" />
+        </Style>
+        <Style Selector="Button.thumb.previewing">
+            <Setter Property="ToolTip.Tip" Value="{x:Null}" />
+        </Style>
         <!-- the preview pictures keep the icon, but are not darkened -->
         <Style Selector="Button.thumb.previewing Border.playOverlay">
             <Setter Property="Background" Value="Transparent" />
@@ -311,8 +318,7 @@
                                                 CornerRadius="0" Cursor="Hand"
                                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                                 Command="{Binding $parent[UserControl].((viewModels:SearchResultViewModel)DataContext).ViewCommand}"
-                                                CommandParameter="{Binding Id}" ToolTip.Tip="{x:Static lang:Strings.Results_WatchOnTwitchTip}"
-                                                ToolTip.ServiceEnabled="{Binding Preview, Converter={x:Static ObjectConverters.IsNull}}">
+                                                CommandParameter="{Binding Id}">
                                             <Grid>
                                                 <Image Source="{Binding Thumbnail^}" Stretch="UniformToFill" />
                                                 <Image Source="{Binding Preview}" Stretch="UniformToFill" />
