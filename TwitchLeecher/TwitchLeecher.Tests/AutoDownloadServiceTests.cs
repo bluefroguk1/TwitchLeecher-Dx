@@ -18,7 +18,7 @@ public class AutoDownloadServiceTests : IClassFixture<AutoDownloadServiceTests.U
 
     public AutoDownloadServiceTests()
     {
-        IApiService api = ApiStub.Create(method => method == nameof(IApiService.Search)
+        IApiService api = Stub.For<IApiService>((method, _) => method == nameof(IApiService.Search)
             ? new ObservableCollection<TwitchVideo>(_published.Select(id => TestData.Video(id: id)))
             : null);
         _service = new AutoDownloadService(api, _downloads, new PreferencesService(_folders, new EventAggregator()),

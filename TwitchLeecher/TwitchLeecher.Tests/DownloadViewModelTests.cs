@@ -20,7 +20,7 @@ public class DownloadViewModelTests
 
         try
         {
-            IApiService api = ApiStub.Create(method => method switch
+            IApiService api = Stub.For<IApiService>((method, _) => method switch
             {
                 nameof(IApiService.GetVodAuthInfo) => new TwitchVideoAuthInfo("token", "signature", false, false),
                 nameof(IApiService.GetPlaylistInfo) => new Dictionary<TwitchVideoQuality, string> { [TestData.Quality()] = "url" },

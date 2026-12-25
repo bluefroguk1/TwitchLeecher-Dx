@@ -40,16 +40,17 @@ internal class TestFolders : IFolderService
 }
 
 // answers only the calls a test expects; any other call returns nothing
-public class ApiStub : DispatchProxy
+public class Stub : DispatchProxy
 {
-    private Func<string, object> _answer;
+    private Func<string, object[], object> _answer;
 
-    public static IApiService Create(Func<string, object> answer)
+    public static T For<T>(Func<string, object[], object> answer) where T : class
     {
-        IApiService api = Create<IApiService, ApiStub>();
-        ((ApiStub)api)._answer = answer;
-        return api;
+        T stub = Create<T, Stub>();
+        ((Stub)(object)stub)._answer = answer;
+        return stub;
     }
 
-    protected override object Invoke(MethodInfo method, object[] args) => _answer(method.Name);
+    protected override object Invoke(MethodInfo method, object[] args) => _answer(method.Name, args)
+        ?? (method.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null);
 }
