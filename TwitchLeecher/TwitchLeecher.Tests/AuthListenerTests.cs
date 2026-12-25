@@ -81,10 +81,10 @@ public class AuthListenerTests
         public void RevokeAuthentication() { }
         public void RevokeAuthenticationSubOnly() { }
 
-        public bool? ValidateAuthentication(string accessToken, bool subOnly)
+        public Task<bool?> ValidateAuthentication(string accessToken, bool subOnly)
         {
             Tokens.Add(accessToken);
-            return Answer;
+            return Task.FromResult(Answer);
         }
     }
 }

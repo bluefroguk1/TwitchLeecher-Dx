@@ -1,4 +1,6 @@
-﻿namespace TwitchLeecher.Services.Interfaces
+﻿using System.Threading.Tasks;
+
+namespace TwitchLeecher.Services.Interfaces
 {
     public interface IAuthService
     {
@@ -9,7 +11,7 @@
 
         // Stores an accepted token and drops a rejected one. null = could not tell (offline, Twitch down):
         // a saved token is kept and still used, a new one is not stored.
-        bool? ValidateAuthentication(string accessToken, bool subOnly);
+        Task<bool?> ValidateAuthentication(string accessToken, bool subOnly);
 
         void RevokeAuthentication();
 

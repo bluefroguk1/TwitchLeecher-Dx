@@ -18,23 +18,23 @@ public class AuthServiceTests
     }
 
     [Fact]
-    public void TwitchUnreachable_KeepsTheSavedToken()
+    public async Task TwitchUnreachable_KeepsTheSavedToken()
     {
-        Assert.Null(CreateService(null).ValidateAuthentication("saved", false));
+        Assert.Null(await CreateService(null).ValidateAuthentication("saved", false));
         Assert.Equal("saved", _data.RuntimeData.AuthInfo.AccessToken);
     }
 
     [Fact]
-    public void TwitchUnreachable_DoesNotStoreANewToken()
+    public async Task TwitchUnreachable_DoesNotStoreANewToken()
     {
-        Assert.Null(CreateService(null).ValidateAuthentication("new", false));
+        Assert.Null(await CreateService(null).ValidateAuthentication("new", false));
         Assert.Equal("saved", _data.RuntimeData.AuthInfo.AccessToken);
     }
 
     [Fact]
-    public void RejectedToken_IsDropped()
+    public async Task RejectedToken_IsDropped()
     {
-        Assert.False(CreateService(false).ValidateAuthentication("saved", false));
+        Assert.False(await CreateService(false).ValidateAuthentication("saved", false));
         Assert.Null(_data.RuntimeData.AuthInfo);
     }
 

@@ -90,7 +90,7 @@ namespace TwitchLeecher.Services.Services
             string token = query[subOnly ? "sub_token" : "access_token"];
 
             // An empty token (the script ran while signed out of twitch.tv) must not drop a working one
-            if (string.IsNullOrWhiteSpace(token) || _authService.ValidateAuthentication(token, subOnly) != true)
+            if (string.IsNullOrWhiteSpace(token) || await _authService.ValidateAuthentication(token, subOnly) != true)
             {
                 // Keep listening, so the user can simply try again
                 await Respond(context, 400, "Twitch could not confirm the sign-in. Please check that you are signed in to Twitch and try again.");

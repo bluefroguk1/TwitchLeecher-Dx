@@ -24,6 +24,9 @@ namespace TwitchLeecher.Gui.ViewModels
         private bool _isAuthenticated;
         private bool _isAuthenticatedSubOnly;
 
+        // done once the saved sign-in has been checked at start-up
+        private readonly TaskCompletionSource _signInChecked = new TaskCompletionSource();
+
         private bool _showAuthError;
         private bool _showAuthSubOnlyError;
 
@@ -369,13 +372,13 @@ namespace TwitchLeecher.Gui.ViewModels
             DownloadsCount = count;
         }
 
-        public void Loaded()
+        public async void Loaded()
         {
             try
             {
-                CheckAuthenticationSubOnly();
+                await CheckAuthenticationSubOnly();
 
-                if (!CheckAuthentication())
+                if (!await CheckAuthentication())
                 {
                     _navigationService.ShowAuth();
                 }
@@ -387,6 +390,10 @@ namespace TwitchLeecher.Gui.ViewModels
             catch (Exception ex)
             {
                 _dialogService.ShowAndLogException(ex);
+            }
+            finally
+            {
+                _signInChecked.TrySetResult();
             }
         }
 
@@ -451,9 +458,11 @@ namespace TwitchLeecher.Gui.ViewModels
             "Twitch could not validate the saved access token for sub-only support. Please try to enable sub-only support again!",
             "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
 
-        public void Shown()
+        public async void Shown()
         {
             ShowUpdateDialog();
+
+            await _signInChecked.Task;
 
             if (_showAuthError)
             {
@@ -474,14 +483,14 @@ namespace TwitchLeecher.Gui.ViewModels
             }, TimeSpan.FromHours(1));
         }
 
-        private bool CheckAuthentication()
+        private async Task<bool> CheckAuthentication()
         {
             AuthInfo authInfo = _runtimeDataService.RuntimeData.AuthInfo;
 
             if (authInfo != null && !string.IsNullOrWhiteSpace(authInfo.AccessToken))
             {
                 // offline or Twitch down: carry on with the saved sign-in
-                bool valid = _authService.ValidateAuthentication(authInfo.AccessToken, false) != false;
+                bool valid = await _authService.ValidateAuthentication(authInfo.AccessToken, false) != false;
 
                 _showAuthError = !valid;
 
@@ -491,13 +500,13 @@ namespace TwitchLeecher.Gui.ViewModels
             return false;
         }
 
-        private void CheckAuthenticationSubOnly()
+        private async Task CheckAuthenticationSubOnly()
         {
             AuthInfo authInfo = _runtimeDataService.RuntimeData.AuthInfo;
 
             if (authInfo != null && !string.IsNullOrWhiteSpace(authInfo.AccessTokenSubOnly))
             {
-                _showAuthSubOnlyError = _authService.ValidateAuthentication(authInfo.AccessTokenSubOnly, true) == false;
+                _showAuthSubOnlyError = await _authService.ValidateAuthentication(authInfo.AccessTokenSubOnly, true) == false;
             }
         }
 
