@@ -40,8 +40,8 @@
   <data name="Settings_KeepsWatchedSearchesRunning" xml:space="preserve"><value>Mantiene activas las búsquedas seguidas</value></data>
   <data name="Settings_StartMinimisedToTheTray" xml:space="preserve"><value>Abrir minimizado en la bandeja</value></data>
   <data name="Settings_OpensHiddenClickTheTray" xml:space="preserve"><value>Se abre oculto; haz clic en el icono de la bandeja para mostrar la ventana</value></data>
-  <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Reproducir vídeos en un reproductor externo</value></data>
-  <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Por ejemplo VLC, en vez de abrirlos en el navegador</value></data>
+  <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Reproducir descargas en un reproductor externo</value></data>
+  <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Por ejemplo VLC, en vez del programa predeterminado</value></data>
   <data name="Settings_VideoPlayerLabel" xml:space="preserve"><value>REPRODUCTOR DE VÍDEO</value></data>
   <data name="Settings_Browse" xml:space="preserve"><value>Examinar</value></data>
   <data name="Settings_ClearTip" xml:space="preserve"><value>Borrar</value></data>

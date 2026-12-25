@@ -40,8 +40,8 @@
   <data name="Settings_KeepsWatchedSearchesRunning" xml:space="preserve"><value>Les recherches suivies restent actives</value></data>
   <data name="Settings_StartMinimisedToTheTray" xml:space="preserve"><value>Démarrer réduit dans la zone de notification</value></data>
   <data name="Settings_OpensHiddenClickTheTray" xml:space="preserve"><value>Démarre masqué ; cliquez sur l'icône de la zone de notification pour afficher la fenêtre</value></data>
-  <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Lire les vidéos dans un lecteur externe</value></data>
-  <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Par exemple VLC, au lieu de les ouvrir dans le navigateur</value></data>
+  <data name="Settings_PlayVideosInAnExternal" xml:space="preserve"><value>Lire les téléchargements dans un lecteur externe</value></data>
+  <data name="Settings_ForExampleVLCInsteadOf" xml:space="preserve"><value>Par exemple VLC, au lieu du programme par défaut</value></data>
   <data name="Settings_VideoPlayerLabel" xml:space="preserve"><value>LECTEUR VIDÉO</value></data>
   <data name="Settings_Browse" xml:space="preserve"><value>Parcourir</value></data>
   <data name="Settings_ClearTip" xml:space="preserve"><value>Effacer</value></data>
