@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using TwitchLeecher.Shared.Extensions;
 using TwitchLeecher.Shared.Notification;
@@ -78,6 +79,15 @@ namespace TwitchLeecher.Core.Models
         {
             get { return _isDownloaded; }
             set { SetProperty(ref _isDownloaded, value); }
+        }
+
+        private IImage _preview;
+
+        // shown over the thumbnail while the mouse flicks through the video, set by the results view model
+        public IImage Preview
+        {
+            get { return _preview; }
+            set { SetProperty(ref _preview, value); }
         }
 
         // Set by the API service for VODs: asks Twitch whether the VOD is locked for the current login

@@ -106,6 +106,10 @@
         <Style Selector="Button.thumb:pointerover Border.playOverlay">
             <Setter Property="Opacity" Value="1" />
         </Style>
+        <!-- not over the preview pictures, it would hide them -->
+        <Style Selector="Button.thumb.previewing Border.playOverlay">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
         <!-- The toolbar stays on ONE row. As the pane narrows it shrinks in stages (classes set from SizeChanged):
              tight  = Watch and Hide downloaded lose their text (the tooltips still name them)
              tiny   = the summary goes and the title and sort box get smaller -->
@@ -299,14 +303,18 @@
                         <DataTemplate>
                             <Border Classes="card" Classes.selected="{Binding IsSelected}" Width="236" Margin="6">
                                 <StackPanel>
-                                    <Grid Height="131">
-                                        <Button Classes="thumb" Padding="0" Background="Transparent" BorderThickness="0"
+                                    <Grid Height="131" PointerEntered="Thumb_PointerMoved" PointerMoved="Thumb_PointerMoved"
+                                          PointerExited="Thumb_PointerExited" DetachedFromVisualTree="Thumb_Detached">
+                                        <Button Classes="thumb" Classes.previewing="{Binding Preview, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                Padding="0" Background="Transparent" BorderThickness="0"
                                                 CornerRadius="0" Cursor="Hand"
                                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                                 Command="{Binding $parent[UserControl].((viewModels:SearchResultViewModel)DataContext).ViewCommand}"
-                                                CommandParameter="{Binding Id}" ToolTip.Tip="{x:Static lang:Strings.Results_WatchOnTwitchTip}">
+                                                CommandParameter="{Binding Id}" ToolTip.Tip="{x:Static lang:Strings.Results_WatchOnTwitchTip}"
+                                                ToolTip.ServiceEnabled="{Binding Preview, Converter={x:Static ObjectConverters.IsNull}}">
                                             <Grid>
                                                 <Image Source="{Binding Thumbnail^}" Stretch="UniformToFill" />
+                                                <Image Source="{Binding Preview}" Stretch="UniformToFill" />
                                                 <Border Classes="playOverlay" Background="#66000000" IsHitTestVisible="False">
                                                     <Border Width="44" Height="44" CornerRadius="22" Background="#B3000000"
                                                             HorizontalAlignment="Center" VerticalAlignment="Center">

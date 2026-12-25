@@ -11,6 +11,64 @@ namespace TwitchLeecher.Tests;
 
 public class SearchResultViewModelTests
 {
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(0.5, 5)]
+    [InlineData(0.999, 9)]
+    [InlineData(1, 9)]
+    [InlineData(-0.1, 0)]
+    public void MousePosition_PicksThePicture_FromStartToEnd(double position, int expected)
+    {
+        Assert.Equal(expected, TwitchStoryboard.FrameIndex(position, 10));
+    }
+
+    [Fact]
+    public async Task Preview_AsksTwitchOnlyWhenTheMouseStays_AndIsOptional()
+    {
+        var folders = new TestFolders();
+
+        try
+        {
+            var events = new EventAggregator();
+            var asked = new List<object>();
+            IApiService api = Stub.For<IApiService>((method, args) =>
+            {
+                if (method == nameof(IApiService.GetStoryboard)) { asked.Add(args[0]); }
+                return null;
+            });
+            var search = new SearchParameters(SearchType.Urls);
+            ISearchService searches = Stub.For<ISearchService>((method, _) => method switch
+            {
+                "get_Videos" => new ObservableCollection<TwitchVideo>(),
+                "get_LastSearchParams" => search,
+                _ => null
+            });
+            var queue = new ObservableCollection<TwitchVideoDownload>();
+            IDownloadService downloads = Stub.For<IDownloadService>((method, _) => method == "get_Downloads" ? queue : null);
+            var results = new SearchResultViewModel(events, null, null, new PreferencesService(folders, events), searches, api, null, downloads, null, null);
+            TwitchVideo passed = TestData.Video(id: "1");
+            TwitchVideo left = TestData.Video(id: "2");
+            TwitchVideo stayed = TestData.Video(id: "3");
+
+            Task first = results.ShowPreviewAsync(passed, 0.5);
+            Task second = results.ShowPreviewAsync(left, 0.5);
+            results.EndPreview();
+            await Task.WhenAll(first, second);
+            Assert.Empty(asked);
+
+            // moving on over the same thumbnail does not ask again
+            Task third = results.ShowPreviewAsync(stayed, 0.1);
+            await results.ShowPreviewAsync(stayed, 0.9);
+            await third;
+            Assert.Equal(["3"], asked);
+            Assert.Null(stayed.Preview);
+        }
+        finally
+        {
+            Directory.Delete(folders.GetAppDataFolder(), true);
+        }
+    }
+
     // the external player is for downloaded files: it can't open a Twitch page
     [Fact]
     public void Thumbnail_OpensTwitchInTheBrowser_AlsoWithAnExternalPlayer()

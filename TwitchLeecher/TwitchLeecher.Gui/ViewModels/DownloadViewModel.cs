@@ -1,11 +1,9 @@
 ﻿using System.ComponentModel;
 using System.Globalization;
 using System.Windows.Input;
-using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.Input;
-using TwitchLeecher.Core;
 using TwitchLeecher.Core.Enums;
 using TwitchLeecher.Core.Languages;
 using TwitchLeecher.Core.Models;
@@ -24,7 +22,7 @@ namespace TwitchLeecher.Gui.ViewModels
         private DownloadParameters _downloadParams;
         // the last name made from the template; while the field still shows it, crop/quality changes refresh it
         private string _templateFilename;
-        private List<IImage> _previewFrames;
+        private IReadOnlyList<IImage> _previewFrames;
         private bool _previewsLoading;
         private int _previewInterval;
         private List<ChapterItem> _chapters;
@@ -447,31 +445,12 @@ namespace TwitchLeecher.Gui.ViewModels
                 TwitchVideo video = downloadParams.Video;
                 TwitchStoryboard board = await Task.Run(() => _apiService.GetStoryboard(video.Id));
 
-                if (board == null || board.Interval <= 0 || board.Cols <= 0 || board.Rows <= 0)
+                if (board == null)
                 {
                     return;
                 }
 
-                Bitmap[] sheets = await Task.WhenAll(board.Images.Select(ImageHelper.LoadFromWeb));
-                int perSheet = board.Cols * board.Rows;
-                // the storyboard pads to a fixed count; frames past the end of the video are blank
-                int count = Math.Min(board.Count, (int)Math.Ceiling(video.Length.TotalSeconds / board.Interval));
-                List<IImage> frames = new List<IImage>();
-
-                for (int i = 0; i < count; i++)
-                {
-                    Bitmap sheet = i / perSheet < sheets.Length ? sheets[i / perSheet] : null;
-                    int index = i % perSheet;
-                    PixelRect rect = new PixelRect(index % board.Cols * board.Width, index / board.Cols * board.Height,
-                        board.Width, board.Height);
-
-                    if (sheet == null || rect.Right > sheet.PixelSize.Width || rect.Bottom > sheet.PixelSize.Height)
-                    {
-                        break;
-                    }
-
-                    frames.Add(new CroppedBitmap(sheet, rect));
-                }
+                List<CroppedBitmap> frames = await board.LoadFramesAsync(video.Length);
 
                 if (frames.Count == 0 || downloadParams != _downloadParams)
                 {

@@ -66,6 +66,13 @@ namespace TwitchLeecher.Gui.ViewModels
         // estimated bytes per video id; 0 = unknown, missing = not fetched yet
         private readonly Dictionary<string, long> _estimatedBytes = new Dictionary<string, long>();
 
+        // Mouse over a thumbnail: only the video under the mouse has its storyboard in memory.
+        private const int PREVIEW_DELAY_MS = 300;
+        private TwitchVideo _previewVideo;
+        private double _previewPosition;
+        private List<CroppedBitmap> _previewFrames;
+        private CancellationTokenSource _previewCancel;
+
         #endregion Fields
 
         #region Constructors
@@ -621,6 +628,78 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 // the header is cosmetic, the results stay usable without it
                 Console.WriteLine($"Could not load channel header for '{p.Channel}': {ex.Message}");
+            }
+        }
+
+        // The mouse is over a video's thumbnail; position runs from 0 (left edge) to 1 (right edge).
+        public async Task ShowPreviewAsync(TwitchVideo video, double position)
+        {
+            _previewPosition = position;
+
+            if (video == _previewVideo)
+            {
+                UpdatePreview();
+                return;
+            }
+
+            EndPreview();
+            _previewVideo = video;
+            CancellationTokenSource cancel = _previewCancel = new CancellationTokenSource();
+
+            try
+            {
+                // don't ask Twitch for every thumbnail the mouse just passes over
+                await Task.Delay(PREVIEW_DELAY_MS, cancel.Token);
+                TwitchStoryboard board = await Task.Run(() => _apiService.GetStoryboard(video.Id));
+
+                if (board == null || cancel.IsCancellationRequested)
+                {
+                    return;
+                }
+
+                List<CroppedBitmap> frames = await board.LoadFramesAsync(video.Length);
+
+                if (cancel.IsCancellationRequested)
+                {
+                    frames.ForEach(f => f.Dispose());
+                    return;
+                }
+
+                _previewFrames = frames;
+                UpdatePreview();
+            }
+            catch (OperationCanceledException) when (cancel.IsCancellationRequested)
+            {
+                // the mouse moved on
+            }
+            catch (Exception ex)
+            {
+                // previews are optional; the normal thumbnail stays
+                Console.WriteLine($"Could not load preview of video '{video.Id}': {ex.Message}");
+            }
+        }
+
+        // The mouse left the thumbnail: the normal picture comes back.
+        public void EndPreview()
+        {
+            if (_previewVideo == null)
+            {
+                return;
+            }
+
+            _previewCancel.Cancel();
+            _previewVideo.Preview = null;
+            _previewVideo = null;
+            // disposes the big storyboard pictures too, they are too large to wait for the garbage collector
+            _previewFrames?.ForEach(f => f.Dispose());
+            _previewFrames = null;
+        }
+
+        private void UpdatePreview()
+        {
+            if (_previewFrames is { Count: > 0 })
+            {
+                _previewVideo.Preview = _previewFrames[TwitchStoryboard.FrameIndex(_previewPosition, _previewFrames.Count)];
             }
         }
 
