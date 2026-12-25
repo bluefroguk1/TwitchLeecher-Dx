@@ -91,6 +91,7 @@ dotnet publish TwitchLeecher/TwitchLeecher/TwitchLeecher.csproj -c Release -r wi
 
 - On Windows, ffmpeg is downloaded (and checked against a SHA-256) on the first build, so there is nothing to add by hand. On Linux the app uses the `ffmpeg` installed on your system.
 - Windows builds use Native AOT: the Native AOT build tools (the "Desktop development with C++" workload of Visual Studio Build Tools) must be installed to publish. The result starts faster and needs no .NET runtime.
+- The Windows installer is made from the `publish` folder with [Inno Setup 6](https://jrsoftware.org/isinfo.php): `ISCC /DPublishDir=<full path of publish> TwitchLeecher/Installer/TwitchLeecher.iss`. It installs for the current user, without admin rights.
 - The command-line tool is built the same way from `TwitchLeecher/TwitchLeecher.Cli/TwitchLeecher.Cli.csproj`.
 - Every push is built for Windows and Linux by GitHub Actions.
 

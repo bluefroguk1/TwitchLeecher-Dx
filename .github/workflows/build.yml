@@ -130,6 +130,58 @@ jobs:
           Move-Item publish/TwitchLeecher*.pdb, publish/tl.pdb debug-files
           Remove-Item publish/*.pdb
 
+      - name: Installer (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          & "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe" /Qp "/DPublishDir=$PWD/publish" "/O$PWD/installer" TwitchLeecher/Installer/TwitchLeecher.iss
+          if ($LASTEXITCODE) { throw "The installer could not be built" }
+
+      # Install, start from the Start menu, update while the app runs, uninstall. The settings must survive all of it.
+      - name: Installer check (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          $setup = (Get-Item installer/*-setup.exe).FullName
+          $app = "$env:LOCALAPPDATA/Programs/Twitch Leecher DX 4"
+          $menu = "$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Twitch Leecher DX 4.lnk"
+          $config = "$env:APPDATA/Twitch Leecher DX/config.xml"
+          $run = 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Run'
+          function Invoke-Step($what, $file, $arguments) {
+            $p = Start-Process $file $arguments -PassThru
+            if (-not $p.WaitForExit(180000)) { throw "$what did not finish" }
+            if ($p.ExitCode) { throw "$what failed (exit code $($p.ExitCode))" }
+          }
+          function Start-App {
+            Start-Process $menu
+            Start-Sleep -Seconds 12
+            $running = Get-Process TwitchLeecher -ErrorAction SilentlyContinue
+            if (-not $running) { throw 'The installed app is not running' }
+            if ((Split-Path $running.Path) -ne (Get-Item $app).FullName) { throw "Another copy is running: $($running.Path)" }
+          }
+
+          Invoke-Step 'Installing' $setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+          $missing = Get-ChildItem publish -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath("$PWD/publish", $_.FullName) } |
+            Where-Object { -not (Test-Path "$app/$_") }
+          if ($missing) { throw "Not installed: $($missing -join ', ')" }
+          Start-App
+          Write-Host 'Installed and started'
+
+          Invoke-Step 'Updating while the app runs' $setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS'
+          Get-Process TwitchLeecher -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-App
+          Get-Process TwitchLeecher | Stop-Process -Force
+          Write-Host 'Updated and started'
+
+          New-Item $run -Force -ErrorAction SilentlyContinue | Out-Null
+          Set-ItemProperty $run TwitchLeecher "`"$((Get-Item $app).FullName)\TwitchLeecher.exe`" --minimized"
+          Invoke-Step 'Uninstalling' "$app/unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+          # the uninstaller hands over to a copy of itself, so give that a moment
+          for ($i = 0; $i -lt 30 -and (Test-Path $app); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $app) { throw "Left after uninstalling: $((Get-ChildItem $app -Recurse -Name) -join ', ')" }
+          if (Test-Path $menu) { throw 'The Start menu entry is still there' }
+          if ((Get-ItemProperty $run).TwitchLeecher) { throw 'Start with Windows is still set' }
+          if (-not (Test-Path $config)) { throw 'The settings are gone' }
+          Write-Host 'Uninstalled, settings kept'
+
       - name: Artifact name from branch
         shell: bash
         env:
@@ -148,5 +200,13 @@ jobs:
         with:
           name: ${{ env.ARTIFACT }}-debug-files
           path: debug-files/
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: runner.os == 'Windows'
+        with:
+          name: ${{ env.ARTIFACT }}-setup
+          path: installer/
           if-no-files-found: error
           retention-days: 14
