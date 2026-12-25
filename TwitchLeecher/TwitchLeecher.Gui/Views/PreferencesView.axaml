@@ -181,6 +181,17 @@
                             </StackPanel>
                         </StackPanel>
 
+                        <StackPanel Classes="field">
+                            <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_SubOnlyLabel}" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock VerticalAlignment="Center"
+                                           Text="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).SubOnlyLabel}" />
+                                <Button Classes="outline" Content="{x:Static lang:Strings.Settings_SubOnlySetUp}"
+                                        Command="{Binding $parent[Window].((viewModels:MainWindowVM)DataContext).ShowSubOnlyCommand}"
+                                        AutomationProperties.Name="{x:Static lang:Strings.Settings_SubOnlySetUpName}" />
+                            </StackPanel>
+                        </StackPanel>
+
                         <!-- label and drop-down on one line -->
                         <StackPanel Classes="field" Orientation="Horizontal" Spacing="16">
                             <TextBlock Classes="label" Text="{x:Static lang:Strings.Settings_ThemeLabel}" VerticalAlignment="Center" />

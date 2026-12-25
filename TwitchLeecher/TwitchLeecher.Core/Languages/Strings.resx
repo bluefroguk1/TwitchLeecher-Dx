@@ -8,14 +8,9 @@
   <data name="Auth_Text" xml:space="preserve"><value>Connect your Twitch account to search and download videos. No personal data is collected or shared.</value></data>
   <data name="Auth_Connect" xml:space="preserve"><value>Connect</value></data>
   <data name="Auth_LoginError" xml:space="preserve"><value>Login Error</value></data>
-  <data name="Auth_NotValidated" xml:space="preserve"><value>Twitch could not validate the sign-in. Please try again.</value></data>
-  <data name="Auth_SubOnlyNotEnabled" xml:space="preserve"><value>You are signed in, but sub-only downloads could not be enabled. To try again, log out and sign in again.</value></data>
-  <data name="Auth_SubOnly" xml:space="preserve"><value>Sub-only</value></data>
   <data name="Auth_NoBrowser" xml:space="preserve"><value>Twitch Leecher couldn't open a web browser to sign in.</value></data>
-  <data name="Auth_InstallWebView" xml:space="preserve"><value>Install libwebkit2gtk-4.1 to sign in inside the app, or xdg-utils to sign in with your browser.</value></data>
+  <data name="Auth_InstallXdgUtils" xml:space="preserve"><value>Install xdg-utils to sign in with your browser.</value></data>
   <data name="Auth_SignIn" xml:space="preserve"><value>Sign in</value></data>
-  <data name="Auth_EnablingSubOnly" xml:space="preserve"><value>Enabling sub-only downloads...</value></data>
-  <data name="Auth_EnablingSubOnlySignIn" xml:space="preserve"><value>Enabling sub-only downloads... (sign in to Twitch here if asked)</value></data>
   <data name="Auth_LinkExpired" xml:space="preserve"><value>This sign-in link has expired. Please start the sign-in again from Twitch Leecher.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>Sign-in failed</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch could not confirm the sign-in. Please try again from Twitch Leecher.</value></data>
@@ -29,6 +24,11 @@
   <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>TWITCH ACCOUNT</value></data>
   <data name="Settings_LogOut" xml:space="preserve"><value>Log out</value></data>
   <data name="Settings_LogOutOfTwitch" xml:space="preserve"><value>Log out of Twitch</value></data>
+  <data name="Settings_SubOnlyLabel" xml:space="preserve"><value>SUB-ONLY DOWNLOADS</value></data>
+  <data name="Settings_SubOnlyOn" xml:space="preserve"><value>On</value></data>
+  <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Set up</value></data>
+  <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Set up sub-only downloads</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>THEME</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Tell me when a new version of Twitch Leecher is out</value></data>
@@ -260,7 +260,7 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>Logging out also cancels every download that is running, waiting or paused.</value></data>
   <data name="Main_LogOut" xml:space="preserve"><value>Logout</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Your Twitch sign-in has stopped working. Log out now and sign in again?</value></data>
-  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Sub-only downloads have stopped working. Log out now and sign in again to turn them back on?</value></data>
+  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Sub-only downloads have stopped working. To turn them back on, set them up again in Settings.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Twitch sign-in</value></data>
   <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch could not validate the saved access token. Please try to log in again!</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Downloads are still running. Close Twitch Leecher anyway?</value></data>
@@ -355,14 +355,12 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Sub-only downloads</value></data>
   <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>You are signed in. To also download subscriber-only videos, open twitch.tv in your browser while signed in, open the browser console (usually Ctrl + Shift + J) and paste this script:</value></data>
-  <data name="SubOnly_ThisStoresATokenThat" xml:space="preserve"><value>This stores a token that gives full access to your Twitch account on this computer.</value></data>
-  <data name="SubOnly_DontNeedItPickSearch" xml:space="preserve"><value>Don't need it? Pick Search at the top. To set it up later, log out and sign in again.</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>This token gives full access to your Twitch account. Twitch Leecher keeps it in memory only and never saves it, so run a new script after each restart.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Minimise to the system tray instead?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Click the tray icon to bring the window back. You can change this in Settings.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Don't ask again</value></data>
   <data name="TrayPrompt_NoKeepItOnThe" xml:space="preserve"><value>No, keep it on the taskbar</value></data>
   <data name="TrayPrompt_YesUseTheTray" xml:space="preserve"><value>Yes, use the tray</value></data>
-  <data name="SignIn_SignInToTwitch" xml:space="preserve"><value>Sign in to Twitch</value></data>
   <data name="Update_UpdateAvailable" xml:space="preserve"><value>Update Available</value></data>
   <data name="Update_Released" xml:space="preserve"><value>Twitch Leecher {0} has been released on {1:d}</value></data>
   <data name="Watched_WatchedSearches" xml:space="preserve"><value>Watched Searches</value></data>

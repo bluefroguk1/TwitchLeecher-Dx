@@ -213,20 +213,6 @@ namespace TwitchLeecher.Gui.Services
             }
         }
 
-        public bool CanSignInInApp => TwitchSignInWindow.IsWebViewAvailable();
-
-        public async Task<TwitchSignInResult> ShowTwitchSignIn(bool signIn, bool subOnly)
-        {
-            if (!CanSignInInApp)
-            {
-                return null;
-            }
-
-            var window = new TwitchSignInWindow(signIn, subOnly, _services.GetRequiredService<IFolderService>().GetAppDataFolder());
-            await window.ShowDialog(_services.GetRequiredService<MainWindow>());
-            return window.Result;
-        }
-
         public void SetBusy()
         {
             SetBusy(true);

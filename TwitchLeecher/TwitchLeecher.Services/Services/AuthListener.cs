@@ -67,7 +67,7 @@ namespace TwitchLeecher.Services.Services
                             if (!await IsAccepted(query[subOnly ? "sub_token" : "access_token"], subOnly))
                             {
                                 // keep listening, so the same link or script can be tried again
-                                await Respond(context, 200, Page(Strings.Auth_Failed, Strings.Auth_NotConfirmed),
+                                await Respond(context, 400, Page(Strings.Auth_Failed, Strings.Auth_NotConfirmed),
                                     "text/html; charset=utf-8");
                                 continue;
                             }
@@ -102,6 +102,7 @@ namespace TwitchLeecher.Services.Services
                     catch (Exception) when (httpListener.IsListening)
                     {
                         // a dropped connection must not end the listener: the sign-in redirect is still to come
+                        context.Response.Abort();
                     }
                 }
             }

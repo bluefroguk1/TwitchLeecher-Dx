@@ -73,7 +73,6 @@
         <AdditionalFiles Include="Views\SearchResultView.axaml" />
         <AdditionalFiles Include="Views\SearchView.axaml" />
         <AdditionalFiles Include="Views\SubOnlyView.axaml" />
-        <AdditionalFiles Include="Views\TwitchSignInWindow.axaml" />
         <AdditionalFiles Include="Views\UpdateInfoView.axaml" />
     </ItemGroup>
 
@@ -86,7 +85,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.2" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     </ItemGroup>
     <ItemGroup>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Security.Cryptography;
 using System.Text;
 using System.Xml.Linq;
@@ -13,7 +13,6 @@ namespace TwitchLeecher.Core.Models
         public const string AUTHENTICATION_EL = "Authentication";
 
         private const string AUTHENTICATION_ACCESSTOKEN_EL = "AccessToken";
-        private const string AUTHENTICATION_ACCESSTOKENSUBONLY_EL = "AccessTokenSubOnly";
         private const string PROTECTED_ATTR = "Protected";
         private const string PROTECTED_DPAPI = "DPAPI";
 
@@ -25,6 +24,7 @@ namespace TwitchLeecher.Core.Models
 
         public string AccessToken { get; set; }
 
+        // Gives full access to the Twitch account: kept in memory only, never written to disk
         public string AccessTokenSubOnly { get; set; }
 
         #endregion Properties
@@ -42,20 +42,15 @@ namespace TwitchLeecher.Core.Models
 
             if (!string.IsNullOrWhiteSpace(AccessToken))
             {
-                authenticationEl.Add(GetTokenXml(AUTHENTICATION_ACCESSTOKEN_EL, AccessToken));
-            }
-
-            if (!string.IsNullOrWhiteSpace(AccessTokenSubOnly))
-            {
-                authenticationEl.Add(GetTokenXml(AUTHENTICATION_ACCESSTOKENSUBONLY_EL, AccessTokenSubOnly));
+                authenticationEl.Add(GetTokenXml(AccessToken));
             }
 
             return authenticationEl;
         }
 
-        private static XElement GetTokenXml(string name, string token)
+        private static XElement GetTokenXml(string token)
         {
-            XElement tokenEl = new XElement(name);
+            XElement tokenEl = new XElement(AUTHENTICATION_ACCESSTOKEN_EL);
 
             if (OperatingSystem.IsWindows())
             {
@@ -63,7 +58,7 @@ namespace TwitchLeecher.Core.Models
                 token = Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(token), Entropy, DataProtectionScope.CurrentUser));
             }
 
-            // shortcut: on Linux the token is stored as plain text (runtime.xml is made owner-only), use libsecret if Linux users ask for it.
+            // shortcut: plain text outside Windows (RuntimeDataService makes the file owner-only), use the system keyring if users ask for it
             tokenEl.SetValue(token);
             return tokenEl;
         }
@@ -72,7 +67,7 @@ namespace TwitchLeecher.Core.Models
         {
             string value = tokenEl.GetValueAsString();
 
-            // No attribute: plain text from Linux or from an older version. It gets protected on the next save.
+            // No attribute: plain text, from Linux/macOS or an older version. On Windows the next save protects it.
             if (tokenEl.Attribute(PROTECTED_ATTR) == null)
             {
                 return value;
@@ -80,7 +75,7 @@ namespace TwitchLeecher.Core.Models
 
             if (!OperatingSystem.IsWindows())
             {
-                throw new PlatformNotSupportedException("Token was protected on Windows.");
+                throw new PlatformNotSupportedException("The token was protected on Windows.");
             }
 
             return Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(value), Entropy, DataProtectionScope.CurrentUser));
@@ -94,36 +89,35 @@ namespace TwitchLeecher.Core.Models
         {
             AuthInfo runtimeAuthInfo = new AuthInfo();
 
+            bool entryFound = false;
+
             if (authenticationEl != null)
             {
                 XElement accessTokenEl = authenticationEl.Element(AUTHENTICATION_ACCESSTOKEN_EL);
-                XElement accessTokenSubOnlyEl = authenticationEl.Element(AUTHENTICATION_ACCESSTOKENSUBONLY_EL);
 
-                try
+                if (accessTokenEl != null)
                 {
-                    if (accessTokenEl != null)
+                    try
                     {
                         runtimeAuthInfo.AccessToken = ReadToken(accessTokenEl);
+                        entryFound = true;
                     }
-
-                    if (accessTokenSubOnlyEl != null)
+                    catch
                     {
-                        runtimeAuthInfo.AccessTokenSubOnly = ReadToken(accessTokenSubOnlyEl);
+                        // Malformed XML, or protected for another Windows user: the user signs in again
+                        return null;
                     }
-                }
-                catch
-                {
-                    // Malformed XML, or encrypted for another Windows user: the user signs in again
-                    return null;
                 }
             }
 
-            if (runtimeAuthInfo.AccessToken != null || runtimeAuthInfo.AccessTokenSubOnly != null)
+            if (entryFound)
             {
                 return runtimeAuthInfo;
             }
-
-            return null;
+            else
+            {
+                return null;
+            }
         }
 
         #endregion Static Methods

@@ -8,14 +8,9 @@
   <data name="Auth_Text" xml:space="preserve"><value>Verbinde dein Twitch-Konto, um Videos zu suchen und herunterzuladen. Es werden keine persönlichen Daten erfasst oder weitergegeben.</value></data>
   <data name="Auth_Connect" xml:space="preserve"><value>Verbinden</value></data>
   <data name="Auth_LoginError" xml:space="preserve"><value>Anmeldefehler</value></data>
-  <data name="Auth_NotValidated" xml:space="preserve"><value>Twitch konnte die Anmeldung nicht bestätigen. Bitte versuche es erneut.</value></data>
-  <data name="Auth_SubOnlyNotEnabled" xml:space="preserve"><value>Du bist angemeldet, aber Downloads nur für Abonnenten konnten nicht eingeschaltet werden. Melde dich ab und wieder an, um es erneut zu versuchen.</value></data>
-  <data name="Auth_SubOnly" xml:space="preserve"><value>Nur für Abonnenten</value></data>
   <data name="Auth_NoBrowser" xml:space="preserve"><value>Twitch Leecher konnte keinen Webbrowser für die Anmeldung öffnen.</value></data>
-  <data name="Auth_InstallWebView" xml:space="preserve"><value>Installiere libwebkit2gtk-4.1, um dich in der App anzumelden, oder xdg-utils, um dich mit deinem Browser anzumelden.</value></data>
+  <data name="Auth_InstallXdgUtils" xml:space="preserve"><value>Installiere xdg-utils, um dich mit deinem Browser anzumelden.</value></data>
   <data name="Auth_SignIn" xml:space="preserve"><value>Anmelden</value></data>
-  <data name="Auth_EnablingSubOnly" xml:space="preserve"><value>Downloads nur für Abonnenten werden eingeschaltet...</value></data>
-  <data name="Auth_EnablingSubOnlySignIn" xml:space="preserve"><value>Downloads nur für Abonnenten werden eingeschaltet... (melde dich hier bei Twitch an, falls du gefragt wirst)</value></data>
   <data name="Auth_LinkExpired" xml:space="preserve"><value>Dieser Anmeldelink ist abgelaufen. Bitte starte die Anmeldung in Twitch Leecher erneut.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>Anmeldung fehlgeschlagen</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch konnte die Anmeldung nicht bestätigen. Bitte versuche es in Twitch Leecher erneut.</value></data>
@@ -29,6 +24,11 @@
   <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>TWITCH-KONTO</value></data>
   <data name="Settings_LogOut" xml:space="preserve"><value>Abmelden</value></data>
   <data name="Settings_LogOutOfTwitch" xml:space="preserve"><value>Von Twitch abmelden</value></data>
+  <data name="Settings_SubOnlyLabel" xml:space="preserve"><value>DOWNLOADS NUR FÜR ABONNENTEN</value></data>
+  <data name="Settings_SubOnlyOn" xml:space="preserve"><value>Ein</value></data>
+  <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Aus</value></data>
+  <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Einrichten</value></data>
+  <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Downloads nur für Abonnenten einrichten</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>DESIGN</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Nach Updates suchen</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Benachrichtigen, wenn eine neue Version von Twitch Leecher erscheint</value></data>
@@ -260,7 +260,7 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>Beim Abmelden werden auch alle laufenden, wartenden und pausierten Downloads abgebrochen.</value></data>
   <data name="Main_LogOut" xml:space="preserve"><value>Abmelden</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Deine Twitch-Anmeldung funktioniert nicht mehr. Jetzt abmelden und neu anmelden?</value></data>
-  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Downloads nur für Abonnenten funktionieren nicht mehr. Jetzt abmelden und neu anmelden, um sie wieder einzuschalten?</value></data>
+  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Downloads nur für Abonnenten funktionieren nicht mehr. Richte sie in den Einstellungen neu ein, um sie wieder einzuschalten.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Twitch-Anmeldung</value></data>
   <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch konnte das gespeicherte Zugriffstoken nicht bestätigen. Bitte melde dich erneut an!</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Es laufen noch Downloads. Twitch Leecher trotzdem schließen?</value></data>
@@ -355,14 +355,12 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Downloads nur für Abonnenten</value></data>
   <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>Du bist angemeldet. Um auch Videos nur für Abonnenten herunterzuladen, öffne twitch.tv in deinem Browser, während du dort angemeldet bist, öffne die Browser-Konsole (meist Strg + Umschalt + J) und füge dieses Skript ein:</value></data>
-  <data name="SubOnly_ThisStoresATokenThat" xml:space="preserve"><value>Dabei wird auf diesem Computer ein Token gespeichert, das vollen Zugriff auf dein Twitch-Konto gibt.</value></data>
-  <data name="SubOnly_DontNeedItPickSearch" xml:space="preserve"><value>Brauchst du nicht? Wähle oben Suche. Um es später einzurichten, melde dich ab und wieder an.</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Dieses Token gibt vollen Zugriff auf dein Twitch-Konto. Twitch Leecher behält es nur im Arbeitsspeicher und speichert es nie, führe also nach jedem Neustart ein neues Skript aus.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Stattdessen in den Infobereich minimieren?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Klicke auf das Symbol im Infobereich, um das Fenster wieder zu öffnen. Du kannst das in den Einstellungen ändern.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Nicht mehr fragen</value></data>
   <data name="TrayPrompt_NoKeepItOnThe" xml:space="preserve"><value>Nein, in der Taskleiste lassen</value></data>
   <data name="TrayPrompt_YesUseTheTray" xml:space="preserve"><value>Ja, Infobereich verwenden</value></data>
-  <data name="SignIn_SignInToTwitch" xml:space="preserve"><value>Bei Twitch anmelden</value></data>
   <data name="Update_UpdateAvailable" xml:space="preserve"><value>Update verfügbar</value></data>
   <data name="Update_Released" xml:space="preserve"><value>Twitch Leecher {0} ist am {1:d} erschienen</value></data>
   <data name="Watched_WatchedSearches" xml:space="preserve"><value>Beobachtete Suchen</value></data>

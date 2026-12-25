@@ -20,8 +20,6 @@
                    Text="{x:Static lang:Strings.SubOnly_YouAreSignedInTo}" />
         <TextBox IsReadOnly="True" TextWrapping="Wrap" Text="{Binding ManualScript}" />
         <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}"
-                   Text="{x:Static lang:Strings.SubOnly_ThisStoresATokenThat}" />
-        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}"
-                   Text="{x:Static lang:Strings.SubOnly_DontNeedItPickSearch}" />
+                   Text="{x:Static lang:Strings.SubOnly_TokenInMemory}" />
     </StackPanel>
 </UserControl>

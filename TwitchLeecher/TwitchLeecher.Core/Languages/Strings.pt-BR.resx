@@ -8,14 +8,9 @@
   <data name="Auth_Text" xml:space="preserve"><value>Conecte sua conta da Twitch para buscar e baixar vídeos. Nenhum dado pessoal é coletado ou compartilhado.</value></data>
   <data name="Auth_Connect" xml:space="preserve"><value>Conectar</value></data>
   <data name="Auth_LoginError" xml:space="preserve"><value>Erro de login</value></data>
-  <data name="Auth_NotValidated" xml:space="preserve"><value>A Twitch não conseguiu validar o login. Tente novamente.</value></data>
-  <data name="Auth_SubOnlyNotEnabled" xml:space="preserve"><value>Você entrou, mas não foi possível ativar os downloads só para inscritos. Para tentar de novo, saia e entre novamente.</value></data>
-  <data name="Auth_SubOnly" xml:space="preserve"><value>Só para inscritos</value></data>
   <data name="Auth_NoBrowser" xml:space="preserve"><value>O Twitch Leecher não conseguiu abrir um navegador para fazer login.</value></data>
-  <data name="Auth_InstallWebView" xml:space="preserve"><value>Instale libwebkit2gtk-4.1 para entrar dentro do aplicativo, ou xdg-utils para entrar pelo navegador.</value></data>
+  <data name="Auth_InstallXdgUtils" xml:space="preserve"><value>Instale xdg-utils para entrar pelo navegador.</value></data>
   <data name="Auth_SignIn" xml:space="preserve"><value>Entrar</value></data>
-  <data name="Auth_EnablingSubOnly" xml:space="preserve"><value>Ativando os downloads só para inscritos...</value></data>
-  <data name="Auth_EnablingSubOnlySignIn" xml:space="preserve"><value>Ativando os downloads só para inscritos... (entre na Twitch aqui, se for pedido)</value></data>
   <data name="Auth_LinkExpired" xml:space="preserve"><value>Este link de login expirou. Comece o login de novo pelo Twitch Leecher.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>Falha no login</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>A Twitch não conseguiu confirmar o login. Tente novamente pelo Twitch Leecher.</value></data>
@@ -29,6 +24,11 @@
   <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>CONTA DA TWITCH</value></data>
   <data name="Settings_LogOut" xml:space="preserve"><value>Sair</value></data>
   <data name="Settings_LogOutOfTwitch" xml:space="preserve"><value>Sair da Twitch</value></data>
+  <data name="Settings_SubOnlyLabel" xml:space="preserve"><value>DOWNLOADS SÓ PARA INSCRITOS</value></data>
+  <data name="Settings_SubOnlyOn" xml:space="preserve"><value>Ativados</value></data>
+  <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Desativados</value></data>
+  <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Configurar</value></data>
+  <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Configurar os downloads só para inscritos</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>TEMA</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Procurar atualizações</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Avisar quando sair uma nova versão do Twitch Leecher</value></data>
@@ -260,7 +260,7 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>Sair também cancela todos os downloads em andamento, na fila ou pausados.</value></data>
   <data name="Main_LogOut" xml:space="preserve"><value>Sair</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Seu login na Twitch parou de funcionar. Sair agora e entrar de novo?</value></data>
-  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Os downloads só para inscritos pararam de funcionar. Sair agora e entrar de novo para reativá-los?</value></data>
+  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Os downloads só para inscritos pararam de funcionar. Para reativá-los, configure-os de novo nas Configurações.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Login na Twitch</value></data>
   <data name="Main_TokenInvalid" xml:space="preserve"><value>A Twitch não conseguiu validar o token de acesso salvo. Entre novamente!</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Ainda há downloads em andamento. Fechar o Twitch Leecher mesmo assim?</value></data>
@@ -355,14 +355,12 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="VideoType_Clips" xml:space="preserve"><value>Clipes</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Downloads só para inscritos</value></data>
   <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>Você entrou. Para baixar também vídeos só para inscritos, abra twitch.tv no navegador com sua conta conectada, abra o console do navegador (geralmente Ctrl + Shift + J) e cole este script:</value></data>
-  <data name="SubOnly_ThisStoresATokenThat" xml:space="preserve"><value>Isso salva neste computador um token que dá acesso total à sua conta da Twitch.</value></data>
-  <data name="SubOnly_DontNeedItPickSearch" xml:space="preserve"><value>Não precisa? Escolha Buscar no topo. Para configurar depois, saia e entre novamente.</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Este token dá acesso total à sua conta da Twitch. O Twitch Leecher o mantém apenas na memória e nunca o salva, então execute um novo script após cada reinício.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Minimizar para a bandeja do sistema?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Clique no ícone da bandeja para trazer a janela de volta. Você pode mudar isso nas Configurações.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Não perguntar de novo</value></data>
   <data name="TrayPrompt_NoKeepItOnThe" xml:space="preserve"><value>Não, manter na barra de tarefas</value></data>
   <data name="TrayPrompt_YesUseTheTray" xml:space="preserve"><value>Sim, usar a bandeja</value></data>
-  <data name="SignIn_SignInToTwitch" xml:space="preserve"><value>Entrar na Twitch</value></data>
   <data name="Update_UpdateAvailable" xml:space="preserve"><value>Atualização disponível</value></data>
   <data name="Update_Released" xml:space="preserve"><value>O Twitch Leecher {0} foi lançado em {1:d}</value></data>
   <data name="Watched_WatchedSearches" xml:space="preserve"><value>Buscas monitoradas</value></data>

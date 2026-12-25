@@ -8,14 +8,9 @@
   <data name="Auth_Text" xml:space="preserve"><value>Conecta tu cuenta de Twitch para buscar y descargar vídeos. No se recopilan ni comparten datos personales.</value></data>
   <data name="Auth_Connect" xml:space="preserve"><value>Conectar</value></data>
   <data name="Auth_LoginError" xml:space="preserve"><value>Error de inicio de sesión</value></data>
-  <data name="Auth_NotValidated" xml:space="preserve"><value>Twitch no pudo validar el inicio de sesión. Inténtalo de nuevo.</value></data>
-  <data name="Auth_SubOnlyNotEnabled" xml:space="preserve"><value>Has iniciado sesión, pero no se pudieron activar las descargas solo para suscriptores. Para volver a intentarlo, cierra sesión e iníciala de nuevo.</value></data>
-  <data name="Auth_SubOnly" xml:space="preserve"><value>Solo para suscriptores</value></data>
   <data name="Auth_NoBrowser" xml:space="preserve"><value>Twitch Leecher no pudo abrir un navegador web para iniciar sesión.</value></data>
-  <data name="Auth_InstallWebView" xml:space="preserve"><value>Instala libwebkit2gtk-4.1 para iniciar sesión dentro de la aplicación, o xdg-utils para hacerlo con tu navegador.</value></data>
+  <data name="Auth_InstallXdgUtils" xml:space="preserve"><value>Instala xdg-utils para iniciar sesión con tu navegador.</value></data>
   <data name="Auth_SignIn" xml:space="preserve"><value>Iniciar sesión</value></data>
-  <data name="Auth_EnablingSubOnly" xml:space="preserve"><value>Activando las descargas solo para suscriptores...</value></data>
-  <data name="Auth_EnablingSubOnlySignIn" xml:space="preserve"><value>Activando las descargas solo para suscriptores... (inicia sesión en Twitch aquí si se te pide)</value></data>
   <data name="Auth_LinkExpired" xml:space="preserve"><value>Este enlace de inicio de sesión ha caducado. Vuelve a iniciar sesión desde Twitch Leecher.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>No se pudo iniciar sesión</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch no pudo confirmar el inicio de sesión. Inténtalo de nuevo desde Twitch Leecher.</value></data>
@@ -29,6 +24,11 @@
   <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>CUENTA DE TWITCH</value></data>
   <data name="Settings_LogOut" xml:space="preserve"><value>Cerrar sesión</value></data>
   <data name="Settings_LogOutOfTwitch" xml:space="preserve"><value>Cerrar sesión en Twitch</value></data>
+  <data name="Settings_SubOnlyLabel" xml:space="preserve"><value>DESCARGAS SOLO PARA SUSCRIPTORES</value></data>
+  <data name="Settings_SubOnlyOn" xml:space="preserve"><value>Activadas</value></data>
+  <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Desactivadas</value></data>
+  <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Configurar</value></data>
+  <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Configurar las descargas solo para suscriptores</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>TEMA</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Buscar actualizaciones</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Avisarme cuando haya una nueva versión de Twitch Leecher</value></data>
@@ -260,7 +260,7 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>Al cerrar sesión también se cancelan todas las descargas en curso, en espera o en pausa.</value></data>
   <data name="Main_LogOut" xml:space="preserve"><value>Cerrar sesión</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Tu inicio de sesión en Twitch ha dejado de funcionar. ¿Cerrar sesión ahora e iniciarla de nuevo?</value></data>
-  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Las descargas solo para suscriptores han dejado de funcionar. ¿Cerrar sesión ahora e iniciarla de nuevo para reactivarlas?</value></data>
+  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Las descargas solo para suscriptores han dejado de funcionar. Para reactivarlas, configúralas de nuevo en Ajustes.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Inicio de sesión en Twitch</value></data>
   <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch no pudo validar el token de acceso guardado. ¡Vuelve a iniciar sesión!</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Todavía hay descargas en curso. ¿Cerrar Twitch Leecher de todos modos?</value></data>
@@ -355,14 +355,12 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Descargas solo para suscriptores</value></data>
   <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>Has iniciado sesión. Para descargar también vídeos solo para suscriptores, abre twitch.tv en tu navegador con la sesión iniciada, abre la consola del navegador (normalmente Ctrl + Shift + J) y pega este script:</value></data>
-  <data name="SubOnly_ThisStoresATokenThat" xml:space="preserve"><value>Esto guarda en este equipo un token que da acceso completo a tu cuenta de Twitch.</value></data>
-  <data name="SubOnly_DontNeedItPickSearch" xml:space="preserve"><value>¿No lo necesitas? Elige Buscar arriba. Para configurarlo más tarde, cierra sesión e iníciala de nuevo.</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Este token da acceso completo a tu cuenta de Twitch. Twitch Leecher lo mantiene solo en memoria y nunca lo guarda, así que ejecuta un script nuevo después de cada reinicio.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>¿Minimizar a la bandeja del sistema?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Haz clic en el icono de la bandeja para recuperar la ventana. Puedes cambiarlo en Ajustes.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>No volver a preguntar</value></data>
   <data name="TrayPrompt_NoKeepItOnThe" xml:space="preserve"><value>No, en la barra de tareas</value></data>
   <data name="TrayPrompt_YesUseTheTray" xml:space="preserve"><value>Sí, usar la bandeja</value></data>
-  <data name="SignIn_SignInToTwitch" xml:space="preserve"><value>Iniciar sesión en Twitch</value></data>
   <data name="Update_UpdateAvailable" xml:space="preserve"><value>Actualización disponible</value></data>
   <data name="Update_Released" xml:space="preserve"><value>Twitch Leecher {0} se publicó el {1:d}</value></data>
   <data name="Watched_WatchedSearches" xml:space="preserve"><value>Búsquedas seguidas</value></data>

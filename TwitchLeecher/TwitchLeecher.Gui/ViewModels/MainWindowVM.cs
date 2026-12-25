@@ -33,7 +33,6 @@ namespace TwitchLeecher.Gui.ViewModels
         private readonly TaskCompletionSource _signInChecked = new TaskCompletionSource();
 
         private bool _showAuthError;
-        private bool _showAuthSubOnlyError;
 
         private int _videosCount;
         private int _downloadsCount;
@@ -62,6 +61,7 @@ namespace TwitchLeecher.Gui.ViewModels
         private ICommand _donateCommand;
         private ICommand _showInfoCommand;
         private ICommand _revokeCommand;
+        private ICommand _showSubOnlyCommand;
 
         private readonly object _commandLockObject;
         private bool _showNotification;
@@ -218,8 +218,12 @@ namespace TwitchLeecher.Gui.ViewModels
             private set
             {
                 SetProperty(ref _isAuthenticatedSubOnly, value, nameof(IsAuthenticatedSubOnly));
+                FirePropertyChanged(nameof(SubOnlyLabel));
             }
         }
+
+        // shown in Settings next to Set up
+        public string SubOnlyLabel => IsAuthenticatedSubOnly ? Strings.Settings_SubOnlyOn : Strings.Settings_SubOnlyOff;
 
         public ViewModelBase MainView
         {
@@ -239,6 +243,8 @@ namespace TwitchLeecher.Gui.ViewModels
         public ICommand ShowSearchCommand => _showSearchCommand ??= new DelegateCommand(ShowSearch);
 
         public ICommand RevokeCommand => _revokeCommand ??= new DelegateCommand(RevokeAuthentication);
+
+        public ICommand ShowSubOnlyCommand => _showSubOnlyCommand ??= new DelegateCommand(ShowSubOnly);
 
         public ICommand ShowDownloadsCommand => _showDownloadsCommand ??= new DelegateCommand(ShowDownloads);
 
@@ -272,6 +278,21 @@ namespace TwitchLeecher.Gui.ViewModels
                 {
                     // Always the form; it links back to the results when there are any
                     _navigationService.ShowSearch();
+                }
+            }
+            catch (Exception ex)
+            {
+                _dialogService.ShowAndLogException(ex);
+            }
+        }
+
+        private void ShowSubOnly()
+        {
+            try
+            {
+                lock (_commandLockObject)
+                {
+                    _navigationService.ShowAuthSubOnly();
                 }
             }
             catch (Exception ex)
@@ -412,8 +433,6 @@ namespace TwitchLeecher.Gui.ViewModels
         {
             try
             {
-                await CheckAuthenticationSubOnly();
-
                 if (!await CheckAuthentication())
                 {
                     _navigationService.ShowAuth();
@@ -466,9 +485,12 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 PromptSignInAgain(Strings.Main_SignInStopped);
             }
-            else if (subOnly == false)
+            else if (subOnly == false && authInfo.AccessTokenSubOnly == _runtimeDataService.RuntimeData.AuthInfo?.AccessTokenSubOnly)
             {
-                PromptSignInAgain(Strings.Main_SubOnlyStopped);
+                // only sub-only stopped: the sign-in itself still works
+                _authService.RevokeAuthenticationSubOnly();
+                await _dialogService.ShowMessageBox(Strings.Main_SubOnlyStopped, Strings.Main_TwitchSignIn,
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
@@ -493,11 +515,6 @@ namespace TwitchLeecher.Gui.ViewModels
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
-            if (_showAuthSubOnlyError)
-            {
-                PromptSignInAgain(Strings.Main_SubOnlyStopped);
-            }
-
             StartTokenChecks();
         }
 
@@ -518,16 +535,6 @@ namespace TwitchLeecher.Gui.ViewModels
             return false;
         }
 
-        private async Task CheckAuthenticationSubOnly()
-        {
-            AuthInfo authInfo = _runtimeDataService.RuntimeData.AuthInfo;
-
-            if (authInfo != null && !string.IsNullOrWhiteSpace(authInfo.AccessTokenSubOnly))
-            {
-                _showAuthSubOnlyError = await _authService.ValidateAuthentication(authInfo.AccessTokenSubOnly, true) == false;
-            }
-        }
-
         private void AuthChanged(bool isAuthenticated)
         {
             this.IsAuthenticated = isAuthenticated;
@@ -538,19 +545,6 @@ namespace TwitchLeecher.Gui.ViewModels
             if (success)
             {
                 ShowSearchOnStart();
-
-                // without a web view the sign-in ran in the browser, where sub-only access is a step of its own
-                if (!IsAuthenticatedSubOnly && !_dialogService.CanSignInInApp)
-                {
-                    try
-                    {
-                        _navigationService.ShowAuthSubOnly();
-                    }
-                    catch (Exception ex)
-                    {
-                        _dialogService.ShowAndLogException(ex);
-                    }
-                }
             }
             else
             {

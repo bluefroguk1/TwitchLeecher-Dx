@@ -8,14 +8,9 @@
   <data name="Auth_Text" xml:space="preserve"><value>Connectez votre compte Twitch pour rechercher et télécharger des vidéos. Aucune donnée personnelle n'est collectée ni partagée.</value></data>
   <data name="Auth_Connect" xml:space="preserve"><value>Se connecter</value></data>
   <data name="Auth_LoginError" xml:space="preserve"><value>Erreur de connexion</value></data>
-  <data name="Auth_NotValidated" xml:space="preserve"><value>Twitch n'a pas pu valider la connexion. Veuillez réessayer.</value></data>
-  <data name="Auth_SubOnlyNotEnabled" xml:space="preserve"><value>Vous êtes connecté, mais les téléchargements réservés aux abonnés n'ont pas pu être activés. Pour réessayer, déconnectez-vous puis reconnectez-vous.</value></data>
-  <data name="Auth_SubOnly" xml:space="preserve"><value>Réservé aux abonnés</value></data>
   <data name="Auth_NoBrowser" xml:space="preserve"><value>Twitch Leecher n'a pas pu ouvrir de navigateur web pour la connexion.</value></data>
-  <data name="Auth_InstallWebView" xml:space="preserve"><value>Installez libwebkit2gtk-4.1 pour vous connecter dans l'application, ou xdg-utils pour vous connecter avec votre navigateur.</value></data>
+  <data name="Auth_InstallXdgUtils" xml:space="preserve"><value>Installez xdg-utils pour vous connecter avec votre navigateur.</value></data>
   <data name="Auth_SignIn" xml:space="preserve"><value>Connexion</value></data>
-  <data name="Auth_EnablingSubOnly" xml:space="preserve"><value>Activation des téléchargements réservés aux abonnés...</value></data>
-  <data name="Auth_EnablingSubOnlySignIn" xml:space="preserve"><value>Activation des téléchargements réservés aux abonnés... (connectez-vous à Twitch ici si on vous le demande)</value></data>
   <data name="Auth_LinkExpired" xml:space="preserve"><value>Ce lien de connexion a expiré. Veuillez recommencer la connexion depuis Twitch Leecher.</value></data>
   <data name="Auth_Failed" xml:space="preserve"><value>Échec de la connexion</value></data>
   <data name="Auth_NotConfirmed" xml:space="preserve"><value>Twitch n'a pas pu confirmer la connexion. Veuillez réessayer depuis Twitch Leecher.</value></data>
@@ -29,6 +24,11 @@
   <data name="Settings_TwitchAccountLabel" xml:space="preserve"><value>COMPTE TWITCH</value></data>
   <data name="Settings_LogOut" xml:space="preserve"><value>Se déconnecter</value></data>
   <data name="Settings_LogOutOfTwitch" xml:space="preserve"><value>Se déconnecter de Twitch</value></data>
+  <data name="Settings_SubOnlyLabel" xml:space="preserve"><value>TÉLÉCHARGEMENTS RÉSERVÉS AUX ABONNÉS</value></data>
+  <data name="Settings_SubOnlyOn" xml:space="preserve"><value>Activés</value></data>
+  <data name="Settings_SubOnlyOff" xml:space="preserve"><value>Désactivés</value></data>
+  <data name="Settings_SubOnlySetUp" xml:space="preserve"><value>Configurer</value></data>
+  <data name="Settings_SubOnlySetUpName" xml:space="preserve"><value>Configurer les téléchargements réservés aux abonnés</value></data>
   <data name="Settings_ThemeLabel" xml:space="preserve"><value>THÈME</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Rechercher les mises à jour</value></data>
   <data name="Settings_TellMeWhenANew" xml:space="preserve"><value>Me prévenir quand une nouvelle version de Twitch Leecher est disponible</value></data>
@@ -260,7 +260,7 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>La déconnexion annule aussi tous les téléchargements en cours, en attente ou en pause.</value></data>
   <data name="Main_LogOut" xml:space="preserve"><value>Déconnexion</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Votre connexion à Twitch ne fonctionne plus. Se déconnecter maintenant et se reconnecter ?</value></data>
-  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Les téléchargements réservés aux abonnés ne fonctionnent plus. Se déconnecter maintenant et se reconnecter pour les réactiver ?</value></data>
+  <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Les téléchargements réservés aux abonnés ne fonctionnent plus. Pour les réactiver, configurez-les à nouveau dans les paramètres.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Connexion à Twitch</value></data>
   <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch n'a pas pu valider le jeton d'accès enregistré. Veuillez vous reconnecter !</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Des téléchargements sont encore en cours. Fermer Twitch Leecher quand même ?</value></data>
@@ -355,14 +355,12 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="VideoType_Clips" xml:space="preserve"><value>Clips</value></data>
   <data name="SubOnly_SubOnlyDownloads" xml:space="preserve"><value>Téléchargements réservés aux abonnés</value></data>
   <data name="SubOnly_YouAreSignedInTo" xml:space="preserve"><value>Vous êtes connecté. Pour télécharger aussi les vidéos réservées aux abonnés, ouvrez twitch.tv dans votre navigateur en étant connecté, ouvrez la console du navigateur (en général Ctrl + Maj + J) et collez ce script :</value></data>
-  <data name="SubOnly_ThisStoresATokenThat" xml:space="preserve"><value>Cela enregistre sur cet ordinateur un jeton qui donne un accès complet à votre compte Twitch.</value></data>
-  <data name="SubOnly_DontNeedItPickSearch" xml:space="preserve"><value>Pas besoin ? Choisissez Rechercher en haut. Pour l'activer plus tard, déconnectez-vous puis reconnectez-vous.</value></data>
+  <data name="SubOnly_TokenInMemory" xml:space="preserve"><value>Ce jeton donne un accès complet à votre compte Twitch. Twitch Leecher le garde uniquement en mémoire et ne l'enregistre jamais : exécutez donc un nouveau script après chaque redémarrage.</value></data>
   <data name="TrayPrompt_MinimiseToTheSystemTray" xml:space="preserve"><value>Réduire plutôt dans la zone de notification ?</value></data>
   <data name="TrayPrompt_ClickTheTrayIconTo" xml:space="preserve"><value>Cliquez sur l'icône de la zone de notification pour rouvrir la fenêtre. Vous pouvez changer cela dans les Paramètres.</value></data>
   <data name="TrayPrompt_DontAskAgain" xml:space="preserve"><value>Ne plus demander</value></data>
   <data name="TrayPrompt_NoKeepItOnThe" xml:space="preserve"><value>Non, garder dans la barre des tâches</value></data>
   <data name="TrayPrompt_YesUseTheTray" xml:space="preserve"><value>Oui, réduire</value></data>
-  <data name="SignIn_SignInToTwitch" xml:space="preserve"><value>Se connecter à Twitch</value></data>
   <data name="Update_UpdateAvailable" xml:space="preserve"><value>Mise à jour disponible</value></data>
   <data name="Update_Released" xml:space="preserve"><value>Twitch Leecher {0} est sorti le {1:d}</value></data>
   <data name="Watched_WatchedSearches" xml:space="preserve"><value>Recherches suivies</value></data>

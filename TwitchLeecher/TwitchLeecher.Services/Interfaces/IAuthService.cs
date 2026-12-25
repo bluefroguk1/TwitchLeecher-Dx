@@ -14,5 +14,8 @@ namespace TwitchLeecher.Services.Interfaces
         Task<bool?> ValidateAuthentication(string accessToken, bool subOnly);
 
         void RevokeAuthentication();
+
+        // drops only the sub-only token; the sign-in stays
+        void RevokeAuthenticationSubOnly();
     }
 }
