@@ -9,7 +9,7 @@ namespace TwitchLeecher.Core.Models
 {
     public class TwitchVideoDownload : BindableBase
     {
-        // warnings that tl also looks for in the log
+        // messages that tl also looks for in the log
         public const string NO_CAPTIONS = "This video has no captions, so no subtitles were saved";
         public const string SUBTITLES_FAILED = "Subtitles could not be saved";
 

@@ -347,7 +347,7 @@ public static class Program
                 // paused = interrupted by a network or disk error
                 Console.WriteLine(state == DownloadState.Paused ? download.FailureReason : state.GetDescription());
 
-                if (state == DownloadState.CompletedWithWarning && download.Log.Contains(TwitchVideoDownload.NO_CAPTIONS))
+                if (ok && download.Log.Contains(TwitchVideoDownload.NO_CAPTIONS))
                 {
                     Console.WriteLine(TwitchVideoDownload.NO_CAPTIONS);
                 }
