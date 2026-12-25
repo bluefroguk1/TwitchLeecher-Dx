@@ -306,8 +306,11 @@ namespace TwitchLeecher.Gui.ViewModels
 
             if (speed > 0 && totalBytes > doneBytes)
             {
-                size += " · " + string.Format(Strings.Downloads_AboutTimeLeft,
-                    TwitchVideoDownload.FormatTimeLeft(TimeSpan.FromSeconds((totalBytes - doneBytes) / speed)));
+                TimeSpan left = TimeSpan.FromSeconds((totalBytes - doneBytes) / speed);
+
+                // not "about under a minute left"
+                size += " · " + string.Format(left.TotalMinutes < 1 ? Strings.Downloads_TimeLeft : Strings.Downloads_AboutTimeLeft,
+                    TwitchVideoDownload.FormatTimeLeft(left));
             }
 
             SummarySize = size;
