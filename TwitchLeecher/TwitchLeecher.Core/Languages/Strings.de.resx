@@ -170,6 +170,8 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="DownloadDialog_To" xml:space="preserve"><value>bis</value></data>
   <data name="DownloadDialog_To2" xml:space="preserve"><value>Bis</value></data>
   <data name="DownloadDialog_WholeVideo" xml:space="preserve"><value>Ganzes Video</value></data>
+  <data name="DownloadDialog_Chapters" xml:space="preserve"><value>Kapitel</value></data>
+  <data name="DownloadDialog_ClickAChapter" xml:space="preserve"><value>Klicke auf ein Kapitel, um nur diesen Teil herunterzuladen</value></data>
   <data name="DownloadDialog_WhatDoesThisMean" xml:space="preserve"><value>Was bedeutet das?</value></data>
   <data name="DownloadDialog_TwitchSilencedThesePartsUsually" xml:space="preserve"><value>Twitch hat diese Teile stummgeschaltet, meist wegen urheberrechtlich geschützter Musik. Der Download funktioniert, aber diese Teile haben keinen Ton. Wenn die Konvertierung fehlschlägt oder der Ton nicht stimmt, schalte die Konvertierung in den Einstellungen aus und lade das Video erneut herunter.</value></data>
   <data name="DownloadDialog_SomePartsOfThisVideo" xml:space="preserve"><value>Einige Teile dieses Videos wurden von Twitch stummgeschaltet.</value></data>

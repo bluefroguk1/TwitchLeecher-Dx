@@ -22,29 +22,17 @@ namespace TwitchLeecher.Services.Services
                 sb.Append("comment=").Append(Escape(video.Url.ToString())).Append('\n');
             }
 
-            // each chapter runs until the next one starts, cut to the downloaded part
-            var kept = new List<(TimeSpan Start, TimeSpan End, string Game)>();
-
-            for (int i = 0; i < chapters.Count; i++)
-            {
-                TimeSpan start = chapters[i].Start < from ? from : chapters[i].Start;
-                TimeSpan end = i + 1 < chapters.Count && chapters[i + 1].Start < to ? chapters[i + 1].Start : to;
-
-                if (end > start)
-                {
-                    kept.Add((start, end, chapters[i].Game));
-                }
-            }
+            List<TwitchChapter> kept = TwitchChapter.Split(chapters, from, to);
 
             // one chapter covering the whole file adds nothing
             if (kept.Count > 1)
             {
-                foreach ((TimeSpan start, TimeSpan end, string game) in kept)
+                foreach (TwitchChapter chapter in kept)
                 {
                     sb.Append("\n[CHAPTER]\nTIMEBASE=1/1000\n");
-                    sb.Append("START=").Append(((long)(start - from).TotalMilliseconds).ToString(CultureInfo.InvariantCulture)).Append('\n');
-                    sb.Append("END=").Append(((long)(end - from).TotalMilliseconds).ToString(CultureInfo.InvariantCulture)).Append('\n');
-                    sb.Append("title=").Append(Escape(game)).Append('\n');
+                    sb.Append("START=").Append(((long)(chapter.Start - from).TotalMilliseconds).ToString(CultureInfo.InvariantCulture)).Append('\n');
+                    sb.Append("END=").Append(((long)(chapter.End - from).TotalMilliseconds).ToString(CultureInfo.InvariantCulture)).Append('\n');
+                    sb.Append("title=").Append(Escape(chapter.Game)).Append('\n');
                 }
             }
 

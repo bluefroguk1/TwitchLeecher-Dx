@@ -170,6 +170,8 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="DownloadDialog_To" xml:space="preserve"><value>à</value></data>
   <data name="DownloadDialog_To2" xml:space="preserve"><value>Jusqu'à</value></data>
   <data name="DownloadDialog_WholeVideo" xml:space="preserve"><value>Vidéo entière</value></data>
+  <data name="DownloadDialog_Chapters" xml:space="preserve"><value>Chapitres</value></data>
+  <data name="DownloadDialog_ClickAChapter" xml:space="preserve"><value>Cliquez sur un chapitre pour ne télécharger que cette partie</value></data>
   <data name="DownloadDialog_WhatDoesThisMean" xml:space="preserve"><value>En savoir plus</value></data>
   <data name="DownloadDialog_TwitchSilencedThesePartsUsually" xml:space="preserve"><value>Twitch a coupé le son de ces parties, en général à cause de musique protégée par le droit d'auteur. Le téléchargement fonctionne, mais ces parties n'ont pas de son. Si la conversion échoue ou si le son est incorrect, désactivez la conversion dans les Paramètres et relancez le téléchargement.</value></data>
   <data name="DownloadDialog_SomePartsOfThisVideo" xml:space="preserve"><value>Twitch a coupé le son de certaines parties de cette vidéo.</value></data>

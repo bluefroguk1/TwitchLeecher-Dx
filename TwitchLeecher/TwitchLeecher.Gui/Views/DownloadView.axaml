@@ -86,6 +86,34 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
         </Style>
+        <Style Selector="Button.chapter">
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Padding" Value="5,0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InputForegroundBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.chapter:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+        <Style Selector="Button.chapter.selected">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+        </Style>
+        <Style Selector="Button.chapter.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+        </Style>
+        <Style Selector="ItemsControl.chapters > ContentPresenter" x:DataType="viewModels:ChapterItem">
+            <Setter Property="controls:TimelinePanel.Start" Value="{Binding StartSeconds}" />
+            <Setter Property="controls:TimelinePanel.End" Value="{Binding EndSeconds}" />
+        </Style>
         <Style Selector="Border.timecode">
             <!-- translucent overlay on the preview picture, readable on every theme -->
             <Setter Property="Background" Value="#BF000000" />
@@ -214,9 +242,36 @@
                                              AccentBrush="{DynamicResource AccentBrush}"
                                              GapBrush="{DynamicResource CardBackgroundBrush}"
                                              Frames="{Binding PreviewFrames}"
+                                             Markers="{Binding ChapterMarkers}"
                                              Duration="{Binding VideoSeconds}"
                                              Start="{Binding RangeStart}"
                                              End="{Binding RangeEnd}" />
+
+                        <!-- Chapters, each under its part of the strip -->
+                        <StackPanel Spacing="4" IsVisible="{Binding Chapters, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <ItemsControl Classes="chapters" ItemsSource="{Binding Chapters}"
+                                          AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_Chapters}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <controls:TimelinePanel Duration="{Binding $parent[ItemsControl].((viewModels:DownloadViewModel)DataContext).VideoSeconds}" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Classes="chapter" Classes.selected="{Binding IsSelected}"
+                                                Command="{Binding $parent[ItemsControl].((viewModels:DownloadViewModel)DataContext).SelectChapterCommand}"
+                                                CommandParameter="{Binding}"
+                                                PointerEntered="Chapter_Pointed" PointerExited="Chapter_Left"
+                                                GotFocus="Chapter_Pointed" LostFocus="Chapter_Left"
+                                                AutomationProperties.Name="{Binding Label}">
+                                            <TextBlock Text="{Binding Chapter.Game}" TextTrimming="CharacterEllipsis" />
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding ChapterInfo}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                       Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
 
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="13"

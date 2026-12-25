@@ -1,4 +1,6 @@
+using System.Reflection;
 using TwitchLeecher.Core.Models;
+using TwitchLeecher.Services.Interfaces;
 
 namespace TwitchLeecher.Tests;
 
@@ -26,4 +28,29 @@ internal static class TestData
         var q = Quality();
         return new DownloadParameters(video, new List<TwitchVideoQuality> { q }, q, "out", filename, disableConversion);
     }
+}
+
+internal class TestFolders : IFolderService
+{
+    private readonly string _folder = Directory.CreateTempSubdirectory("tl-tests-").FullName;
+
+    public string GetAppDataFolder() => _folder;
+    public string GetTempFolder() => _folder;
+    public string GetDownloadFolder() => _folder;
+}
+
+// answers only the calls a test expects; any other call returns nothing
+public class Stub : DispatchProxy
+{
+    private Func<string, object[], object> _answer;
+
+    public static T For<T>(Func<string, object[], object> answer) where T : class
+    {
+        T stub = Create<T, Stub>();
+        ((Stub)(object)stub)._answer = answer;
+        return stub;
+    }
+
+    protected override object Invoke(MethodInfo method, object[] args) => _answer(method.Name, args)
+        ?? (method.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null);
 }
