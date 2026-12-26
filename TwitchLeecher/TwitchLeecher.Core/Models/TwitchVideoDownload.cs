@@ -36,6 +36,7 @@ namespace TwitchLeecher.Core.Models
 
         private long _bytesDownloaded;
         private double _transferFraction;
+        private long _fileSize;
         private volatile bool _isTransferring;
         private long _lastSampleBytes;
         private DateTime _lastSampleTime;
@@ -262,7 +263,7 @@ namespace TwitchLeecher.Core.Models
         {
             get
             {
-                long total = EstimatedTotalBytes;
+                long total = IsDone && _fileSize > 0 ? _fileSize : EstimatedTotalBytes;
                 string size = total <= 0
                     ? DownloadParams.CroppedLengthStr
                     : (IsDone ? "" : "~") + FormatBytes(total);
@@ -413,6 +414,12 @@ namespace TwitchLeecher.Core.Models
             Volatile.Write(ref _transferFraction, fraction);
         }
 
+        /// <summary>Size of the finished file, when compressing made it differ from what was downloaded.</summary>
+        public void SetFileSize(long bytes)
+        {
+            _fileSize = bytes;
+        }
+
         public void SetTransferring(bool isTransferring)
         {
             _isTransferring = isTransferring;
@@ -432,6 +439,7 @@ namespace TwitchLeecher.Core.Models
         {
             Interlocked.Exchange(ref _bytesDownloaded, 0);
             Volatile.Write(ref _transferFraction, 0);
+            _fileSize = 0;
             SetTransferring(false);
             _chunksDone = false;
             FailureReason = null;

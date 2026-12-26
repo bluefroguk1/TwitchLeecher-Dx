@@ -407,6 +407,7 @@ namespace TwitchLeecher.Services.Services
                                     setIsIndeterminate, outputFile, downloadParams.CroppedLength,
                                     _preferencesService.CurrentPreferences.DownloadCompressLevel,
                                     _preferencesService.CurrentPreferences.DownloadCompressEncoder, cancellationToken);
+                                download.SetFileSize(new FileInfo(outputFile).Length);
 
                                 if (compressWarning != null)
                                 {
