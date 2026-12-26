@@ -67,7 +67,7 @@ namespace TwitchLeecher.Core.Models
         {
             string value = tokenEl.GetValueAsString();
 
-            // No attribute: plain text, from Linux/macOS or an older version. On Windows the next save protects it.
+            // No attribute: plain text, from Linux or an older version. On Windows the next save protects it.
             if (tokenEl.Attribute(PROTECTED_ATTR) == null)
             {
                 return value;
