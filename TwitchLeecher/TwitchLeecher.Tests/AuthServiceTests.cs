@@ -49,7 +49,28 @@ public class AuthServiceTests
         service.RevokeAuthenticationSubOnly();
         Assert.False(service.IsAuthenticatedSubOnly);
         // the browser still uses this token: turning sub-only off must not cancel it at Twitch
-        Assert.DoesNotContain(nameof(IApiService.RevokeAuthentication), _api.Calls);
+        Assert.Empty(_api.Revoked);
+        Assert.Equal("saved", _data.RuntimeData.AuthInfo.AccessToken);
+        Assert.Null(_data.RuntimeData.AuthInfo.AccessTokenSubOnly);
+    }
+
+    [Fact]
+    public void LogOut_CancelsOnlyTheAppsOwnToken()
+    {
+        _data.RuntimeData.AuthInfo.AccessTokenSubOnly = "sub";
+        AuthService service = CreateService(null);
+        service.RevokeAuthentication();
+        Assert.False(service.IsAuthenticatedSubOnly);
+        Assert.Null(_data.RuntimeData.AuthInfo);
+        Assert.Equal(new[] { "saved" }, _api.Revoked);
+    }
+
+    [Fact]
+    public async Task RejectedSubOnlyToken_IsNotCancelledAtTwitch()
+    {
+        _data.RuntimeData.AuthInfo.AccessTokenSubOnly = "sub";
+        Assert.False(await CreateService(false).ValidateAuthentication("sub", true));
+        Assert.Empty(_api.Revoked);
         Assert.Equal("saved", _data.RuntimeData.AuthInfo.AccessToken);
         Assert.Null(_data.RuntimeData.AuthInfo.AccessTokenSubOnly);
     }
@@ -64,11 +85,15 @@ public class AuthServiceTests
     public class FakeApi : DispatchProxy
     {
         public bool? Answer { get; set; }
-        public List<string> Calls { get; } = new();
+        public List<string> Revoked { get; } = new();
 
         protected override object Invoke(MethodInfo method, object[] args)
         {
-            Calls.Add(method.Name);
+            if (method.Name == nameof(IApiService.RevokeAuthentication))
+            {
+                Revoked.Add((string)args[0]);
+            }
+
             return method.Name == nameof(IApiService.ValidateAuthentication) ? Answer : null;
         }
     }
