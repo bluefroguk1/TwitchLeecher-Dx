@@ -197,6 +197,7 @@ namespace TwitchLeecher.Services.Services
 
                         // Names the step that is running, so a failure can say what went wrong.
                         string stage = "Couldn't start the download";
+                        bool resuming = false;
 
                         download.PauseRequested = false;
                         download.ResetTransfer();
@@ -206,7 +207,7 @@ namespace TwitchLeecher.Services.Services
                             setStatus("Initializing");
 
                             // A paused download keeps its temp folder with the chunks already fetched.
-                            bool resuming = Directory.Exists(tempDir);
+                            resuming = Directory.Exists(tempDir);
 
                             log(resuming ? "Download task has been resumed!" : "Download task has been started!");
 
@@ -261,7 +262,7 @@ namespace TwitchLeecher.Services.Services
                             cancellationToken.ThrowIfCancellationRequested();
 
                             stage = "Not enough disk space";
-                            CheckFreeSpace(log, downloadParams, tempDir, outputFile);
+                            CheckFreeSpace(log, downloadParams, tempDir, outputFile, cropInfo.CropStart && !disableConversion);
 
                             stage = "Network error";
                             var downloadWarnings = DownloadParts(log, setStatus, setProgress, download, vodPlaylist,
@@ -367,6 +368,9 @@ namespace TwitchLeecher.Services.Services
                             setIsIndeterminate(false);
 
                             bool pausing = task.IsCanceled && download.PauseRequested;
+                            // the chunks from before the pause are worth keeping: Resume carries on once there is space
+                            bool outOfSpace = task.IsFaulted && !download.CancelRequested && resuming &&
+                                              stage == "Not enough disk space";
                             download.PauseRequested = false;
                             download.CancelRequested = false;
 
@@ -382,7 +386,7 @@ namespace TwitchLeecher.Services.Services
                                 }
                             }
 
-                            if (!pausing)
+                            if (!pausing && !outOfSpace)
                             {
                                 log(Environment.NewLine + Environment.NewLine +
                                     "Starting temporary download folder cleanup!");
@@ -398,6 +402,14 @@ namespace TwitchLeecher.Services.Services
                                 setDownloadState(DownloadState.Paused);
                                 log(Environment.NewLine + Environment.NewLine +
                                     "Download task was paused! Finished chunks are kept in '" + tempDir + "'.");
+                            }
+                            else if (outOfSpace)
+                            {
+                                download.SetFailureReason(failureReason);
+                                setDownloadState(DownloadState.Paused);
+                                log(Environment.NewLine + Environment.NewLine + "Download task was interrupted! (" +
+                                    failureReason + ") Finished chunks are kept in '" + tempDir + "'.");
+                                log(Environment.NewLine + Environment.NewLine + task.Exception);
                             }
                             else if (task.IsFaulted)
                             {
@@ -1083,9 +1095,10 @@ namespace TwitchLeecher.Services.Services
         }
 
         // Fails early, before any chunk is downloaded, when a drive can't hold the download: the chunks on the temp
-        // drive and the finished file on the output drive (twice on one drive when they share it). An unknown size passes;
-        // the estimate uses the peak bitrate, so it errs on the large side.
-        private static void CheckFreeSpace(Action<string> log, DownloadParameters downloadParams, string tempDir, string outputFile)
+        // drive and the finished file on the output drive. An unknown size passes; the estimate uses the peak bitrate, so
+        // it errs on the large side.
+        private static void CheckFreeSpace(Action<string> log, DownloadParameters downloadParams, string tempDir, string outputFile,
+            bool convertsJoinedFile)
         {
             long size = downloadParams.EstimatedSizeBytes;
             DriveInfo tempDrive = DriveOf(tempDir);
@@ -1101,8 +1114,9 @@ namespace TwitchLeecher.Services.Services
             long kept = Directory.Exists(tempDir)
                 ? new DirectoryInfo(tempDir).EnumerateFiles().Sum(f => f.Length)
                 : 0;
-            needed[tempDrive.Name] = (tempDrive, Math.Max(0, size - kept));
-            needed[outputDrive.Name] = (outputDrive, (needed.TryGetValue(outputDrive.Name, out var already) ? already.Bytes : 0) + size);
+            (long temp, long output) = SpaceNeeded(size, kept, tempDrive.Name == outputDrive.Name, convertsJoinedFile);
+            needed[tempDrive.Name] = (tempDrive, temp);
+            needed[outputDrive.Name] = (outputDrive, (needed.TryGetValue(outputDrive.Name, out var already) ? already.Bytes : 0) + output);
 
             foreach ((DriveInfo drive, long bytes) in needed.Values)
             {
@@ -1116,6 +1130,13 @@ namespace TwitchLeecher.Services.Services
                                                    Gigabytes(bytes) + ", and " + Gigabytes(free) + " is free.");
                 }
             }
+        }
+
+        // Joining and converting delete each chunk once it is written, so on one drive the finished file takes the place of
+        // the chunks. Only a cropped start converts from a joined file, which stays until the finished file is complete.
+        internal static (long Temp, long Output) SpaceNeeded(long size, long kept, bool sameDrive, bool convertsJoinedFile)
+        {
+            return (Math.Max(0, size - kept), sameDrive && !convertsJoinedFile ? 0 : size);
         }
 
         // the most specific mounted drive holding the path (on Linux "/" is rarely the right answer on its own)

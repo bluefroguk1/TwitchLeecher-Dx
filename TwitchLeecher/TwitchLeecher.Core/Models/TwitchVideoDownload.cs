@@ -289,6 +289,11 @@ namespace TwitchLeecher.Core.Models
                         return string.Empty;
 
                     case DownloadState.Paused:
+                        if (FailureReason != null)
+                        {
+                            return FailureReason + " · paused at " + Progress.ToString("0") + "%";
+                        }
+
                         return BytesDownloaded > 0
                             ? "Paused at " + Progress.ToString("0") + "%"
                             : "Paused, waiting for you";
