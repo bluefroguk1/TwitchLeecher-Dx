@@ -105,6 +105,22 @@ public class TwitchVideoDownloadTests
     }
 
     [Fact]
+    public void CompressedDownload_ShowsTheSizeOfTheFinishedFile()
+    {
+        var d = new TwitchVideoDownload(TestData.Params());
+        d.AddDownloadedBytes(12 * 1024 * 1024, 1);
+        d.SetFileSize(5 * 1024 * 1024);
+        d.SetDownloadState(DownloadState.Downloading);
+        Assert.EndsWith("~12 MB", d.MetaLine);
+        d.SetDownloadState(DownloadState.Done);
+        Assert.EndsWith(" 5 MB", d.MetaLine);
+
+        d.ResetTransfer();
+        d.AddDownloadedBytes(12 * 1024 * 1024, 1);
+        Assert.EndsWith(" 12 MB", d.MetaLine);
+    }
+
+    [Fact]
     public void Log_AppendAndReset()
     {
         var d = new TwitchVideoDownload(TestData.Params());
