@@ -125,6 +125,20 @@ public class TwitchVideoDownloadTests
     }
 
     [Fact]
+    public void InterruptedDownload_ShowsNoPercentageWhenItIsNotKnown()
+    {
+        var d = new TwitchVideoDownload(TestData.Params());
+        d.SetFailureReason("network error");
+        d.SetDownloadState(DownloadState.Paused);
+        // resumed without internet right after a restart
+        Assert.Equal("network error", d.DetailLine);
+
+        d.SetProgress(19);
+        Assert.Contains("network error", d.DetailLine);
+        Assert.Contains("19%", d.DetailLine);
+    }
+
+    [Fact]
     public void CompressedDownload_ShowsTheSizeOfTheFinishedFile()
     {
         var d = new TwitchVideoDownload(TestData.Params());

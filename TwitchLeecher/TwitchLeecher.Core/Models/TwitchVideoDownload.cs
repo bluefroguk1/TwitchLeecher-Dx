@@ -321,7 +321,10 @@ namespace TwitchLeecher.Core.Models
 
                         if (FailureReason != null)
                         {
-                            return string.Format(Strings.Downloads_ReasonPausedAt, FailureReason, Progress.ToString("0"));
+                            // after a restart the progress isn't known until the first chunk: "0%" would look like a lost download
+                            return Progress >= 1
+                                ? string.Format(Strings.Downloads_ReasonPausedAt, FailureReason, Progress.ToString("0"))
+                                : FailureReason;
                         }
 
                         return BytesDownloaded > 0 ? string.Format(Strings.Downloads_PausedAt, Progress.ToString("0")) : Strings.State_Paused;
