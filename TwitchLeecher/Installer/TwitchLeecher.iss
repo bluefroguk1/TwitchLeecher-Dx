@@ -56,6 +56,15 @@ Filename: "{app}\TwitchLeecher.exe"; Description: "{cm:LaunchProgram,{#AppName}}
 const
   RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
 
+// Asks to close the running app first: on Windows on ARM, Setup can't close it itself and stops halfway.
+// Not the AppMutex directive: that would also end a silent update, where Setup closes the app without asking.
+function InitializeSetup: Boolean;
+begin
+  Result := True;
+  while Result and not WizardSilent and CheckForMutexes('TwitchLeecher') do
+    Result := MsgBox(FmtMessage(SetupMessage(msgSetupAppRunningError), ['{#AppName}']), mbError, MB_OKCANCEL) = IDOK;
+end;
+
 // "Start with Windows" is set by the app itself (AutoStart.cs), so remove it here, but only when it starts this copy.
 // The settings, the sign-in and the downloads stay.
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
