@@ -9,7 +9,7 @@
     </Design.DataContext>
     <UserControl.Styles>
         <Style Selector="Button.hyperlink">
-            <Setter Property="Foreground" Value="Blue" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="BorderThickness" Value="0" />
