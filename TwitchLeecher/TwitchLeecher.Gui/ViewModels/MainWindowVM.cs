@@ -165,6 +165,11 @@ namespace TwitchLeecher.Gui.ViewModels
                 {
                     LoadUserAvatar();
                 }
+                else
+                {
+                    // the next sign-in may be another account
+                    UserAvatar = null;
+                }
             }
         }
 
@@ -225,7 +230,13 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (info != null && Uri.TryCreate(info.Value.ProfileImageUrl, UriKind.Absolute, out Uri url))
                 {
-                    UserAvatar = await ImageHelper.LoadFromWeb(url);
+                    Bitmap avatar = await ImageHelper.LoadFromWeb(url);
+
+                    // the user may have logged out or switched accounts while it loaded
+                    if (IsAuthenticated && UserName == login)
+                    {
+                        UserAvatar = avatar;
+                    }
                 }
             }
             catch (Exception ex)
