@@ -293,21 +293,6 @@
                 <Setter Property="Width" Value="30" />
             </Style>
 
-            <Style Selector="Button.SubOnlyButton">
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type Button}">
-                            <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    Background="{TemplateBinding Background}"
-                                    ToolTip.Tip="Enable sub-only video download support">
-                                <avalonia:Icon x:Name="icon" Value="fa-solid fa-star" Width="16" Height="16"
-                                               RenderTransformOrigin="0.5,0.5" />
-                            </Border>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
             <!-- /Button -->
 
 
