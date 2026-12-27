@@ -69,6 +69,44 @@ public class SearchResultViewModelTests
         }
     }
 
+    [Fact]
+    public void FirstFavourite_ShowsInTheSidebarAtOnce()
+    {
+        var folders = new TestFolders();
+
+        try
+        {
+            var events = new EventAggregator();
+            var preferences = new PreferencesService(folders, events);
+            var search = new SearchParameters(SearchType.Channel);
+            ISearchService searches = Stub.For<ISearchService>((method, _) => method switch
+            {
+                "get_Videos" => new ObservableCollection<TwitchVideo>(),
+                "get_LastSearchParams" => search,
+                _ => null
+            });
+            var queue = new ObservableCollection<TwitchVideoDownload>();
+            IDownloadService downloads = Stub.For<IDownloadService>((method, _) => method == "get_Downloads" ? queue : null);
+            var runtime = new RuntimeData();
+            IRuntimeDataService runtimeData = Stub.For<IRuntimeDataService>((method, _) => method == "get_RuntimeData" ? runtime : null);
+            var results = new SearchResultViewModel(events, null, null, preferences, searches, null, null, downloads, null, null);
+            var page = new SearchViewModel(null, searches, null, null, preferences, runtimeData, events, null, results);
+            var changed = new List<string>();
+            page.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+            page.OnBeforeShown();
+
+            preferences.CurrentPreferences.SearchFavouriteChannels.Add("someone");
+            preferences.Save(preferences.CurrentPreferences);
+
+            Assert.Contains(nameof(SearchViewModel.HasFavChannels), changed);
+            Assert.True(page.HasFavChannels);
+        }
+        finally
+        {
+            Directory.Delete(folders.GetAppDataFolder(), true);
+        }
+    }
+
     // the external player is for downloaded files: it can't open a Twitch page
     [Fact]
     public void Thumbnail_OpensTwitchInTheBrowser_AlsoWithAnExternalPlayer()
