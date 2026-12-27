@@ -15,6 +15,45 @@ public class MainWindowViewModelTests
         new(events, auth, null, null, null, null, null, navigation, runtime, null,
             new PreferencesService(folders, events), null, api);
 
+    // started offline: Settings asks for the name again
+    [Fact]
+    public async Task Settings_AsksForTheMissingName()
+    {
+        var folders = new TestFolders();
+
+        try
+        {
+            var events = new EventAggregator();
+            string name = null;
+            var named = new TaskCompletionSource();
+            IAuthService auth = Stub.For<IAuthService>((_, _) => name);
+            IApiService api = Stub.For<IApiService>((method, _) =>
+            {
+                if (method != nameof(IApiService.ValidateAuthentication)) { return null; }
+                name = "someone";
+                return true;
+            });
+            var runtime = new RuntimeData { AuthInfo = new AuthInfo { AccessToken = "token" } };
+            IRuntimeDataService runtimeData = Stub.For<IRuntimeDataService>((method, _) => method == "get_RuntimeData" ? runtime : null);
+            INavigationService navigation = Stub.For<INavigationService>((_, _) => null);
+            MainWindowVM window = Window(folders, events, auth, navigation, runtimeData, api);
+            events.GetEvent<AuthChangedEvent>().Publish(true);
+            window.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(MainWindowVM.UserName) && window.UserName != null) { named.TrySetResult(); }
+            };
+
+            window.ShowPreferencesCommand.Execute(null);
+
+            await named.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.Equal("someone", window.UserName);
+        }
+        finally
+        {
+            Directory.Delete(folders.GetAppDataFolder(), true);
+        }
+    }
+
     // the logo is on the sign-in page too
     [Fact]
     public void Logo_OpensSearch_OnlyWhenSignedIn()
