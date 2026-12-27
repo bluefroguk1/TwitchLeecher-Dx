@@ -56,7 +56,7 @@
   <data name="Settings_DefaultChannelLabel" xml:space="preserve"><value>DEFAULT CHANNEL</value></data>
   <data name="Settings_ChannelName" xml:space="preserve"><value>Channel name</value></data>
   <data name="Settings_DefaultChannel" xml:space="preserve"><value>Default channel</value></data>
-  <data name="Settings_PreFilledOnTheSearch" xml:space="preserve"><value>Pre-filled on the Search page and used by Search on start. Add or remove favourites with the star on the results page.</value></data>
+  <data name="Settings_PreFilledOnTheSearch" xml:space="preserve"><value>Pre-filled on the Search page and used by 'Search when the app starts'. Add or remove favourites with the star on the results page.</value></data>
   <data name="Settings_VideoTypeLabel" xml:space="preserve"><value>VIDEO TYPE</value></data>
   <data name="Settings_Broadcast" xml:space="preserve"><value>Broadcast</value></data>
   <data name="Settings_Highlight" xml:space="preserve"><value>Highlight</value></data>
