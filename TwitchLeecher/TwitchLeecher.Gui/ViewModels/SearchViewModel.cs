@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using TwitchLeecher.Core.Enums;
+using TwitchLeecher.Core.Events;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
 using TwitchLeecher.Services.Interfaces;
@@ -362,12 +363,15 @@ namespace TwitchLeecher.Gui.ViewModels
             base.OnBeforeShown();
             _searchService.PropertyChanged += SearchService_PropertyChanged;
             Results.OnBeforeShown();
+            // the star on the results adds or removes a favourite while this page is shown
+            _eventAggregator.GetEvent<PreferencesSavedEvent>().Subscribe(FavouritesChanged);
             RefreshPane();
         }
 
         public override void OnBeforeHidden()
         {
             _searchService.PropertyChanged -= SearchService_PropertyChanged;
+            _eventAggregator.GetEvent<PreferencesSavedEvent>().Unsubscribe(FavouritesChanged);
             base.OnBeforeHidden();
         }
 
@@ -386,6 +390,12 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 RefreshPane();
             }
+        }
+
+        private void FavouritesChanged()
+        {
+            FirePropertyChanged(nameof(FavChannels));
+            FirePropertyChanged(nameof(HasFavChannels));
         }
 
         private void RefreshPane()
