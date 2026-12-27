@@ -203,8 +203,12 @@ namespace TwitchLeecher.Gui.ViewModels
             {
                 lock (_commandLockObject)
                 {
-                    // Always the form; it links back to the results when there are any
-                    _navigationService.ShowSearch();
+                    // the logo is also on the sign-in page, where there is nothing to search yet
+                    if (IsAuthenticated)
+                    {
+                        // Always the form; it links back to the results when there are any
+                        _navigationService.ShowSearch();
+                    }
                 }
             }
             catch (Exception ex)
