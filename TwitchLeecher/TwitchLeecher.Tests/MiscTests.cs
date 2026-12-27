@@ -5,6 +5,16 @@ using TwitchLeecher.Shared.IO;
 
 namespace TwitchLeecher.Tests;
 
+public class MessageBoxResultTests
+{
+    // what ShowDialog returns when the window is closed without a button
+    [Fact]
+    public void ClosedWithoutAnswer_IsNo()
+    {
+        Assert.Equal(TwitchLeecher.Gui.Types.MessageBoxResult.No, default);
+    }
+}
+
 public class TwitchVideoQualityTests
 {
     [Fact]
