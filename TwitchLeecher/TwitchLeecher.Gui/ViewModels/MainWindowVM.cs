@@ -145,6 +145,31 @@ namespace TwitchLeecher.Gui.ViewModels
         // shown in Settings next to Log out
         public string UserName => _authService.UserName;
 
+        // started without internet, the saved sign-in couldn't be checked, so its name is still missing
+        private async void LoadUserName()
+        {
+            string token = _runtimeDataService.RuntimeData.AuthInfo?.AccessToken;
+
+            if (!IsAuthenticated || !string.IsNullOrWhiteSpace(UserName) || string.IsNullOrWhiteSpace(token))
+            {
+                return;
+            }
+
+            try
+            {
+                // asked of the API, not of AuthService: opening Settings must never sign anyone out
+                if (await Task.Run(() => _apiService.ValidateAuthentication(token, false)) == true)
+                {
+                    FirePropertyChanged(nameof(UserName));
+                }
+            }
+            catch (Exception ex)
+            {
+                // cosmetic: the row works without the name
+                Console.WriteLine("Could not load the Twitch name: " + ex.Message);
+            }
+        }
+
         public bool IsAuthenticatedSubOnly
         {
             get { return _isAuthenticatedSubOnly; }
@@ -242,6 +267,8 @@ namespace TwitchLeecher.Gui.ViewModels
                 {
                     _navigationService.ShowPreferences();
                 }
+
+                LoadUserName();
             }
             catch (Exception ex)
             {
