@@ -67,6 +67,22 @@ public class LanguageTests
 
     // other tests compare English texts, whatever language the computer has
     [ModuleInitializer]
+    [Fact]
+    public void MonthNames_FollowTheAppLanguage()
+    {
+        CultureInfo before = Strings.Culture;
+        Strings.Culture = new CultureInfo("de");
+
+        try
+        {
+            Assert.Equal("5 März", DateText.Format(new DateTime(2026, 3, 5), "d MMMM"));
+        }
+        finally
+        {
+            Strings.Culture = before;
+        }
+    }
+
     internal static void UseEnglish() => Strings.Culture = CultureInfo.InvariantCulture;
 
     // names, addresses and samples that are the same in every language

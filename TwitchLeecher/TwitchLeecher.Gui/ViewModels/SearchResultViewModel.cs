@@ -187,7 +187,8 @@ namespace TwitchLeecher.Gui.ViewModels
                     {
                         LoadLimitType.LastVods => string.Format(Strings.Results_LastCount, p.LoadLastVods),
                         LoadLimitType.OnlyToday => Strings.Results_Today,
-                        _ => p.LoadFrom?.ToString("d MMM") + " – " + p.LoadTo?.ToString("d MMM")
+                        _ => (p.LoadFrom is { } from ? DateText.Format(from, "d MMM") : null) + " – " +
+                             (p.LoadTo is { } to ? DateText.Format(to, "d MMM") : null)
                     });
                 }
 

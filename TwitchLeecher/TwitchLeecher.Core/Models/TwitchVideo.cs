@@ -128,7 +128,7 @@ namespace TwitchLeecher.Core.Models
                 string views = Views >= 1_000_000 ? (Views / 1_000_000.0).ToString("0.#") + "M"
                     : Views >= 1_000 ? (Views / 1_000.0).ToString("0.#") + "K"
                     : Views.ToString();
-                string meta = RecordedDate.ToString("d MMM") + " · " + string.Format(Strings.Video_Views, views);
+                string meta = DateText.Format(RecordedDate, "d MMM") + " · " + string.Format(Strings.Video_Views, views);
 
                 if (IsClip && !string.IsNullOrWhiteSpace(ClipCreator))
                 {

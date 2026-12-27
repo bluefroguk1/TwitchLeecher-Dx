@@ -8,7 +8,7 @@ namespace TwitchLeecher.Gui.Interfaces
     // One line of the watched searches log. Kind: STARTED, PAUSED, SCHEDULED, WAITING, SKIPPED, FIRST RUN or ERROR.
     public record WatchedActivity(DateTime Time, string Kind, string Search, string Message)
     {
-        public string TimeText => Time.Date == DateTime.Today ? Time.ToString("HH:mm") : Time.ToString("d MMM");
+        public string TimeText => Time.Date == DateTime.Today ? Time.ToString("HH:mm") : DateText.Format(Time, "d MMM");
 
         public const string ALL_SEARCHES = "All searches";
 

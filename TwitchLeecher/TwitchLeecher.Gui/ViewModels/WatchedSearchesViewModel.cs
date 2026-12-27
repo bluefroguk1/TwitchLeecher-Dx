@@ -237,7 +237,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
         private static string FormatWhen(DateTime time)
         {
-            return time.Date == DateTime.Today ? time.ToString("HH:mm") : time.ToString("d MMM HH:mm");
+            return time.Date == DateTime.Today ? time.ToString("HH:mm") : DateText.Format(time, "d MMM HH:mm");
         }
 
         private static string FormatAgo(TimeSpan span)
