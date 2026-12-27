@@ -29,7 +29,11 @@ public partial class App : Application
     public App()
     {
         _themes = new Dictionary<string, ResourceDictionary>();
-        _singletonMutex = new Mutex(true, "TwitchLeecher", out bool isOnlyInstance);
+        // on Linux a plain name only counts inside one terminal session: a start from another one would open a second window
+        bool isOnlyInstance;
+        _singletonMutex = OperatingSystem.IsWindows()
+            ? new Mutex(true, "TwitchLeecher", out isOnlyInstance)
+            : new Mutex(true, "TwitchLeecher", new NamedWaitHandleOptions { CurrentSessionOnly = false }, out isOnlyInstance);
 
         if (!isOnlyInstance)
         {
