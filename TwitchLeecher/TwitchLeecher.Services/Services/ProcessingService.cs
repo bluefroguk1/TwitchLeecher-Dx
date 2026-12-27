@@ -773,7 +773,7 @@ namespace TwitchLeecher.Services.Services
                     }
                     catch (Exception ex)
                     {
-                        log(Environment.NewLine + "An error occured while reading '" + FFMPEGExe + "' output stream!" +
+                        log(Environment.NewLine + "An error occurred while reading '" + FFMPEGExe + "' output stream!" +
                             Environment.NewLine + Environment.NewLine + ex.ToString());
                     }
                 });
@@ -829,7 +829,7 @@ namespace TwitchLeecher.Services.Services
                         }
                     }
 
-                    throw new ApplicationException("An error occured while converting the video!");
+                    throw new ApplicationException("An error occurred while converting the video!");
                 }
             }
         }

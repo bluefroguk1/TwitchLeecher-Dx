@@ -119,7 +119,7 @@ If you have any problem or wish a feature for Twitch Leecher-DX, feel free to op
 
 # Donate
 
-If you wan't to support me and the development of this project, please consider donating! [Donate](https://www.tipeeestream.com/brainyxs/donation)
+If you want to support me and the development of this project, please consider donating! [Donate](https://www.tipeeestream.com/brainyxs/donation)
 
 # Legal Disclaimer
 1. Purpose of the Software
