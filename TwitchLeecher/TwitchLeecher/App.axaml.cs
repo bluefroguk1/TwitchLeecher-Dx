@@ -101,7 +101,7 @@ public partial class App : Application
         themeService.StyleChanged += (sender, args) => { SetTheme(themeService.GetTheme()); };
         var preferencesService = _services.GetRequiredService<IPreferencesService>();
 
-        // before the first window: pages read their texts once, when they are built. Dates and numbers keep the system's format.
+        // before the first window: pages read their texts once, when they are built. Month names follow it too (DateText); numbers keep the system's format.
         if (!string.IsNullOrEmpty(preferencesService.CurrentPreferences.Language))
         {
             Strings.Culture = new CultureInfo(preferencesService.CurrentPreferences.Language);

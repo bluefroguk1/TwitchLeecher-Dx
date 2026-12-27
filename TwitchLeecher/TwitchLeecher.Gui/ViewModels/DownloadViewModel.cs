@@ -135,7 +135,7 @@ namespace TwitchLeecher.Gui.ViewModels
             get
             {
                 TwitchVideo video = _downloadParams.Video;
-                return video.Channel + " · " + video.RecordedDate.ToString("d MMM yyyy", CultureInfo.CurrentCulture) +
+                return video.Channel + " · " + DateText.Format(video.RecordedDate, "d MMM yyyy") +
                        " · " + FormatLength(video.Length);
             }
         }
