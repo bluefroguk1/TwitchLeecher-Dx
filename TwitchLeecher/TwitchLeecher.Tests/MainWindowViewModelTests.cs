@@ -8,7 +8,7 @@ using TwitchLeecher.Shared.Events;
 
 namespace TwitchLeecher.Tests;
 
-public class MainWindowViewModelTests
+public class MainWindowViewModelTests : IClassFixture<AutoDownloadServiceTests.UiThread>
 {
     private static MainWindowVM Window(TestFolders folders, EventAggregator events, IAuthService auth = null,
         INavigationService navigation = null, IRuntimeDataService runtime = null, IApiService api = null) =>

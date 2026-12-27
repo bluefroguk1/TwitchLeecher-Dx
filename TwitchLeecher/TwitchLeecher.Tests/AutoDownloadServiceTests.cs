@@ -67,23 +67,23 @@ public class AutoDownloadServiceTests : IClassFixture<AutoDownloadServiceTests.U
     }
 
     // the service asks the UI thread for its searches and to add downloads
-    public sealed class UiThread : IDisposable
+    public sealed class UiThread
     {
-        private readonly CancellationTokenSource _stop = new();
-
-        public UiThread()
+        // one for the whole test run: there is only one dispatcher, and it stays with the thread that asked first
+        private static readonly Lazy<bool> Started = new(() =>
         {
             using var ready = new ManualResetEventSlim();
             new Thread(() =>
             {
-                Dispatcher dispatcher = Dispatcher.UIThread; // belongs to the first thread that asks for it
+                Dispatcher dispatcher = Dispatcher.UIThread;
                 ready.Set();
-                dispatcher.MainLoop(_stop.Token);
+                dispatcher.MainLoop(CancellationToken.None);
             }) { IsBackground = true }.Start();
             ready.Wait();
-        }
+            return true;
+        });
 
-        public void Dispose() => _stop.Cancel();
+        public UiThread() => _ = Started.Value;
     }
 
     private class QuickDownloads : IQuickDownloadService

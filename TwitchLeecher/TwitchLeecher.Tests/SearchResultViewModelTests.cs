@@ -9,7 +9,7 @@ using TwitchLeecher.Shared.Events;
 
 namespace TwitchLeecher.Tests;
 
-public class SearchResultViewModelTests
+public class SearchResultViewModelTests : IClassFixture<AutoDownloadServiceTests.UiThread>
 {
     [Theory]
     [InlineData(0, 0)]
