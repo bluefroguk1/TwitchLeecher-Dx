@@ -65,8 +65,6 @@ public class LanguageTests
     private static string Placeholders(string text) =>
         string.Join(" ", Regex.Matches(text, @"\{\d+").Select(m => m.Value).Distinct().Order());
 
-    // other tests compare English texts, whatever language the computer has
-    [ModuleInitializer]
     [Fact]
     public void MonthNames_FollowTheAppLanguage()
     {
@@ -83,6 +81,8 @@ public class LanguageTests
         }
     }
 
+    // other tests compare English texts, whatever language the computer has
+    [ModuleInitializer]
     internal static void UseEnglish() => Strings.Culture = CultureInfo.InvariantCulture;
 
     // names, addresses and samples that are the same in every language
