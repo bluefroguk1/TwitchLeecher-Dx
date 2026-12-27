@@ -264,4 +264,11 @@ public class FileSystemTests
         // the check follows the OS: these are only invalid on Windows
         Assert.Equal(OperatingSystem.IsWindows(), FileSystem.FilenameContainsInvalidChars(name));
     }
+
+    [Fact]
+    public void PrintableInvalidFilenameChars_CanBeShownInAMessage()
+    {
+        Assert.Contains('/', FileSystem.PrintableInvalidFilenameChars);
+        Assert.DoesNotContain(FileSystem.PrintableInvalidFilenameChars, c => char.IsControl(c));
+    }
 }

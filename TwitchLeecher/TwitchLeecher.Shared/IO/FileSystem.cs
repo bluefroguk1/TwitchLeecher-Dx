@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 
 namespace TwitchLeecher.Shared.IO
 {
@@ -12,6 +13,15 @@ namespace TwitchLeecher.Shared.IO
             get
             {
                 return new string(Path.GetInvalidFileNameChars()).Replace(".", "");
+            }
+        }
+
+        // for messages: Windows also forbids control characters, which show as boxes and line breaks
+        public static string PrintableInvalidFilenameChars
+        {
+            get
+            {
+                return string.Concat(InvalidFilenameChars.Where(c => !char.IsControl(c)));
             }
         }
 

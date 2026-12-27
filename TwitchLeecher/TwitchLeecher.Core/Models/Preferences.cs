@@ -590,7 +590,7 @@ namespace TwitchLeecher.Core.Models
                 }
                 else if (FileSystem.FilenameContainsInvalidChars(_downloadFileName))
                 {
-                    AddError(currentProperty, string.Format(Strings.Error_FilenameChars, FileSystem.InvalidFilenameChars));
+                    AddError(currentProperty, string.Format(Strings.Error_FilenameChars, FileSystem.PrintableInvalidFilenameChars));
                 }
             }
         }
