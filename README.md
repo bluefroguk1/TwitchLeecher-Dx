@@ -11,7 +11,7 @@
 </p>
 
 # Twitch Leecher-DX
-If you are looking for an extremely fast and easy to use Twitch VOD downloader, this is your tool!
+Twitch Leecher DX downloads Twitch VODs, highlights, uploads and clips on Windows and Linux.
 
 ## Linux Version
 There is an [aur package](https://aur.archlinux.org/packages/twitchleecher-dx) available!
@@ -25,17 +25,14 @@ Download the executable [here](https://github.com/schneidermanuel/TwitchLeecher-
 ## What is the difference compared to other VOD downloaders?
 Most well-known VOD downloaders hand the whole download to FFMPEG. That is slow: speeds rarely get past 1.5 Mbit, even on a connection 100 times faster.
 
-Twitch Leecher-DX doesn't use FFMPEG to download anything. It fetches thousands of small video chunks in parallel and uses all of your available bandwidth. The chunks go straight into FFMPEG as they arrive, and it only joins them into one video file.
-That means no big temporary file and no waiting at the end.
+Twitch Leecher-DX doesn't use FFMPEG to download anything. It fetches thousands of small video chunks in parallel and uses all of your available bandwidth. Once they are all downloaded, FFMPEG joins them into one video file, usually without a second full-size temporary copy.
 
 ## Features
-- Fresh updated UI
-- Up to 20 times faster download speed compared to direct download with FFMPEG
 - Browse and download past broadcasts, uploads, highlights and clips
 - Support for subscriber only VODs
 - Audio-Only download support
 - Download only part of a VOD download
-- Favorite your streamers for quick searching
+- Save your favourite streamers for quick searching
 - Watch a search: new videos and clips are downloaded automatically
 - Run in the tray or start with Windows, so your downloads keep going
 - Save the chat next to your video, with emotes
