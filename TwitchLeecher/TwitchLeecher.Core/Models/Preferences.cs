@@ -344,7 +344,7 @@ namespace TwitchLeecher.Core.Models
                 }
                 else if (FileSystem.FilenameContainsInvalidChars(_downloadFileName))
                 {
-                    AddError(currentProperty, $"Filename contains invalid characters ({FileSystem.InvalidFilenameChars}.)!");
+                    AddError(currentProperty, $"Filename contains invalid characters ({FileSystem.PrintableInvalidFilenameChars}.)!");
                 }
             }
         }
