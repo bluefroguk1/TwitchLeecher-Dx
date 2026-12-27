@@ -335,6 +335,8 @@
                                 <Style Selector="RadioButton.chip">
                                     <Setter Property="HorizontalAlignment" Value="Stretch" />
                                     <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                    <!-- the long words, e.g. German "Übertragungen", need nearly the whole pill -->
+                                    <Setter Property="Padding" Value="2,0" />
                                     <Setter Property="Margin" Value="3" />
                                 </Style>
                             </UniformGrid.Styles>
