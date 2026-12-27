@@ -123,6 +123,26 @@ public class TwitchVideoDownloadTests
         d.SetProgress(42.5);
         Assert.Equal(42.5, d.Progress);
     }
+
+    [Fact]
+    public void StalledDownload_ShowsNoSpeedOrTimeLeft()
+    {
+        var d = new TwitchVideoDownload(TestData.Params());
+        d.SetTransferring(true);
+        DateTime start = DateTime.UtcNow;
+        d.AddDownloadedBytes(10 * 1024 * 1024, 0.1);
+        d.SampleSpeed(start.AddSeconds(1));
+        double speed = d.BytesPerSecond;
+
+        // the gap between two chunks changes nothing
+        d.SampleSpeed(start.AddSeconds(10));
+        Assert.Equal(speed, d.BytesPerSecond);
+        Assert.NotNull(d.TimeLeft);
+
+        d.SampleSpeed(start.AddSeconds(40));
+        Assert.Equal(0, d.BytesPerSecond);
+        Assert.Null(d.TimeLeft);
+    }
 }
 
 public class TimeSpanExtensionsTests

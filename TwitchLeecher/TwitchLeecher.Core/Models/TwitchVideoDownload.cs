@@ -35,6 +35,7 @@ namespace TwitchLeecher.Core.Models
         private long _lastSampleBytes;
         private DateTime _lastSampleTime;
         private double _bytesPerSecond;
+        private const double StallSeconds = 30;
 
         private string _failureReason;
         private volatile bool _pauseRequested;
@@ -399,19 +400,29 @@ namespace TwitchLeecher.Core.Models
         /// <summary>Call about once a second: updates the smoothed speed and refreshes the text lines.</summary>
         public void SampleSpeed()
         {
+            SampleSpeed(DateTime.UtcNow);
+        }
+
+        public void SampleSpeed(DateTime now)
+        {
             if (_isTransferring)
             {
-                DateTime now = DateTime.UtcNow;
                 double seconds = (now - _lastSampleTime).TotalSeconds;
+                long bytes = BytesDownloaded;
 
-                if (seconds >= 0.5)
+                if (seconds >= 0.5 && bytes != _lastSampleBytes)
                 {
-                    long bytes = BytesDownloaded;
                     double current = (bytes - _lastSampleBytes) / seconds;
 
                     // Chunks land in bursts, so smooth hard: 30% new sample, 70% history.
                     _bytesPerSecond = _bytesPerSecond <= 0 ? current : 0.3 * current + 0.7 * _bytesPerSecond;
                     _lastSampleBytes = bytes;
+                    _lastSampleTime = now;
+                }
+                else if (seconds >= StallSeconds)
+                {
+                    // nothing arrives: a speed that only shrinks would count the time left up without end
+                    _bytesPerSecond = 0;
                     _lastSampleTime = now;
                 }
             }
