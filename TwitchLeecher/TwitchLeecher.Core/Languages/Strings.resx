@@ -7,7 +7,7 @@
   <data name="Auth_Title" xml:space="preserve"><value>Connect with Twitch</value></data>
   <data name="Auth_Text" xml:space="preserve"><value>Connect your Twitch account to search and download videos. No personal data is collected or shared.</value></data>
   <data name="Auth_Connect" xml:space="preserve"><value>Connect</value></data>
-  <data name="Auth_LoginError" xml:space="preserve"><value>Login Error</value></data>
+  <data name="Auth_LoginError" xml:space="preserve"><value>Sign-in error</value></data>
   <data name="Auth_NoBrowser" xml:space="preserve"><value>Twitch Leecher couldn't open a web browser to sign in.</value></data>
   <data name="Auth_InstallXdgUtils" xml:space="preserve"><value>Install xdg-utils to sign in with your browser.</value></data>
   <data name="Auth_SignIn" xml:space="preserve"><value>Sign in</value></data>
@@ -148,10 +148,10 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Settings_SignedInAs" xml:space="preserve"><value>Signed in as {0}</value></data>
   <data name="Settings_SignedIn" xml:space="preserve"><value>Signed in</value></data>
   <data name="Settings_Executables" xml:space="preserve"><value>Executables</value></data>
-  <data name="Settings_UndoQuestion" xml:space="preserve"><value>Undo current changes and reload last saved preferences?</value></data>
-  <data name="Settings_DefaultsQuestion" xml:space="preserve"><value>Load default preferences?</value></data>
+  <data name="Settings_UndoQuestion" xml:space="preserve"><value>Undo current changes and reload the last saved settings?</value></data>
+  <data name="Settings_DefaultsQuestion" xml:space="preserve"><value>Load default settings?</value></data>
   <data name="Settings_Defaults" xml:space="preserve"><value>Defaults</value></data>
-  <data name="Settings_Invalid" xml:space="preserve"><value>Invalid Preferences!</value></data>
+  <data name="Settings_Invalid" xml:space="preserve"><value>Some settings need fixing before you can save.</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Common_LanguageCode" xml:space="preserve"><value>en</value></data>
   <data name="Common_Error" xml:space="preserve"><value>Error</value></data>
@@ -229,7 +229,7 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Downloads_CountPaused" xml:space="preserve"><value>{0} paused</value></data>
   <data name="Downloads_CountDone" xml:space="preserve"><value>{0} done</value></data>
   <data name="Downloads_CountFailed" xml:space="preserve"><value>{0} failed</value></data>
-  <data name="Downloads_CountCanceled" xml:space="preserve"><value>{0} canceled</value></data>
+  <data name="Downloads_CountCanceled" xml:space="preserve"><value>{0} cancelled</value></data>
   <data name="Downloads_None" xml:space="preserve"><value>No downloads</value></data>
   <data name="Downloads_WatchedOff" xml:space="preserve"><value>Watched searches off</value></data>
   <data name="Downloads_BytesOf" xml:space="preserve"><value>{0} of {1}</value></data>
@@ -260,13 +260,13 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Main_SettingsTip" xml:space="preserve"><value>Settings</value></data>
   <data name="Main_InfoTip" xml:space="preserve"><value>Info</value></data>
   <data name="Main_DownloadsCount" xml:space="preserve"><value>Downloads ({0})</value></data>
-  <data name="Main_LogOutQuestion" xml:space="preserve"><value>Do you really want to logout?</value></data>
+  <data name="Main_LogOutQuestion" xml:space="preserve"><value>Log out of Twitch?</value></data>
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>Logging out also cancels every download that is running, waiting or paused.</value></data>
-  <data name="Main_LogOut" xml:space="preserve"><value>Logout</value></data>
+  <data name="Main_LogOut" xml:space="preserve"><value>Log out</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Your Twitch sign-in has stopped working. Log out now and sign in again?</value></data>
   <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Sub-only downloads have stopped working. To turn them back on, set them up again in Settings.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Twitch sign-in</value></data>
-  <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch could not validate the saved access token. Please try to log in again!</value></data>
+  <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch could not validate the saved access token. Please sign in again.</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Downloads are still running. Close Twitch Leecher anyway?</value></data>
   <data name="Main_PausedNextTime" xml:space="preserve"><value>They will be paused next time.</value></data>
   <data name="Main_ResumedNextTime" xml:space="preserve"><value>They will resume next time.</value></data>
@@ -292,7 +292,7 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Results_SelectVideo" xml:space="preserve"><value>Select video</value></data>
   <data name="Results_LiveLabel" xml:space="preserve"><value>LIVE</value></data>
   <data name="Results_ClipLabel" xml:space="preserve"><value>CLIP</value></data>
-  <data name="Results_TwitchHoldsBackSomeQualitiesTip" xml:space="preserve"><value>Twitch holds back some qualities of this video for your login</value></data>
+  <data name="Results_TwitchHoldsBackSomeQualitiesTip" xml:space="preserve"><value>Twitch holds back some qualities of this video for your account</value></data>
   <data name="Results_SubOnlyLabel" xml:space="preserve"><value>SUB ONLY</value></data>
   <data name="Results_QueuedLabel" xml:space="preserve"><value>QUEUED</value></data>
   <data name="Results_DownloadedLabel" xml:space="preserve"><value>DOWNLOADED</value></data>
@@ -377,7 +377,7 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="TrayPrompt_NoKeepItOnThe" xml:space="preserve"><value>No, keep it on the taskbar</value></data>
   <data name="TrayPrompt_YesUseTheTray" xml:space="preserve"><value>Yes, use the tray</value></data>
   <data name="Update_UpdateAvailable" xml:space="preserve"><value>Update Available</value></data>
-  <data name="Update_Released" xml:space="preserve"><value>Twitch Leecher {0} has been released on {1:d}</value></data>
+  <data name="Update_Released" xml:space="preserve"><value>Twitch Leecher {0} was released on {1:d}</value></data>
   <data name="Watched_WatchedSearches" xml:space="preserve"><value>Watched Searches</value></data>
   <data name="Watched_CheckWatchedSearchesForNew" xml:space="preserve"><value>Check watched searches for new videos</value></data>
   <data name="Watched_ChecksOnlyRunWhileTwitch" xml:space="preserve"><value>Checks only run while Twitch Leecher is open</value></data>
@@ -451,41 +451,41 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Dialog_OpenLink" xml:space="preserve"><value>Open link</value></data>
   <data name="Dialog_SomethingWentWrong" xml:space="preserve"><value>Something went wrong: {0}</value></data>
   <data name="Dialog_DetailsAreIn" xml:space="preserve"><value>Details are in {0}</value></data>
-  <data name="Error_ExternalPlayer" xml:space="preserve"><value>Please specify an external player!</value></data>
-  <data name="Error_NotExecutable" xml:space="preserve"><value>File must be an executable!</value></data>
-  <data name="Error_FileMissing" xml:space="preserve"><value>The specified file does not exist!</value></data>
-  <data name="Error_StartupChannel" xml:space="preserve"><value>If 'Search on Startup' is enabled, you need to specify a default channel name!</value></data>
-  <data name="Error_Between1And999" xml:space="preserve"><value>Value has to be between 1 and 999!</value></data>
-  <data name="Error_Between5And1440" xml:space="preserve"><value>Value has to be between 5 and 1440!</value></data>
-  <data name="Error_Negative" xml:space="preserve"><value>Value cannot be negative!</value></data>
-  <data name="Error_TempFolder" xml:space="preserve"><value>Please specify a temporary download folder!</value></data>
-  <data name="Error_TempFolderLength" xml:space="preserve"><value>The length of this folder path must be shorter than 239 characters!</value></data>
-  <data name="Error_DownloadFolder" xml:space="preserve"><value>Please specify a default download folder!</value></data>
-  <data name="Error_DownloadFilename" xml:space="preserve"><value>Please specify a default download filename!</value></data>
-  <data name="Error_FilenameChars" xml:space="preserve"><value>Filename contains invalid characters ({0}.)!</value></data>
-  <data name="Error_FilenameInvalid" xml:space="preserve"><value>Filename contains invalid characters!</value></data>
-  <data name="Error_Quality" xml:space="preserve"><value>Please select a quality!</value></data>
-  <data name="Error_Folder" xml:space="preserve"><value>Please specify a folder!</value></data>
-  <data name="Error_Filename" xml:space="preserve"><value>Please specify a filename!</value></data>
-  <data name="Error_FilenameFormat" xml:space="preserve"><value>Filename must end with one of the supported formats: {0}</value></data>
-  <data name="Error_FilenameLength" xml:space="preserve"><value>The full filename (directory + filename) must be shorter than 250 characters!</value></data>
-  <data name="Error_FilenameUsed" xml:space="preserve"><value>Another video is already being downloaded to this file!</value></data>
-  <data name="Error_CropBetween" xml:space="preserve"><value>Please enter a value between '{0}' and '{1}'!</value></data>
-  <data name="Error_CropLength" xml:space="preserve"><value>The cropped video has to be at least 5s long!</value></data>
-  <data name="Error_CropOrder" xml:space="preserve"><value>End time has to be greater than start time!</value></data>
-  <data name="Error_DownloadParameters" xml:space="preserve"><value>Invalid Download Parameters!</value></data>
+  <data name="Error_ExternalPlayer" xml:space="preserve"><value>Choose an external player.</value></data>
+  <data name="Error_NotExecutable" xml:space="preserve"><value>Choose a program file.</value></data>
+  <data name="Error_FileMissing" xml:space="preserve"><value>This file does not exist.</value></data>
+  <data name="Error_StartupChannel" xml:space="preserve"><value>To use 'Search when the app starts', enter a default channel.</value></data>
+  <data name="Error_Between1And999" xml:space="preserve"><value>Enter a value between 1 and 999.</value></data>
+  <data name="Error_Between5And1440" xml:space="preserve"><value>Enter a value between 5 and 1440.</value></data>
+  <data name="Error_Negative" xml:space="preserve"><value>The value cannot be negative.</value></data>
+  <data name="Error_TempFolder" xml:space="preserve"><value>Choose a temporary folder.</value></data>
+  <data name="Error_TempFolderLength" xml:space="preserve"><value>The folder path must be shorter than 239 characters.</value></data>
+  <data name="Error_DownloadFolder" xml:space="preserve"><value>Choose a download folder.</value></data>
+  <data name="Error_DownloadFilename" xml:space="preserve"><value>Enter a default file name.</value></data>
+  <data name="Error_FilenameChars" xml:space="preserve"><value>The file name contains invalid characters ({0}.).</value></data>
+  <data name="Error_FilenameInvalid" xml:space="preserve"><value>The file name contains invalid characters.</value></data>
+  <data name="Error_Quality" xml:space="preserve"><value>Choose a quality.</value></data>
+  <data name="Error_Folder" xml:space="preserve"><value>Choose a folder.</value></data>
+  <data name="Error_Filename" xml:space="preserve"><value>Enter a file name.</value></data>
+  <data name="Error_FilenameFormat" xml:space="preserve"><value>The file name must end with one of the supported formats: {0}</value></data>
+  <data name="Error_FilenameLength" xml:space="preserve"><value>The full file name (folder + file name) must be shorter than 250 characters.</value></data>
+  <data name="Error_FilenameUsed" xml:space="preserve"><value>Another video is already being downloaded to this file.</value></data>
+  <data name="Error_CropBetween" xml:space="preserve"><value>Enter a value between '{0}' and '{1}'.</value></data>
+  <data name="Error_CropLength" xml:space="preserve"><value>The cropped video must be at least 5 seconds long.</value></data>
+  <data name="Error_CropOrder" xml:space="preserve"><value>The end time must be after the start time.</value></data>
+  <data name="Error_DownloadParameters" xml:space="preserve"><value>Some download options are invalid.</value></data>
   <data name="Error_TimeFormat" xml:space="preserve"><value>Use HH:MM:SS</value></data>
   <data name="Error_VideoLength" xml:space="preserve"><value>The video is only {0} long</value></data>
-  <data name="Error_ChannelName" xml:space="preserve"><value>Please specify a channel name!</value></data>
-  <data name="Error_Date" xml:space="preserve"><value>Please specify a date!</value></data>
-  <data name="Error_DateAfter" xml:space="preserve"><value>Date has to be greater than '{0}'!</value></data>
-  <data name="Error_DateFuture" xml:space="preserve"><value>Date cannot be greater than today!</value></data>
-  <data name="Error_Urls" xml:space="preserve"><value>Please specify one or more Twitch video urls!</value></data>
-  <data name="Error_UrlsInvalid" xml:space="preserve"><value>One or more urls are invalid!</value></data>
-  <data name="Error_Ids" xml:space="preserve"><value>Please specify one or more Twitch video IDs!</value></data>
-  <data name="Error_IdsInvalid" xml:space="preserve"><value>One or more IDs are invalid!</value></data>
-  <data name="Error_SearchParameters" xml:space="preserve"><value>Invalid Search Parameters!</value></data>
-  <data name="Error_ChannelMissing" xml:space="preserve"><value>The specified channel does not exist on Twitch!</value></data>
+  <data name="Error_ChannelName" xml:space="preserve"><value>Enter a channel name.</value></data>
+  <data name="Error_Date" xml:space="preserve"><value>Choose a date.</value></data>
+  <data name="Error_DateAfter" xml:space="preserve"><value>The date must be after '{0}'.</value></data>
+  <data name="Error_DateFuture" xml:space="preserve"><value>The date cannot be in the future.</value></data>
+  <data name="Error_Urls" xml:space="preserve"><value>Enter one or more Twitch video links.</value></data>
+  <data name="Error_UrlsInvalid" xml:space="preserve"><value>One or more links are invalid.</value></data>
+  <data name="Error_Ids" xml:space="preserve"><value>Enter one or more Twitch video IDs.</value></data>
+  <data name="Error_IdsInvalid" xml:space="preserve"><value>One or more IDs are invalid.</value></data>
+  <data name="Error_SearchParameters" xml:space="preserve"><value>Some search options are invalid.</value></data>
+  <data name="Error_ChannelMissing" xml:space="preserve"><value>This channel does not exist on Twitch.</value></data>
   <data name="Error_TwitchUnreachable" xml:space="preserve"><value>Couldn't reach Twitch. Check your internet connection and try again.</value></data>
   <data name="Error_TwitchStatus" xml:space="preserve"><value>Twitch answered with an error ({0}). Please try again later.</value></data>
   <data name="Video_Views" xml:space="preserve"><value>{0} views</value></data>
@@ -499,10 +499,10 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="State_Paused" xml:space="preserve"><value>Paused</value></data>
   <data name="State_Downloading" xml:space="preserve"><value>Downloading</value></data>
   <data name="State_CompletedWithWarning" xml:space="preserve"><value>Completed with warnings</value></data>
-  <data name="State_Canceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="State_Canceled" xml:space="preserve"><value>Cancelled</value></data>
   <data name="State_Error" xml:space="preserve"><value>Error</value></data>
   <data name="State_Done" xml:space="preserve"><value>Done</value></data>
-  <data name="Status_Initializing" xml:space="preserve"><value>Initializing</value></data>
+  <data name="Status_Initializing" xml:space="preserve"><value>Initialising</value></data>
   <data name="Status_WaitingForVideo" xml:space="preserve"><value>Waiting for the video before it</value></data>
   <data name="Status_Downloading" xml:space="preserve"><value>Downloading</value></data>
   <data name="Status_SavingChat" xml:space="preserve"><value>Saving Chat</value></data>

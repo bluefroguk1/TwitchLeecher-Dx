@@ -385,7 +385,7 @@ namespace TwitchLeecher.Gui.ViewModels
             LogOut(null, null);
         }
 
-        // question/caption: null = the normal "Do you really want to logout?"
+        // question/caption: null = the normal "Log out of Twitch?"
         private async void LogOut(string question, string caption)
         {
             try

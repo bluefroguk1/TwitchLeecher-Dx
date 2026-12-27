@@ -151,7 +151,7 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Settings_UndoQuestion" xml:space="preserve"><value>¿Deshacer los cambios actuales y volver a cargar los últimos ajustes guardados?</value></data>
   <data name="Settings_DefaultsQuestion" xml:space="preserve"><value>¿Cargar los ajustes predeterminados?</value></data>
   <data name="Settings_Defaults" xml:space="preserve"><value>Valores predeterminados</value></data>
-  <data name="Settings_Invalid" xml:space="preserve"><value>¡Los ajustes no son válidos!</value></data>
+  <data name="Settings_Invalid" xml:space="preserve"><value>Hay que corregir algunos ajustes antes de guardar.</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Common_LanguageCode" xml:space="preserve"><value>es</value></data>
   <data name="Common_Error" xml:space="preserve"><value>Error</value></data>
@@ -260,13 +260,13 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Main_SettingsTip" xml:space="preserve"><value>Ajustes</value></data>
   <data name="Main_InfoTip" xml:space="preserve"><value>Información</value></data>
   <data name="Main_DownloadsCount" xml:space="preserve"><value>Descargas ({0})</value></data>
-  <data name="Main_LogOutQuestion" xml:space="preserve"><value>¿Seguro que quieres cerrar sesión?</value></data>
+  <data name="Main_LogOutQuestion" xml:space="preserve"><value>¿Cerrar sesión en Twitch?</value></data>
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>Al cerrar sesión también se cancelan todas las descargas en curso, en espera o en pausa.</value></data>
   <data name="Main_LogOut" xml:space="preserve"><value>Cerrar sesión</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Tu inicio de sesión en Twitch ha dejado de funcionar. ¿Cerrar sesión ahora e iniciarla de nuevo?</value></data>
   <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Las descargas solo para suscriptores han dejado de funcionar. Para reactivarlas, configúralas de nuevo en Ajustes.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Inicio de sesión en Twitch</value></data>
-  <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch no pudo validar el token de acceso guardado. ¡Vuelve a iniciar sesión!</value></data>
+  <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch no pudo validar el token de acceso guardado. Vuelve a iniciar sesión.</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Todavía hay descargas en curso. ¿Cerrar Twitch Leecher de todos modos?</value></data>
   <data name="Main_PausedNextTime" xml:space="preserve"><value>Estarán en pausa la próxima vez.</value></data>
   <data name="Main_ResumedNextTime" xml:space="preserve"><value>Se reanudarán la próxima vez.</value></data>
@@ -451,41 +451,41 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Dialog_OpenLink" xml:space="preserve"><value>Abrir enlace</value></data>
   <data name="Dialog_SomethingWentWrong" xml:space="preserve"><value>Algo ha salido mal: {0}</value></data>
   <data name="Dialog_DetailsAreIn" xml:space="preserve"><value>Los detalles están en {0}</value></data>
-  <data name="Error_ExternalPlayer" xml:space="preserve"><value>¡Indica un reproductor externo!</value></data>
-  <data name="Error_NotExecutable" xml:space="preserve"><value>¡El archivo debe ser un ejecutable!</value></data>
-  <data name="Error_FileMissing" xml:space="preserve"><value>¡El archivo indicado no existe!</value></data>
-  <data name="Error_StartupChannel" xml:space="preserve"><value>¡Para buscar al iniciar la aplicación tienes que indicar un canal predeterminado!</value></data>
-  <data name="Error_Between1And999" xml:space="preserve"><value>¡El valor debe estar entre 1 y 999!</value></data>
-  <data name="Error_Between5And1440" xml:space="preserve"><value>¡El valor debe estar entre 5 y 1440!</value></data>
-  <data name="Error_Negative" xml:space="preserve"><value>¡El valor no puede ser negativo!</value></data>
-  <data name="Error_TempFolder" xml:space="preserve"><value>¡Indica una carpeta temporal de descarga!</value></data>
-  <data name="Error_TempFolderLength" xml:space="preserve"><value>¡La ruta de esta carpeta debe tener menos de 239 caracteres!</value></data>
-  <data name="Error_DownloadFolder" xml:space="preserve"><value>¡Indica una carpeta de descarga predeterminada!</value></data>
-  <data name="Error_DownloadFilename" xml:space="preserve"><value>¡Indica un nombre de archivo predeterminado!</value></data>
-  <data name="Error_FilenameChars" xml:space="preserve"><value>¡El nombre de archivo contiene caracteres no válidos ({0}.)!</value></data>
-  <data name="Error_FilenameInvalid" xml:space="preserve"><value>¡El nombre de archivo contiene caracteres no válidos!</value></data>
-  <data name="Error_Quality" xml:space="preserve"><value>¡Selecciona una calidad!</value></data>
-  <data name="Error_Folder" xml:space="preserve"><value>¡Indica una carpeta!</value></data>
-  <data name="Error_Filename" xml:space="preserve"><value>¡Indica un nombre de archivo!</value></data>
+  <data name="Error_ExternalPlayer" xml:space="preserve"><value>Indica un reproductor externo.</value></data>
+  <data name="Error_NotExecutable" xml:space="preserve"><value>El archivo debe ser un ejecutable.</value></data>
+  <data name="Error_FileMissing" xml:space="preserve"><value>El archivo indicado no existe.</value></data>
+  <data name="Error_StartupChannel" xml:space="preserve"><value>Para buscar al iniciar la aplicación tienes que indicar un canal predeterminado.</value></data>
+  <data name="Error_Between1And999" xml:space="preserve"><value>El valor debe estar entre 1 y 999.</value></data>
+  <data name="Error_Between5And1440" xml:space="preserve"><value>El valor debe estar entre 5 y 1440.</value></data>
+  <data name="Error_Negative" xml:space="preserve"><value>El valor no puede ser negativo.</value></data>
+  <data name="Error_TempFolder" xml:space="preserve"><value>Indica una carpeta temporal de descarga.</value></data>
+  <data name="Error_TempFolderLength" xml:space="preserve"><value>La ruta de esta carpeta debe tener menos de 239 caracteres.</value></data>
+  <data name="Error_DownloadFolder" xml:space="preserve"><value>Indica una carpeta de descarga predeterminada.</value></data>
+  <data name="Error_DownloadFilename" xml:space="preserve"><value>Indica un nombre de archivo predeterminado.</value></data>
+  <data name="Error_FilenameChars" xml:space="preserve"><value>El nombre de archivo contiene caracteres no válidos ({0}.).</value></data>
+  <data name="Error_FilenameInvalid" xml:space="preserve"><value>El nombre de archivo contiene caracteres no válidos.</value></data>
+  <data name="Error_Quality" xml:space="preserve"><value>Selecciona una calidad.</value></data>
+  <data name="Error_Folder" xml:space="preserve"><value>Indica una carpeta.</value></data>
+  <data name="Error_Filename" xml:space="preserve"><value>Indica un nombre de archivo.</value></data>
   <data name="Error_FilenameFormat" xml:space="preserve"><value>El nombre de archivo debe terminar en uno de los formatos admitidos: {0}</value></data>
-  <data name="Error_FilenameLength" xml:space="preserve"><value>¡El nombre completo (carpeta + nombre de archivo) debe tener menos de 250 caracteres!</value></data>
-  <data name="Error_FilenameUsed" xml:space="preserve"><value>¡Ya se está descargando otro vídeo en este archivo!</value></data>
-  <data name="Error_CropBetween" xml:space="preserve"><value>¡Introduce un valor entre «{0}» y «{1}»!</value></data>
-  <data name="Error_CropLength" xml:space="preserve"><value>¡El vídeo recortado debe durar al menos 5 s!</value></data>
-  <data name="Error_CropOrder" xml:space="preserve"><value>¡El final debe ser posterior al inicio!</value></data>
-  <data name="Error_DownloadParameters" xml:space="preserve"><value>¡Los parámetros de descarga no son válidos!</value></data>
+  <data name="Error_FilenameLength" xml:space="preserve"><value>El nombre completo (carpeta + nombre de archivo) debe tener menos de 250 caracteres.</value></data>
+  <data name="Error_FilenameUsed" xml:space="preserve"><value>Ya se está descargando otro vídeo en este archivo.</value></data>
+  <data name="Error_CropBetween" xml:space="preserve"><value>Introduce un valor entre «{0}» y «{1}».</value></data>
+  <data name="Error_CropLength" xml:space="preserve"><value>El vídeo recortado debe durar al menos 5 s.</value></data>
+  <data name="Error_CropOrder" xml:space="preserve"><value>El final debe ser posterior al inicio.</value></data>
+  <data name="Error_DownloadParameters" xml:space="preserve"><value>Los parámetros de descarga no son válidos.</value></data>
   <data name="Error_TimeFormat" xml:space="preserve"><value>Usa HH:MM:SS</value></data>
   <data name="Error_VideoLength" xml:space="preserve"><value>El vídeo solo dura {0}</value></data>
-  <data name="Error_ChannelName" xml:space="preserve"><value>¡Indica un nombre de canal!</value></data>
-  <data name="Error_Date" xml:space="preserve"><value>¡Indica una fecha!</value></data>
-  <data name="Error_DateAfter" xml:space="preserve"><value>¡La fecha debe ser posterior al «{0}»!</value></data>
-  <data name="Error_DateFuture" xml:space="preserve"><value>¡La fecha no puede ser posterior a hoy!</value></data>
-  <data name="Error_Urls" xml:space="preserve"><value>¡Indica uno o varios enlaces de vídeos de Twitch!</value></data>
-  <data name="Error_UrlsInvalid" xml:space="preserve"><value>¡Uno o varios enlaces no son válidos!</value></data>
-  <data name="Error_Ids" xml:space="preserve"><value>¡Indica uno o varios ID de vídeos de Twitch!</value></data>
-  <data name="Error_IdsInvalid" xml:space="preserve"><value>¡Uno o varios ID no son válidos!</value></data>
-  <data name="Error_SearchParameters" xml:space="preserve"><value>¡Los parámetros de búsqueda no son válidos!</value></data>
-  <data name="Error_ChannelMissing" xml:space="preserve"><value>¡El canal indicado no existe en Twitch!</value></data>
+  <data name="Error_ChannelName" xml:space="preserve"><value>Indica un nombre de canal.</value></data>
+  <data name="Error_Date" xml:space="preserve"><value>Indica una fecha.</value></data>
+  <data name="Error_DateAfter" xml:space="preserve"><value>La fecha debe ser posterior al «{0}».</value></data>
+  <data name="Error_DateFuture" xml:space="preserve"><value>La fecha no puede ser posterior a hoy.</value></data>
+  <data name="Error_Urls" xml:space="preserve"><value>Indica uno o varios enlaces de vídeos de Twitch.</value></data>
+  <data name="Error_UrlsInvalid" xml:space="preserve"><value>Uno o varios enlaces no son válidos.</value></data>
+  <data name="Error_Ids" xml:space="preserve"><value>Indica uno o varios ID de vídeos de Twitch.</value></data>
+  <data name="Error_IdsInvalid" xml:space="preserve"><value>Uno o varios ID no son válidos.</value></data>
+  <data name="Error_SearchParameters" xml:space="preserve"><value>Los parámetros de búsqueda no son válidos.</value></data>
+  <data name="Error_ChannelMissing" xml:space="preserve"><value>El canal indicado no existe en Twitch.</value></data>
   <data name="Error_TwitchUnreachable" xml:space="preserve"><value>No se pudo conectar con Twitch. Comprueba tu conexión a internet e inténtalo de nuevo.</value></data>
   <data name="Error_TwitchStatus" xml:space="preserve"><value>Twitch respondió con un error ({0}). Inténtalo de nuevo más tarde.</value></data>
   <data name="Video_Views" xml:space="preserve"><value>{0} vistas</value></data>

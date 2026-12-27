@@ -151,7 +151,7 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Settings_UndoQuestion" xml:space="preserve"><value>Aktuelle Änderungen verwerfen und die zuletzt gespeicherten Einstellungen laden?</value></data>
   <data name="Settings_DefaultsQuestion" xml:space="preserve"><value>Standardeinstellungen laden?</value></data>
   <data name="Settings_Defaults" xml:space="preserve"><value>Standard</value></data>
-  <data name="Settings_Invalid" xml:space="preserve"><value>Ungültige Einstellungen!</value></data>
+  <data name="Settings_Invalid" xml:space="preserve"><value>Einige Einstellungen müssen vor dem Speichern korrigiert werden.</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="Common_LanguageCode" xml:space="preserve"><value>de</value></data>
   <data name="Common_Error" xml:space="preserve"><value>Fehler</value></data>
@@ -260,13 +260,13 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Main_SettingsTip" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="Main_InfoTip" xml:space="preserve"><value>Info</value></data>
   <data name="Main_DownloadsCount" xml:space="preserve"><value>Downloads ({0})</value></data>
-  <data name="Main_LogOutQuestion" xml:space="preserve"><value>Möchtest du dich wirklich abmelden?</value></data>
+  <data name="Main_LogOutQuestion" xml:space="preserve"><value>Von Twitch abmelden?</value></data>
   <data name="Main_LogOutCancelsDownloads" xml:space="preserve"><value>Beim Abmelden werden auch alle laufenden, wartenden und pausierten Downloads abgebrochen.</value></data>
   <data name="Main_LogOut" xml:space="preserve"><value>Abmelden</value></data>
   <data name="Main_SignInStopped" xml:space="preserve"><value>Deine Twitch-Anmeldung funktioniert nicht mehr. Jetzt abmelden und neu anmelden?</value></data>
   <data name="Main_SubOnlyStopped" xml:space="preserve"><value>Downloads nur für Abonnenten funktionieren nicht mehr. Richte sie in den Einstellungen neu ein, um sie wieder einzuschalten.</value></data>
   <data name="Main_TwitchSignIn" xml:space="preserve"><value>Twitch-Anmeldung</value></data>
-  <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch konnte das gespeicherte Zugriffstoken nicht bestätigen. Bitte melde dich erneut an!</value></data>
+  <data name="Main_TokenInvalid" xml:space="preserve"><value>Twitch konnte das gespeicherte Zugriffstoken nicht bestätigen. Bitte melde dich erneut an.</value></data>
   <data name="Main_CloseWhileDownloading" xml:space="preserve"><value>Es laufen noch Downloads. Twitch Leecher trotzdem schließen?</value></data>
   <data name="Main_PausedNextTime" xml:space="preserve"><value>Sie sind beim nächsten Start pausiert.</value></data>
   <data name="Main_ResumedNextTime" xml:space="preserve"><value>Sie werden beim nächsten Start fortgesetzt.</value></data>
@@ -451,41 +451,41 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Dialog_OpenLink" xml:space="preserve"><value>Link öffnen</value></data>
   <data name="Dialog_SomethingWentWrong" xml:space="preserve"><value>Etwas ist schiefgelaufen: {0}</value></data>
   <data name="Dialog_DetailsAreIn" xml:space="preserve"><value>Details stehen in {0}</value></data>
-  <data name="Error_ExternalPlayer" xml:space="preserve"><value>Bitte gib einen externen Player an!</value></data>
-  <data name="Error_NotExecutable" xml:space="preserve"><value>Die Datei muss ausführbar sein!</value></data>
-  <data name="Error_FileMissing" xml:space="preserve"><value>Die angegebene Datei existiert nicht!</value></data>
-  <data name="Error_StartupChannel" xml:space="preserve"><value>Wenn die Suche beim Start eingeschaltet ist, musst du einen Standardkanal angeben!</value></data>
-  <data name="Error_Between1And999" xml:space="preserve"><value>Der Wert muss zwischen 1 und 999 liegen!</value></data>
-  <data name="Error_Between5And1440" xml:space="preserve"><value>Der Wert muss zwischen 5 und 1440 liegen!</value></data>
-  <data name="Error_Negative" xml:space="preserve"><value>Der Wert darf nicht negativ sein!</value></data>
-  <data name="Error_TempFolder" xml:space="preserve"><value>Bitte gib einen temporären Download-Ordner an!</value></data>
-  <data name="Error_TempFolderLength" xml:space="preserve"><value>Dieser Ordnerpfad muss kürzer als 239 Zeichen sein!</value></data>
-  <data name="Error_DownloadFolder" xml:space="preserve"><value>Bitte gib einen Standard-Download-Ordner an!</value></data>
-  <data name="Error_DownloadFilename" xml:space="preserve"><value>Bitte gib einen Standard-Dateinamen für Downloads an!</value></data>
-  <data name="Error_FilenameChars" xml:space="preserve"><value>Der Dateiname enthält ungültige Zeichen ({0}.)!</value></data>
-  <data name="Error_FilenameInvalid" xml:space="preserve"><value>Der Dateiname enthält ungültige Zeichen!</value></data>
-  <data name="Error_Quality" xml:space="preserve"><value>Bitte wähle eine Qualität!</value></data>
-  <data name="Error_Folder" xml:space="preserve"><value>Bitte gib einen Ordner an!</value></data>
-  <data name="Error_Filename" xml:space="preserve"><value>Bitte gib einen Dateinamen an!</value></data>
+  <data name="Error_ExternalPlayer" xml:space="preserve"><value>Bitte gib einen externen Player an.</value></data>
+  <data name="Error_NotExecutable" xml:space="preserve"><value>Die Datei muss ausführbar sein.</value></data>
+  <data name="Error_FileMissing" xml:space="preserve"><value>Die angegebene Datei existiert nicht.</value></data>
+  <data name="Error_StartupChannel" xml:space="preserve"><value>Wenn die Suche beim Start eingeschaltet ist, musst du einen Standardkanal angeben.</value></data>
+  <data name="Error_Between1And999" xml:space="preserve"><value>Der Wert muss zwischen 1 und 999 liegen.</value></data>
+  <data name="Error_Between5And1440" xml:space="preserve"><value>Der Wert muss zwischen 5 und 1440 liegen.</value></data>
+  <data name="Error_Negative" xml:space="preserve"><value>Der Wert darf nicht negativ sein.</value></data>
+  <data name="Error_TempFolder" xml:space="preserve"><value>Bitte gib einen temporären Download-Ordner an.</value></data>
+  <data name="Error_TempFolderLength" xml:space="preserve"><value>Dieser Ordnerpfad muss kürzer als 239 Zeichen sein.</value></data>
+  <data name="Error_DownloadFolder" xml:space="preserve"><value>Bitte gib einen Standard-Download-Ordner an.</value></data>
+  <data name="Error_DownloadFilename" xml:space="preserve"><value>Bitte gib einen Standard-Dateinamen für Downloads an.</value></data>
+  <data name="Error_FilenameChars" xml:space="preserve"><value>Der Dateiname enthält ungültige Zeichen ({0}.).</value></data>
+  <data name="Error_FilenameInvalid" xml:space="preserve"><value>Der Dateiname enthält ungültige Zeichen.</value></data>
+  <data name="Error_Quality" xml:space="preserve"><value>Bitte wähle eine Qualität.</value></data>
+  <data name="Error_Folder" xml:space="preserve"><value>Bitte gib einen Ordner an.</value></data>
+  <data name="Error_Filename" xml:space="preserve"><value>Bitte gib einen Dateinamen an.</value></data>
   <data name="Error_FilenameFormat" xml:space="preserve"><value>Der Dateiname muss mit einem der unterstützten Formate enden: {0}</value></data>
-  <data name="Error_FilenameLength" xml:space="preserve"><value>Der vollständige Dateiname (Ordner + Dateiname) muss kürzer als 250 Zeichen sein!</value></data>
-  <data name="Error_FilenameUsed" xml:space="preserve"><value>In diese Datei wird bereits ein anderes Video heruntergeladen!</value></data>
-  <data name="Error_CropBetween" xml:space="preserve"><value>Bitte gib einen Wert zwischen '{0}' und '{1}' ein!</value></data>
-  <data name="Error_CropLength" xml:space="preserve"><value>Der Ausschnitt muss mindestens 5 s lang sein!</value></data>
-  <data name="Error_CropOrder" xml:space="preserve"><value>Die Endzeit muss nach der Startzeit liegen!</value></data>
-  <data name="Error_DownloadParameters" xml:space="preserve"><value>Ungültige Download-Angaben!</value></data>
+  <data name="Error_FilenameLength" xml:space="preserve"><value>Der vollständige Dateiname (Ordner + Dateiname) muss kürzer als 250 Zeichen sein.</value></data>
+  <data name="Error_FilenameUsed" xml:space="preserve"><value>In diese Datei wird bereits ein anderes Video heruntergeladen.</value></data>
+  <data name="Error_CropBetween" xml:space="preserve"><value>Bitte gib einen Wert zwischen '{0}' und '{1}' ein.</value></data>
+  <data name="Error_CropLength" xml:space="preserve"><value>Der Ausschnitt muss mindestens 5 s lang sein.</value></data>
+  <data name="Error_CropOrder" xml:space="preserve"><value>Die Endzeit muss nach der Startzeit liegen.</value></data>
+  <data name="Error_DownloadParameters" xml:space="preserve"><value>Ungültige Download-Angaben.</value></data>
   <data name="Error_TimeFormat" xml:space="preserve"><value>Verwende HH:MM:SS</value></data>
   <data name="Error_VideoLength" xml:space="preserve"><value>Das Video ist nur {0} lang</value></data>
-  <data name="Error_ChannelName" xml:space="preserve"><value>Bitte gib einen Kanalnamen an!</value></data>
-  <data name="Error_Date" xml:space="preserve"><value>Bitte gib ein Datum an!</value></data>
-  <data name="Error_DateAfter" xml:space="preserve"><value>Das Datum muss nach dem '{0}' liegen!</value></data>
-  <data name="Error_DateFuture" xml:space="preserve"><value>Das Datum darf nicht in der Zukunft liegen!</value></data>
-  <data name="Error_Urls" xml:space="preserve"><value>Bitte gib einen oder mehrere Twitch-Videolinks an!</value></data>
-  <data name="Error_UrlsInvalid" xml:space="preserve"><value>Mindestens ein Link ist ungültig!</value></data>
-  <data name="Error_Ids" xml:space="preserve"><value>Bitte gib eine oder mehrere Twitch-Video-IDs an!</value></data>
-  <data name="Error_IdsInvalid" xml:space="preserve"><value>Mindestens eine ID ist ungültig!</value></data>
-  <data name="Error_SearchParameters" xml:space="preserve"><value>Ungültige Suchangaben!</value></data>
-  <data name="Error_ChannelMissing" xml:space="preserve"><value>Der angegebene Kanal existiert auf Twitch nicht!</value></data>
+  <data name="Error_ChannelName" xml:space="preserve"><value>Bitte gib einen Kanalnamen an.</value></data>
+  <data name="Error_Date" xml:space="preserve"><value>Bitte gib ein Datum an.</value></data>
+  <data name="Error_DateAfter" xml:space="preserve"><value>Das Datum muss nach dem '{0}' liegen.</value></data>
+  <data name="Error_DateFuture" xml:space="preserve"><value>Das Datum darf nicht in der Zukunft liegen.</value></data>
+  <data name="Error_Urls" xml:space="preserve"><value>Bitte gib einen oder mehrere Twitch-Videolinks an.</value></data>
+  <data name="Error_UrlsInvalid" xml:space="preserve"><value>Mindestens ein Link ist ungültig.</value></data>
+  <data name="Error_Ids" xml:space="preserve"><value>Bitte gib eine oder mehrere Twitch-Video-IDs an.</value></data>
+  <data name="Error_IdsInvalid" xml:space="preserve"><value>Mindestens eine ID ist ungültig.</value></data>
+  <data name="Error_SearchParameters" xml:space="preserve"><value>Ungültige Suchangaben.</value></data>
+  <data name="Error_ChannelMissing" xml:space="preserve"><value>Der angegebene Kanal existiert auf Twitch nicht.</value></data>
   <data name="Error_TwitchUnreachable" xml:space="preserve"><value>Twitch ist nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut.</value></data>
   <data name="Error_TwitchStatus" xml:space="preserve"><value>Twitch hat mit einem Fehler geantwortet ({0}). Bitte versuche es später erneut.</value></data>
   <data name="Video_Views" xml:space="preserve"><value>{0} Aufrufe</value></data>
