@@ -14,7 +14,7 @@ public class DownloadStageTests
     [Fact]
     public void KeepsChunks_BeforeTheChunks_OnlyWhenResuming()
     {
-        foreach (DownloadStage stage in new[] { DownloadStage.VodAccess, DownloadStage.Playlist })
+        foreach (DownloadStage stage in new[] { DownloadStage.VodAccess, DownloadStage.Playlist, DownloadStage.DiskSpace })
         {
             Assert.True(DownloadService.KeepsChunks(stage, true));
             Assert.False(DownloadService.KeepsChunks(stage, false));
@@ -25,7 +25,7 @@ public class DownloadStageTests
     public void KeepsChunks_NotForAnyOtherStage()
     {
         foreach (DownloadStage stage in Enum.GetValues<DownloadStage>()
-                     .Except([DownloadStage.Chunks, DownloadStage.VodAccess, DownloadStage.Playlist]))
+                     .Except([DownloadStage.Chunks, DownloadStage.VodAccess, DownloadStage.Playlist, DownloadStage.DiskSpace]))
         {
             Assert.False(DownloadService.KeepsChunks(stage, true));
         }

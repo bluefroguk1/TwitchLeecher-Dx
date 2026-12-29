@@ -524,7 +524,8 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="Failure_Start" xml:space="preserve"><value>Não foi possível iniciar o download</value></data>
   <data name="Failure_Disk" xml:space="preserve"><value>Erro de disco: {0}</value></data>
   <data name="Failure_WithNetwork" xml:space="preserve"><value>{0} (erro de rede)</value></data>
-  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Este vídeo é só para inscritos.</value></data>
+  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Este vídeo é só para inscritos. Configure os downloads só para inscritos nas Configurações.</value></data>
+  <data name="NotQueued_NotSubscribed" xml:space="preserve"><value>Este vídeo é só para inscritos e você não é inscrito neste canal.</value></data>
   <data name="NotQueued_Settings" xml:space="preserve"><value>Configurações de download inválidas, verifique Configurações &gt; Download</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Já está na fila de downloads</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>O arquivo já existe</value></data>

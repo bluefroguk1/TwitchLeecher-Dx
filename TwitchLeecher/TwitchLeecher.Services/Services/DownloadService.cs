@@ -624,7 +624,7 @@ namespace TwitchLeecher.Services.Services
         internal static bool KeepsChunks(DownloadStage stage, bool chunksUntouched)
         {
             return stage == DownloadStage.Chunks ||
-                   (chunksUntouched && stage is DownloadStage.VodAccess or DownloadStage.Playlist);
+                   (chunksUntouched && stage is DownloadStage.VodAccess or DownloadStage.Playlist or DownloadStage.DiskSpace);
         }
 
         private static string GetFailureText(DownloadStage stage)

@@ -524,7 +524,8 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="Failure_Start" xml:space="preserve"><value>Download konnte nicht gestartet werden</value></data>
   <data name="Failure_Disk" xml:space="preserve"><value>Datenträgerfehler: {0}</value></data>
   <data name="Failure_WithNetwork" xml:space="preserve"><value>{0} (Netzwerkfehler)</value></data>
-  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Dieses Video ist nur für Abonnenten.</value></data>
+  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Dieses Video ist nur für Abonnenten. Richte Downloads nur für Abonnenten in den Einstellungen ein.</value></data>
+  <data name="NotQueued_NotSubscribed" xml:space="preserve"><value>Dieses Video ist nur für Abonnenten, und du hast diesen Kanal nicht abonniert.</value></data>
   <data name="NotQueued_Settings" xml:space="preserve"><value>Ungültige Download-Einstellungen, prüfe Einstellungen &gt; Download</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Bereits in der Warteschlange</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>Datei existiert bereits</value></data>

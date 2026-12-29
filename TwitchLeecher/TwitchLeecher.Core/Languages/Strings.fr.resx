@@ -524,7 +524,8 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="Failure_Start" xml:space="preserve"><value>Impossible de lancer le téléchargement</value></data>
   <data name="Failure_Disk" xml:space="preserve"><value>Erreur de disque : {0}</value></data>
   <data name="Failure_WithNetwork" xml:space="preserve"><value>{0} (erreur réseau)</value></data>
-  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Cette vidéo est réservée aux abonnés.</value></data>
+  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Cette vidéo est réservée aux abonnés. Configurez les téléchargements réservés aux abonnés dans les paramètres.</value></data>
+  <data name="NotQueued_NotSubscribed" xml:space="preserve"><value>Cette vidéo est réservée aux abonnés et vous n'êtes pas abonné à cette chaîne.</value></data>
   <data name="NotQueued_Settings" xml:space="preserve"><value>Paramètres de téléchargement non valides, vérifiez Paramètres &gt; Téléchargement</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Déjà dans la file de téléchargement</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>Le fichier existe déjà</value></data>

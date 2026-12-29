@@ -524,7 +524,8 @@ Prueba con 10; baja a 3 si las descargas fallan. No se recomienda pasar de 15.</
   <data name="Failure_Start" xml:space="preserve"><value>No se pudo iniciar la descarga</value></data>
   <data name="Failure_Disk" xml:space="preserve"><value>Error de disco: {0}</value></data>
   <data name="Failure_WithNetwork" xml:space="preserve"><value>{0} (error de red)</value></data>
-  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Este vídeo es solo para suscriptores.</value></data>
+  <data name="NotQueued_SubOnly" xml:space="preserve"><value>Este vídeo es solo para suscriptores. Configura las descargas solo para suscriptores en Ajustes.</value></data>
+  <data name="NotQueued_NotSubscribed" xml:space="preserve"><value>Este vídeo es solo para suscriptores y no estás suscrito a este canal.</value></data>
   <data name="NotQueued_Settings" xml:space="preserve"><value>Los ajustes de descarga no son válidos; revisa Ajustes &gt; Descarga</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Ya está en la cola de descargas</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>El archivo ya existe</value></data>

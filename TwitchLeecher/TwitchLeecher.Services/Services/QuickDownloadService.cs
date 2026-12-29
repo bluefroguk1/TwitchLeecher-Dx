@@ -53,7 +53,9 @@ namespace TwitchLeecher.Services.Services
 
                 if (!vodAuthInfo.Privileged && vodAuthInfo.SubOnly)
                 {
-                    problem = Strings.NotQueued_SubOnly;
+                    problem = _authService.IsAuthenticatedSubOnly
+                        ? Strings.NotQueued_NotSubscribed
+                        : Strings.NotQueued_SubOnly;
                     return null;
                 }
 

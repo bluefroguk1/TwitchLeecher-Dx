@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+using Avalonia.Media.Imaging;
 using TwitchLeecher.Core.Events;
 using TwitchLeecher.Core.Models;
 using TwitchLeecher.Gui.Interfaces;
@@ -14,6 +16,29 @@ public class MainWindowViewModelTests : IClassFixture<AutoDownloadServiceTests.U
         INavigationService navigation = null, IRuntimeDataService runtime = null, IApiService api = null) =>
         new(events, auth, null, null, null, null, null, navigation, runtime, null,
             new PreferencesService(folders, events), null, api);
+
+    [Fact]
+    public void LogOut_ForgetsTheProfilePicture()
+    {
+        var folders = new TestFolders();
+
+        try
+        {
+            var events = new EventAggregator();
+            MainWindowVM window = Window(folders, events);
+            // a real Bitmap needs a window system
+            object picture = RuntimeHelpers.GetUninitializedObject(typeof(Bitmap));
+            typeof(MainWindowVM).GetProperty(nameof(MainWindowVM.UserAvatar)).SetValue(window, picture);
+
+            events.GetEvent<AuthChangedEvent>().Publish(false);
+
+            Assert.Null(window.UserAvatar);
+        }
+        finally
+        {
+            Directory.Delete(folders.GetAppDataFolder(), true);
+        }
+    }
 
     // started offline: Settings asks for the name again
     [Fact]

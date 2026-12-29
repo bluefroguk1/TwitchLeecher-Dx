@@ -524,7 +524,8 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="Failure_Start" xml:space="preserve"><value>Couldn't start the download</value></data>
   <data name="Failure_Disk" xml:space="preserve"><value>Disk error: {0}</value></data>
   <data name="Failure_WithNetwork" xml:space="preserve"><value>{0} (network error)</value></data>
-  <data name="NotQueued_SubOnly" xml:space="preserve"><value>This video is for subscribers only.</value></data>
+  <data name="NotQueued_SubOnly" xml:space="preserve"><value>This video is for subscribers only. Set up sub-only downloads in Settings.</value></data>
+  <data name="NotQueued_NotSubscribed" xml:space="preserve"><value>This video is for subscribers only, and you aren't subscribed to this channel.</value></data>
   <data name="NotQueued_Settings" xml:space="preserve"><value>Invalid download settings, check Settings &gt; Download</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Already in the download queue</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>File already exists</value></data>
