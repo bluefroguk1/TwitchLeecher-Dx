@@ -529,4 +529,8 @@ Versuche 10; geh auf 3 herunter, wenn Downloads abstürzen. Mehr als 15 wird nic
   <data name="NotQueued_Settings" xml:space="preserve"><value>Ungültige Download-Einstellungen, prüfe Einstellungen &gt; Download</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Bereits in der Warteschlange</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>Datei existiert bereits</value></data>
+  <data name="DownloadDialog_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="DownloadDialog_VideoTip" xml:space="preserve"><value>Abwählen, um nur den Chat zu speichern, ohne das Video herunterzuladen</value></data>
+  <data name="DownloadDialog_ChatOnlyNote" xml:space="preserve"><value>Nur der Chat wird gespeichert, als {0}</value></data>
+  <data name="Failure_Chat" xml:space="preserve"><value>Der Chat konnte nicht gespeichert werden</value></data>
 </root>

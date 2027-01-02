@@ -47,6 +47,7 @@ namespace TwitchLeecher.Services.Services
         public bool DisableConversion { get; set; }
         public bool? Compress { get; set; }
         public bool DownloadChat { get; set; }
+        public bool ChatOnly { get; set; }
         public bool SaveVodInfo { get; set; }
         public bool SaveSubtitles { get; set; }
         public ChatFormat ChatFormat { get; set; }
@@ -93,6 +94,7 @@ namespace TwitchLeecher.Services.Services
                 DisableConversion = p.DisableConversion,
                 Compress = p.Compress,
                 DownloadChat = p.DownloadChat,
+                ChatOnly = p.ChatOnly,
                 SaveVodInfo = p.SaveVodInfo,
                 SaveSubtitles = p.SaveSubtitles,
                 ChatFormat = p.ChatFormat,
@@ -127,6 +129,7 @@ namespace TwitchLeecher.Services.Services
             {
                 Compress = Compress,
                 DownloadChat = DownloadChat,
+                ChatOnly = ChatOnly,
                 SaveVodInfo = SaveVodInfo,
                 SaveSubtitles = SaveSubtitles,
                 ChatFormat = ChatFormat,

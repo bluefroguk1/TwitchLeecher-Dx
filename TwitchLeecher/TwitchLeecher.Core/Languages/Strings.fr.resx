@@ -529,4 +529,8 @@ Essayez 10 ; descendez à 3 si les téléchargements plantent. Au-delà de 15, 
   <data name="NotQueued_Settings" xml:space="preserve"><value>Paramètres de téléchargement non valides, vérifiez Paramètres &gt; Téléchargement</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Déjà dans la file de téléchargement</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>Le fichier existe déjà</value></data>
+  <data name="DownloadDialog_Video" xml:space="preserve"><value>Vidéo</value></data>
+  <data name="DownloadDialog_VideoTip" xml:space="preserve"><value>Décochez pour enregistrer seulement le chat, sans télécharger la vidéo</value></data>
+  <data name="DownloadDialog_ChatOnlyNote" xml:space="preserve"><value>Seul le chat est enregistré, sous {0}</value></data>
+  <data name="Failure_Chat" xml:space="preserve"><value>Impossible d'enregistrer le chat</value></data>
 </root>

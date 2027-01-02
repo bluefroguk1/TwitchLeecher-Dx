@@ -13,6 +13,7 @@ namespace TwitchLeecher.Services.Services
         Conversion,
         ConversionKeptTs,
         Joining,
-        Finishing
+        Finishing,
+        Chat
     }
 }

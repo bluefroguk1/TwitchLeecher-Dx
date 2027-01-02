@@ -117,7 +117,13 @@ namespace TwitchLeecher.Gui.ViewModels
 
         public bool ShowMutedPartsWarning
         {
-            get { return _downloadParams.Video.Muted; }
+            get { return _downloadParams.Video.Muted && !_downloadParams.ChatOnly; }
+        }
+
+        // the File name field still shows the video's name
+        public string ChatOnlyNote
+        {
+            get { return string.Format(Strings.DownloadDialog_ChatOnlyNote, Path.GetFileName(_downloadParams.ChatFile)); }
         }
 
         // the dialog lists the formats in ChatFormat order
@@ -528,7 +534,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
                 if (!HasErrors)
                 {
-                    if (File.Exists(_downloadParams.FullPath))
+                    if (File.Exists(_downloadParams.OutputPath))
                     {
                         MessageBoxResult result = await _dialogService.ShowMessageBox(
                             Strings.DownloadDialog_FileExists, Strings.Common_Download,
@@ -581,7 +587,7 @@ namespace TwitchLeecher.Gui.ViewModels
                         Strings.Error_FilenameLength);
                 }
 
-                if (_downloadService.IsFileNameUsed(_downloadParams.FullPath))
+                if (_downloadService.IsFileNameUsed(_downloadParams.OutputPath))
                 {
                     DownloadParams.AddError(nameof(DownloadParams.Filename),
                         Strings.Error_FilenameUsed);
@@ -617,6 +623,23 @@ namespace TwitchLeecher.Gui.ViewModels
             if (e.PropertyName == nameof(DownloadParameters.EstimatedSizeStr))
             {
                 FirePropertyChanged(nameof(RangeSummary));
+            }
+
+            if (e.PropertyName == nameof(DownloadParameters.ChatOnly))
+            {
+                FirePropertyChanged(nameof(ShowMutedPartsWarning));
+
+                // without conversion only the chat can be cropped
+                if (!_downloadParams.CanCrop && (_downloadParams.CropStart || _downloadParams.CropEnd))
+                {
+                    SetRange(TimeSpan.Zero, _downloadParams.Video.Length);
+                }
+            }
+
+            if (e.PropertyName is nameof(DownloadParameters.ChatOnly) or nameof(DownloadParameters.ChatFormat)
+                or nameof(DownloadParameters.Filename))
+            {
+                FirePropertyChanged(nameof(ChatOnlyNote));
             }
 
             // the user typed their own name: keep it until they press reset

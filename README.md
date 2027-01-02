@@ -35,7 +35,7 @@ Twitch Leecher-DX doesn't use FFMPEG to download anything. It fetches thousands 
 - Save your favourite streamers for quick searching
 - Watch a search: new videos and clips are downloaded automatically
 - Run in the tray or start with Windows, so your downloads keep going
-- Save the chat next to your video, with emotes
+- Save the chat next to your video, with emotes, or save only the chat
 - Save the streamer's closed captions as subtitles: an `.srt` file next to your video, in step with the speech even when you download only part of a VOD. Most streams have no captions
 - Shrink videos after they download to save space
 - Downloaded videos have chapter support for each game played
@@ -50,7 +50,7 @@ Twitch Leecher comes with a small command-line tool, `tl` (`tl.exe` on Windows),
 tl search <channel> [--type broadcast|highlight|upload] [--last <n>]
 tl qualities <vod url or id>
 tl info <vod url or id>
-tl download <vod url or id> [--quality <q>] [--from <time>] [--to <time>] [--out <folder>] [--name <file name>] [--chat <format>] [--subtitles]
+tl download <vod url or id> [--quality <q>] [--from <time>] [--to <time>] [--out <folder>] [--name <file name>] [--chat <format>] [--subtitles] [--no-video]
 ```
 
 `tl info` prints the video's details, qualities and game chapters as JSON.
@@ -72,6 +72,7 @@ tl download 123456789 --quality 1080p60 --from 1:00:00 --to 1:30:00
 | `--out` | Folder to save to | the download folder in Settings |
 | `--name` | File name | the file name pattern in Settings |
 | `--chat` | Also save the chat: `text`, `html`, `html-emotes` (emotes embedded) or `json` | no chat |
+| `--no-video` | Save only the chat (as text unless `--chat` says otherwise), not the video | off |
 | `--subtitles` | Also save the streamer's closed captions as an `.srt` file. Most streams have none | no subtitles |
 
 Downloads show their progress, and Ctrl+C cancels. `tl --help` shows all of this.

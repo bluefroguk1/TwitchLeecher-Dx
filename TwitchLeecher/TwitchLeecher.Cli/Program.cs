@@ -30,7 +30,7 @@ public static class Program
           tl info <vod url or id>
           tl download <vod url or id> [--quality <q>] [--from <time>] [--to <time>]
                                       [--out <folder>] [--name <file name>] [--chat <format>]
-                                      [--subtitles]
+                                      [--subtitles] [--no-video]
 
         --type     video type to list (default broadcast)
         --last     number of videos to list (default 10)
@@ -40,6 +40,7 @@ public static class Program
         --name     file name (default: the file name pattern in Settings)
         --chat     also save the chat: text, html, html-emotes (emotes embedded) or json
         --subtitles  also save the streamer's closed captions as .srt; most streams have none
+        --no-video   save only the chat (as text unless --chat says otherwise), not the video
 
         info prints the video's details, qualities and game chapters as JSON.
 
@@ -206,6 +207,12 @@ public static class Program
         }
 
         ChatFormat? chat = null;
+        bool chatOnly = options.ContainsKey("no-video");
+
+        if (chatOnly && options.ContainsKey("subtitles"))
+        {
+            return Usage("--subtitles needs the video, so it can't be used with --no-video.");
+        }
 
         if (options.TryGetValue("chat", out string chatStr))
         {
@@ -273,6 +280,7 @@ public static class Program
             CropEnd = to.HasValue,
             CropEndTime = to ?? video.Length,
             DownloadChat = chat.HasValue,
+            ChatOnly = chatOnly,
             ChatFormat = chat ?? ChatFormat.Text,
             SaveSubtitles = options.ContainsKey("subtitles")
         };
@@ -285,14 +293,15 @@ public static class Program
             return USAGE;
         }
 
-        if (File.Exists(downloadParams.FullPath) || downloadService.IsFileNameUsed(downloadParams.FullPath))
+        if (File.Exists(downloadParams.OutputPath) || downloadService.IsFileNameUsed(downloadParams.OutputPath))
         {
-            Console.Error.WriteLine($"'{downloadParams.FullPath}' already exists. Pick another --name or --out.");
+            Console.Error.WriteLine($"'{downloadParams.OutputPath}' already exists. Pick another --name or --out.");
             return FAILED;
         }
 
-        Console.WriteLine($"Downloading '{video.Title}' ({quality.DisplayString}{(from.HasValue || to.HasValue ? ", " + downloadParams.CroppedLengthStr : "")})");
-        Console.WriteLine("to " + downloadParams.FullPath);
+        string what = chatOnly ? "chat only" : quality.DisplayString;
+        Console.WriteLine($"Downloading '{video.Title}' ({what}{(from.HasValue || to.HasValue ? ", " + downloadParams.CroppedLengthStr : "")})");
+        Console.WriteLine("to " + downloadParams.OutputPath);
 
         downloadService.Enqueue(downloadParams);
         TwitchVideoDownload download = downloadService.Downloads.Last(d => d.DownloadParams == downloadParams);
@@ -420,9 +429,10 @@ public static class Program
 
         for (int i = 0; i < args.Length; i++)
         {
-            if (args[i].Equals("--subtitles", StringComparison.OrdinalIgnoreCase))
+            if (args[i].Equals("--subtitles", StringComparison.OrdinalIgnoreCase) ||
+                args[i].Equals("--no-video", StringComparison.OrdinalIgnoreCase))
             {
-                options["subtitles"] = "";
+                options[args[i][2..]] = "";
             }
             else if (args[i].StartsWith("--"))
             {
@@ -451,7 +461,7 @@ public static class Program
             return false;
         }
 
-        string[] known = ["type", "last", "quality", "from", "to", "out", "name", "chat", "subtitles"];
+        string[] known = ["type", "last", "quality", "from", "to", "out", "name", "chat", "subtitles", "no-video"];
         string unknown = options.Keys.FirstOrDefault(k => !known.Contains(k, StringComparer.OrdinalIgnoreCase));
 
         if (unknown != null)

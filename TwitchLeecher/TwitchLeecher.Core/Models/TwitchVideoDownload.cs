@@ -86,6 +86,7 @@ namespace TwitchLeecher.Core.Models
                 SetProperty(ref _downloadState, value);
 
                 FirePropertyChanged(nameof(IsDone));
+                FirePropertyChanged(nameof(CanPlay));
                 FirePropertyChanged(nameof(CanRetry));
                 FirePropertyChanged(nameof(Status));
                 FirePropertyChanged(nameof(IsDownloading));
@@ -162,6 +163,9 @@ namespace TwitchLeecher.Core.Models
         }
 
         public bool IsDone => DownloadState == DownloadState.Done || DownloadState == DownloadState.CompletedWithWarning;
+
+        // a chat-only download has no video to play
+        public bool CanPlay => IsDone && !DownloadParams.ChatOnly;
 
         public bool HasWarnings => DownloadState == DownloadState.CompletedWithWarning;
 

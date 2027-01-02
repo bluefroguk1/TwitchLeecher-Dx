@@ -247,6 +247,29 @@ namespace TwitchLeecher.Services.Services
 
                             cancellationToken.ThrowIfCancellationRequested();
 
+                            if (downloadParams.ChatOnly)
+                            {
+                                // chat can't be carried on from where it stopped, so there is no Pause
+                                download.SetChunksDone();
+
+                                stage = DownloadStage.OutputFolder;
+                                CheckOutputDirectory(log, Path.GetDirectoryName(outputFile));
+
+                                cancellationToken.ThrowIfCancellationRequested();
+
+                                stage = DownloadStage.Chat;
+                                List<string> chatWarnings = new List<string>();
+                                SaveChat(log, setStatus, setProgress, setIsIndeterminate, downloadParams, outputFile,
+                                    chatWarnings, cancellationToken);
+
+                                if (downloadParams.SaveVodInfo)
+                                {
+                                    SaveVodInfo(log, downloadParams, outputFile, chatWarnings);
+                                }
+
+                                return chatWarnings;
+                            }
+
                             if (downloadParams.Video.IsClip)
                             {
                                 DownloadClip(log, setStatus, setIsIndeterminate, downloadParams, outputFile, cancellationToken);
@@ -570,7 +593,8 @@ namespace TwitchLeecher.Services.Services
             log(Environment.NewLine +
                 "--------------------------------------------------------------------------------------------");
             log(Environment.NewLine + "Disable Conversion: " + (downloadParams.DisableConversion ? "Yes" : "No"));
-            log(Environment.NewLine + "Output File: " + downloadParams.FullPath);
+            log(Environment.NewLine + "Chat Only: " + (downloadParams.ChatOnly ? "Yes" : "No"));
+            log(Environment.NewLine + "Output File: " + downloadParams.OutputPath);
             log(Environment.NewLine + "FFMPEG Path: " + ffmpegFile);
             log(Environment.NewLine + "Temporary Download Folder: " + tempDir);
         }
@@ -641,6 +665,7 @@ namespace TwitchLeecher.Services.Services
                 case DownloadStage.ConversionKeptTs: return Strings.Failure_ConversionKeptTs;
                 case DownloadStage.Joining: return Strings.Failure_Joining;
                 case DownloadStage.Finishing: return Strings.Failure_Finishing;
+                case DownloadStage.Chat: return Strings.Failure_Chat;
                 default: return Strings.Failure_Start;
             }
         }
@@ -1033,8 +1058,7 @@ namespace TwitchLeecher.Services.Services
             TimeSpan to = downloadParams.CropEnd ? downloadParams.CropEndTime : downloadParams.Video.Length;
             ChatFormat format = downloadParams.ChatFormat;
             bool html = format == ChatFormat.Html || format == ChatFormat.HtmlEmbedded;
-            string chatFile = Path.ChangeExtension(outputFile,
-                format == ChatFormat.Json ? ".chat.json" : html ? ".chat.html" : ".chat.txt");
+            string chatFile = downloadParams.ChatFile;
 
             setStatus(Strings.Status_SavingChat);
             setIsIndeterminate(false);
@@ -1087,7 +1111,7 @@ namespace TwitchLeecher.Services.Services
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!downloadParams.ChatOnly)
             {
                 // the video is already saved; losing chat should not fail the download
                 warnings.Add("Chat could not be saved");
@@ -1756,7 +1780,7 @@ namespace TwitchLeecher.Services.Services
 
                     lock (_changeDownloadLockObject)
                     {
-                        if (_downloads.Any(d => d.Id == download.Id) || IsFileNameUsed(download.DownloadParams.FullPath))
+                        if (_downloads.Any(d => d.Id == download.Id) || IsFileNameUsed(download.DownloadParams.OutputPath))
                         {
                             continue;
                         }
@@ -1877,7 +1901,7 @@ namespace TwitchLeecher.Services.Services
 
             foreach (TwitchVideoDownload download in downloads)
             {
-                if (download.DownloadParams.FullPath.Equals(fullPath, StringComparison.OrdinalIgnoreCase))
+                if (download.DownloadParams.OutputPath.Equals(fullPath, StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }

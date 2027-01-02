@@ -31,6 +31,7 @@ namespace TwitchLeecher.Core.Models
         private bool _cropEnd;
         private bool _disableConversion;
         private bool _downloadChat;
+        private bool _chatOnly;
         private bool? _compress;
         private bool _saveVodInfo;
         private bool _saveSubtitles;
@@ -135,6 +136,35 @@ namespace TwitchLeecher.Core.Models
             }
         }
 
+        // the chat file is named after the video file
+        public string ChatFile => Path.ChangeExtension(FullPath,
+            _chatFormat == ChatFormat.Json ? ".chat.json" : _chatFormat == ChatFormat.Text ? ".chat.txt" : ".chat.html");
+
+        // the file the download is for: the video, or the chat when the video is skipped
+        public string OutputPath => _chatOnly ? ChatFile : FullPath;
+
+        // save the chat without downloading the video
+        public bool ChatOnly
+        {
+            get { return _chatOnly; }
+            set
+            {
+                SetProperty(ref _chatOnly, value, nameof(ChatOnly));
+                FirePropertyChanged(nameof(DownloadVideo));
+                FirePropertyChanged(nameof(DownloadChat));
+                FirePropertyChanged(nameof(CanCrop));
+                FirePropertyChanged(nameof(CanCompress));
+                FirePropertyChanged(nameof(CanSaveSubtitles));
+                FirePropertyChanged(nameof(EstimatedSizeStr));
+            }
+        }
+
+        public bool DownloadVideo
+        {
+            get { return !_chatOnly; }
+            set { ChatOnly = !value; }
+        }
+
         public bool DisableConversion
         {
             get
@@ -159,7 +189,7 @@ namespace TwitchLeecher.Core.Models
         public bool StartedBySchedule { get; set; }
 
         // cropping needs the ffmpeg conversion step, which clips don't use
-        public bool CanCrop => !_disableConversion && !_video.IsClip;
+        public bool CanCrop => (_chatOnly || !_disableConversion) && !_video.IsClip;
 
         // re-encode after download to save space; null = use Settings > Download > Compress
         public bool? Compress
@@ -169,12 +199,12 @@ namespace TwitchLeecher.Core.Models
         }
 
         // compressing needs the mp4 conversion and makes no sense for audio only
-        public bool CanCompress => !_disableConversion && !(_selectedQuality?.IsAudioOnly ?? false);
+        public bool CanCompress => !_chatOnly && !_disableConversion && !(_selectedQuality?.IsAudioOnly ?? false);
 
         // also save the chat as <video>.chat.txt (#71)
         public bool DownloadChat
         {
-            get { return _downloadChat; }
+            get { return _downloadChat || _chatOnly; }
             set { SetProperty(ref _downloadChat, value, nameof(DownloadChat)); }
         }
 
@@ -193,7 +223,7 @@ namespace TwitchLeecher.Core.Models
         }
 
         // clips carry no captions, audio has no picture to carry them
-        public bool CanSaveSubtitles => !_video.IsClip && !(_selectedQuality?.IsAudioOnly ?? false);
+        public bool CanSaveSubtitles => !_chatOnly && !_video.IsClip && !(_selectedQuality?.IsAudioOnly ?? false);
 
         // Text keeps the .chat.txt output; the HTML formats write .chat.html with emotes
         public ChatFormat ChatFormat
@@ -287,7 +317,7 @@ namespace TwitchLeecher.Core.Models
             get
             {
                 long bandwidth = _selectedQuality?.Bandwidth ?? 0;
-                return bandwidth <= 0 ? 0 : (long)(bandwidth / 8.0 * CroppedLength.TotalSeconds);
+                return _chatOnly || bandwidth <= 0 ? 0 : (long)(bandwidth / 8.0 * CroppedLength.TotalSeconds);
             }
         }
 

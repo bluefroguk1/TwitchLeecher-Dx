@@ -124,3 +124,40 @@ public class DownloadServiceTests : IDisposable
         Assert.EndsWith(download.DownloadParams.Folder, download.DetailLine);
     }
 }
+
+public class ChatOnlyTests
+{
+    [Fact]
+    public void ChatOnly_IsForTheChatFile_WithoutAVideoSizeOrVideoExtras()
+    {
+        DownloadParameters parameters = TestData.Params();
+        parameters.DisableConversion = true;
+        parameters.ChatOnly = true;
+
+        Assert.True(parameters.DownloadChat);
+        Assert.True(parameters.CanCrop);
+        Assert.False(parameters.CanCompress);
+        Assert.False(parameters.CanSaveSubtitles);
+        Assert.Equal(0, parameters.EstimatedSizeBytes);
+        Assert.Equal(Path.Combine("out", "video.chat.txt"), parameters.OutputPath);
+
+        parameters.ChatFormat = ChatFormat.HtmlEmbedded;
+        Assert.Equal(Path.Combine("out", "video.chat.html"), parameters.OutputPath);
+
+        parameters.ChatOnly = false;
+        Assert.False(parameters.DownloadChat);
+        Assert.Equal(parameters.FullPath, parameters.OutputPath);
+    }
+
+    [Fact]
+    public void ChatOnly_SurvivesTheSavedQueue_AndHasNothingToPlay()
+    {
+        DownloadParameters parameters = TestData.Params();
+        parameters.ChatOnly = true;
+        var download = new TwitchVideoDownload(parameters, new string('b', 32));
+        download.SetDownloadState(DownloadState.Done);
+
+        Assert.True(SavedDownload.From(download).ToDownload().DownloadParams.ChatOnly);
+        Assert.False(download.CanPlay);
+    }
+}

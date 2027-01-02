@@ -508,6 +508,8 @@ namespace TwitchLeecher.Gui.ViewModels
                 List<TwitchVideoDownload> active = _downloadService.Downloads
                     .Where(d => d.DownloadState == DownloadState.Queued || d.DownloadState == DownloadState.Paused ||
                                 d.DownloadState == DownloadState.Downloading)
+                    // a chat-only download doesn't queue the video
+                    .Where(d => !d.DownloadParams.ChatOnly)
                     .ToList();
                 HashSet<string> queuedIds = active.Select(d => d.DownloadParams.Video.Id).ToHashSet();
                 HashSet<string> queuedPaths = active.Select(d => d.DownloadParams.FullPath)

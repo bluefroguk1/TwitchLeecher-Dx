@@ -254,7 +254,7 @@
                                                         Command="{Binding $parent[ItemsControl].((viewModels:DownloadsViewModel)DataContext).RemoveDownloadCommand}"
                                                         CommandParameter="{Binding Id}" />
                                                 <!-- Done -->
-                                                <Button Classes="dl" IsVisible="{Binding IsDone}"
+                                                <Button Classes="dl" IsVisible="{Binding CanPlay}"
                                                         Command="{Binding $parent[ItemsControl].((viewModels:DownloadsViewModel)DataContext).PlayCommand}"
                                                         CommandParameter="{Binding Id}">
                                                     <StackPanel Orientation="Horizontal">

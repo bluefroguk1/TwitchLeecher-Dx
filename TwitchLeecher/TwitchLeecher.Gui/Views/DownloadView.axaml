@@ -165,13 +165,22 @@
                 </Border>
 
                 <StackPanel Margin="20,18" Spacing="16">
+                    <!-- clips have no chat replay, so their video can't be skipped -->
+                    <StackPanel Spacing="4" IsVisible="{Binding !DownloadParams.Video.IsClip}">
+                        <CheckBox Content="{x:Static lang:Strings.DownloadDialog_Video}" IsChecked="{Binding DownloadParams.DownloadVideo}"
+                                  ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_VideoTip}" />
+                        <TextBlock Text="{Binding ChatOnlyNote}" IsVisible="{Binding DownloadParams.ChatOnly}" FontSize="12"
+                                   TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+
                     <!-- Quality | Save to -->
                     <Grid ColumnDefinitions="*,12,*">
                         <StackPanel Grid.Column="0">
                             <TextBlock Classes="label" Text="{x:Static lang:Strings.DownloadDialog_QualityLabel}" />
                             <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_Quality}"
                                       ItemsSource="{Binding DownloadParams.Qualities}"
-                                      SelectedItem="{Binding DownloadParams.SelectedQuality}">
+                                      SelectedItem="{Binding DownloadParams.SelectedQuality}"
+                                      IsEnabled="{Binding DownloadParams.DownloadVideo}">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding}" />
@@ -324,7 +333,7 @@
                         <!-- clips have no chat replay -->
                         <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding !DownloadParams.Video.IsClip}">
                             <CheckBox Content="{x:Static lang:Strings.DownloadDialog_SaveChat}" IsChecked="{Binding DownloadParams.DownloadChat}"
-                                      VerticalAlignment="Center"
+                                      IsEnabled="{Binding DownloadParams.DownloadVideo}" VerticalAlignment="Center"
                                       ToolTip.Tip="{x:Static lang:Strings.DownloadDialog_SavesTheChatNextToTip}" />
                             <ComboBox SelectedIndex="{Binding ChatFormatIndex}" IsEnabled="{Binding DownloadParams.DownloadChat}"
                                       MinWidth="150" VerticalAlignment="Center" AutomationProperties.Name="{x:Static lang:Strings.DownloadDialog_ChatFormat}"
