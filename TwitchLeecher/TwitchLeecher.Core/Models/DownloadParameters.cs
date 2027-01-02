@@ -150,19 +150,12 @@ namespace TwitchLeecher.Core.Models
             set
             {
                 SetProperty(ref _chatOnly, value, nameof(ChatOnly));
-                FirePropertyChanged(nameof(DownloadVideo));
                 FirePropertyChanged(nameof(DownloadChat));
                 FirePropertyChanged(nameof(CanCrop));
                 FirePropertyChanged(nameof(CanCompress));
                 FirePropertyChanged(nameof(CanSaveSubtitles));
                 FirePropertyChanged(nameof(EstimatedSizeStr));
             }
-        }
-
-        public bool DownloadVideo
-        {
-            get { return !_chatOnly; }
-            set { ChatOnly = !value; }
         }
 
         public bool DisableConversion

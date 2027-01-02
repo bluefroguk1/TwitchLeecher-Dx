@@ -117,13 +117,7 @@ namespace TwitchLeecher.Gui.ViewModels
 
         public bool ShowMutedPartsWarning
         {
-            get { return _downloadParams.Video.Muted && !_downloadParams.ChatOnly; }
-        }
-
-        // the File name field still shows the video's name
-        public string ChatOnlyNote
-        {
-            get { return string.Format(Strings.DownloadDialog_ChatOnlyNote, Path.GetFileName(_downloadParams.ChatFile)); }
+            get { return _downloadParams.Video.Muted; }
         }
 
         // the dialog lists the formats in ChatFormat order
@@ -331,6 +325,19 @@ namespace TwitchLeecher.Gui.ViewModels
             }
         }
 
+        // the icon next to the chat format: queue the chat without the video
+        [RelayCommand]
+        private async Task DownloadChat()
+        {
+            _downloadParams.ChatOnly = true;
+
+            // not queued (a field is wrong, or the user kept the existing file): back to a video download
+            if (!await Download())
+            {
+                _downloadParams.ChatOnly = false;
+            }
+        }
+
         [RelayCommand]
         private void ResetFilename()
         {
@@ -522,7 +529,8 @@ namespace TwitchLeecher.Gui.ViewModels
             _downloadParams.Filename = fileName;
         }
 
-        private async Task Download()
+        // true once the download is in the queue
+        private async Task<bool> Download()
         {
             try
             {
@@ -542,18 +550,21 @@ namespace TwitchLeecher.Gui.ViewModels
 
                         if (result != MessageBoxResult.Yes)
                         {
-                            return;
+                            return false;
                         }
                     }
 
                     _downloadService.Enqueue(_downloadParams);
                     _navigationService.NavigateBack();
+                    return true;
                 }
             }
             catch (Exception ex)
             {
                 _dialogService.ShowAndLogException(ex);
             }
+
+            return false;
         }
 
         private void Cancel()
@@ -623,23 +634,6 @@ namespace TwitchLeecher.Gui.ViewModels
             if (e.PropertyName == nameof(DownloadParameters.EstimatedSizeStr))
             {
                 FirePropertyChanged(nameof(RangeSummary));
-            }
-
-            if (e.PropertyName == nameof(DownloadParameters.ChatOnly))
-            {
-                FirePropertyChanged(nameof(ShowMutedPartsWarning));
-
-                // without conversion only the chat can be cropped
-                if (!_downloadParams.CanCrop && (_downloadParams.CropStart || _downloadParams.CropEnd))
-                {
-                    SetRange(TimeSpan.Zero, _downloadParams.Video.Length);
-                }
-            }
-
-            if (e.PropertyName is nameof(DownloadParameters.ChatOnly) or nameof(DownloadParameters.ChatFormat)
-                or nameof(DownloadParameters.Filename))
-            {
-                FirePropertyChanged(nameof(ChatOnlyNote));
             }
 
             // the user typed their own name: keep it until they press reset

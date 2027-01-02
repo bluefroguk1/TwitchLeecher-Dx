@@ -529,8 +529,6 @@ Tente 10; reduza para 3 se os downloads falharem. Mais de 15 não é recomendado
   <data name="NotQueued_Settings" xml:space="preserve"><value>Configurações de download inválidas, verifique Configurações &gt; Download</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Já está na fila de downloads</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>O arquivo já existe</value></data>
-  <data name="DownloadDialog_Video" xml:space="preserve"><value>Vídeo</value></data>
-  <data name="DownloadDialog_VideoTip" xml:space="preserve"><value>Desmarque para salvar só o chat, sem baixar o vídeo</value></data>
-  <data name="DownloadDialog_ChatOnlyNote" xml:space="preserve"><value>Só o chat é salvo, como {0}</value></data>
+  <data name="DownloadDialog_DownloadChatOnly" xml:space="preserve"><value>Baixar apenas o chat</value></data>
   <data name="Failure_Chat" xml:space="preserve"><value>Não foi possível salvar o chat</value></data>
 </root>

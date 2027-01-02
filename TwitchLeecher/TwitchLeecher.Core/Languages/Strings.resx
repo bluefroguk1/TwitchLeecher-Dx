@@ -529,8 +529,6 @@ Try 10; drop to 3 if downloads crash. Over 15 is not recommended.</value></data>
   <data name="NotQueued_Settings" xml:space="preserve"><value>Invalid download settings, check Settings &gt; Download</value></data>
   <data name="NotQueued_InQueue" xml:space="preserve"><value>Already in the download queue</value></data>
   <data name="NotQueued_FileExists" xml:space="preserve"><value>File already exists</value></data>
-  <data name="DownloadDialog_Video" xml:space="preserve"><value>Video</value></data>
-  <data name="DownloadDialog_VideoTip" xml:space="preserve"><value>Untick to save only the chat, without downloading the video</value></data>
-  <data name="DownloadDialog_ChatOnlyNote" xml:space="preserve"><value>Only the chat is saved, as {0}</value></data>
+  <data name="DownloadDialog_DownloadChatOnly" xml:space="preserve"><value>Download only the chat</value></data>
   <data name="Failure_Chat" xml:space="preserve"><value>Couldn't save the chat</value></data>
 </root>
